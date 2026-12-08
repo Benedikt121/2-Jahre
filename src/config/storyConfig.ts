@@ -1,0 +1,253 @@
+export type AudioTrackId =
+  | 'chapter1'
+  | 'chapter2'
+  | 'chapter3'
+  | 'chapter4'
+  | 'chapter5'
+  | 'chapter6';
+
+export type SfxId = 'discordJoin' | 'packRip' | 'vinylCrackle';
+
+export interface AudioTrackConfig {
+  id: AudioTrackId;
+  title: string;
+  artist: string;
+  src: string;
+  volume?: number;
+}
+
+export interface SlideMeta {
+  id: number;
+  slug: string;
+  chapter: string;
+  title: string;
+  subtitle: string;
+  interactive: boolean;
+  audioTrack: AudioTrackId | null;
+  gradient: [string, string];
+  sampleAssetPath?: string;
+}
+
+export const STORY_CONFIG = {
+  /** Referenz-Startdatum: 13.12.2024, 00:00 Uhr CET */
+  anniversaryStartIso: '2024-12-13T00:00:00+01:00',
+
+  /** PIN für den Pre-Roll-Screen (0b) – später frei anpassbar */
+  pinCode: '1312',
+
+  /** Kapitel-Übersicht für Slide 2 */
+  chapters: [
+    'Wie alles begann',
+    'Tag 1',
+    '2 Jahre in Zahlen',
+    'Unterwegs & was uns verbindet',
+    'Was noch kommt',
+  ],
+
+  /** Audio-Tracks je Kapitel */
+  audioTracks: {
+    chapter1: {
+      id: 'chapter1',
+      title: 'Glücklich',
+      artist: '01099',
+      src: '/assets/audio/01-gluecklich.mp3',
+      volume: 0.75,
+    },
+    chapter2: {
+      id: 'chapter2',
+      title: 'Fahr uns nach Hause pt2.',
+      artist: 'Paula Hartmann',
+      src: '/assets/audio/02-fahr-uns-nach-hause.mp3',
+      volume: 0.75,
+    },
+    chapter3: {
+      id: 'chapter3',
+      title: 'Such mit mir',
+      artist: 'Levin Liam',
+      src: '/assets/audio/03-such-mit-mir.mp3',
+      volume: 0.75,
+    },
+    chapter4: {
+      id: 'chapter4',
+      title: 'Sonnenschein',
+      artist: 'Sampagne',
+      src: '/assets/audio/04-sonnenschein.mp3',
+      volume: 0.75,
+    },
+    chapter5: {
+      id: 'chapter5',
+      title: 'Meer fahren',
+      artist: 'BHZ',
+      src: '/assets/audio/05-meer-fahren.mp3',
+      volume: 0.75,
+    },
+    chapter6: {
+      id: 'chapter6',
+      title: 'Ohne Ende',
+      artist: 'Levin Liam',
+      src: '/assets/audio/06-ohne-ende.mp3',
+      volume: 0.75,
+    },
+  } satisfies Record<AudioTrackId, AudioTrackConfig>,
+
+  /** UI-Soundeffekte */
+  sfx: {
+    discordJoin: '/assets/audio/sfx-discord-join.mp3',
+    packRip: '/assets/audio/sfx-pack-rip.mp3',
+    vinylCrackle: '/assets/audio/sfx-vinyl-crackle.mp3',
+  } satisfies Record<SfxId, string>,
+
+  /** Slide-Metadaten (1–14) laut Storyboard */
+  slides: [
+    {
+      id: 1,
+      slug: 'intro',
+      chapter: 'Pre-Roll',
+      title: 'Start-Screen (Live-Timer)',
+      subtitle: 'Ton an & tippen zum Starten',
+      interactive: true,
+      audioTrack: null,
+      gradient: ['#09090b', '#18181b'],
+    },
+    {
+      id: 2,
+      slug: 'overview',
+      chapter: 'Kapitel 1 · Wie alles begann',
+      title: 'Kapitel-Übersicht',
+      subtitle: '5 Kapitel unseres 2-Jahres-Wrapped',
+      interactive: false,
+      audioTrack: 'chapter1',
+      gradient: ['#1e1b4b', '#312e81'],
+    },
+    {
+      id: 3,
+      slug: 'online-begin',
+      chapter: 'Kapitel 1 · Wie alles begann',
+      title: 'Der ganz frühe Beginn',
+      subtitle: 'Twitch-Chat & Discord-Call',
+      interactive: false,
+      audioTrack: 'chapter1',
+      gradient: ['#4c1d95', '#3730a3'],
+      sampleAssetPath: 'images/discord-avatar-01.webp',
+    },
+    {
+      id: 4,
+      slug: 'minecraft',
+      chapter: 'Kapitel 1 · Wie alles begann',
+      title: 'Lange Minecraft-Nächte',
+      subtitle: 'Skins, Huhn-Nametag & laufender Call',
+      interactive: false,
+      audioTrack: 'chapter2',
+      gradient: ['#1e293b', '#0f172a'],
+      sampleAssetPath: 'images/minecraft-scene.webp',
+    },
+    {
+      id: 5,
+      slug: 'berlin',
+      chapter: 'Kapitel 1 · Wie alles begann',
+      title: 'Erstes Treffen in echt (Berlin)',
+      subtitle: 'Ski-Aggu-Ticket & Polaroid-Stapel',
+      interactive: true,
+      audioTrack: 'chapter2',
+      gradient: ['#3b0764', '#1e1b4b'],
+      sampleAssetPath: 'images/berlin-01.webp',
+    },
+    {
+      id: 6,
+      slug: 'day-one',
+      chapter: 'Kapitel 2 · Tag 1',
+      title: '13.12.2024 – Düsseldorf',
+      subtitle: 'Red Bull Soundclash · Holo-Karte',
+      interactive: true,
+      audioTrack: 'chapter3',
+      gradient: ['#7f1d1d', '#1e3a8a'],
+      sampleAssetPath: 'images/duesseldorf-holo.webp',
+    },
+    {
+      id: 7,
+      slug: 'messages-calls',
+      chapter: 'Kapitel 3 · 2 Jahre in Zahlen',
+      title: 'Nachrichten & Anrufe',
+      subtitle: 'WhatsApp, Discord, Telefon & FaceTime',
+      interactive: false,
+      audioTrack: 'chapter4',
+      gradient: ['#7c2d12', '#9a3412'],
+    },
+    {
+      id: 8,
+      slug: 'commute',
+      chapter: 'Kapitel 3 · 2 Jahre in Zahlen',
+      title: 'Pendeln (Stuttgart ↔ Berlin)',
+      subtitle: 'Fahrten, Kosten- & Kilometer-Quiz',
+      interactive: true,
+      audioTrack: 'chapter4',
+      gradient: ['#9a3412', '#78350f'],
+    },
+    {
+      id: 9,
+      slug: 'concerts-notes',
+      chapter: 'Kapitel 3 · 2 Jahre in Zahlen',
+      title: 'Konzerte & Festival',
+      subtitle: 'Apple-Notizen-Liste mit Konzert-Clips',
+      interactive: true,
+      audioTrack: null,
+      gradient: ['#18181b', '#27272a'],
+      sampleAssetPath: 'videos/konzert-01.mp4',
+    },
+    {
+      id: 10,
+      slug: 'trips',
+      chapter: 'Kapitel 4 · Unterwegs & was uns verbindet',
+      title: 'Unsere Reisen',
+      subtitle: 'Straßburg, Hamburg & Rom auf der Karte',
+      interactive: true,
+      audioTrack: 'chapter5',
+      gradient: ['#0c4a6e', '#155e75'],
+      sampleAssetPath: 'images/rom-01.webp',
+    },
+    {
+      id: 11,
+      slug: 'booster-packs',
+      chapter: 'Kapitel 4 · Unterwegs & was uns verbindet',
+      title: 'Karten-Sammelspiel',
+      subtitle: '3 Booster-Packs à 5 Erinnerungskarten',
+      interactive: true,
+      audioTrack: 'chapter5',
+      gradient: ['#1e1b4b', '#0f766e'],
+      sampleAssetPath: 'images/pack-dates.webp',
+    },
+    {
+      id: 12,
+      slug: 'turntable',
+      chapter: 'Kapitel 4 · Unterwegs & was uns verbindet',
+      title: 'Musik, die mich an uns erinnert',
+      subtitle: 'Interaktiver Plattenspieler mit Vinyls',
+      interactive: true,
+      audioTrack: null,
+      gradient: ['#292524', '#44403c'],
+      sampleAssetPath: 'images/vinyl-cover-01.webp',
+    },
+    {
+      id: 13,
+      slug: 'apartment',
+      chapter: 'Kapitel 5 · Was noch kommt',
+      title: 'Erste gemeinsame Wohnung',
+      subtitle: 'Interaktiver Wohnzimmer-Konfigurator',
+      interactive: true,
+      audioTrack: 'chapter6',
+      gradient: ['#1c1917', '#3f2e21'],
+      sampleAssetPath: 'room-layers/sofa-01.svg',
+    },
+    {
+      id: 14,
+      slug: 'finale',
+      chapter: 'Kapitel 5 · Finale',
+      title: 'Top Artist & Abschluss',
+      subtitle: 'Persönliche Nachricht, Playlist & Kapitel-Menü',
+      interactive: true,
+      audioTrack: 'chapter6',
+      gradient: ['#18181b', '#312e81'],
+      sampleAssetPath: 'videos/finale-message.mp4',
+    },
+  ] satisfies SlideMeta[],
+} as const;
