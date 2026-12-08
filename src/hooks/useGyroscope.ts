@@ -4,7 +4,7 @@ type DeviceOrientationEventWithPermission = typeof DeviceOrientationEvent & {
   requestPermission?: () => Promise<'granted' | 'denied'>;
 };
 
-export type GyroStatus = 'idle' | 'gyro' | 'mouse' | 'denied';
+export type GyroStatus = 'idle' | 'gyro' | 'mouse' | 'denied' | 'no-https';
 
 interface UseGyroscopeOptions {
   /** Glättungsfaktor pro Frame (0.05 – 0.25) */
@@ -39,7 +39,17 @@ export function useGyroscope(
   }, []);
 
   const requestPermission = useCallback(async (): Promise<GyroStatus> => {
-    if (typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) {
+    if (typeof window === 'undefined') {
+      setStatus('mouse');
+      return 'mouse';
+    }
+
+    if (!window.isSecureContext) {
+      setStatus('no-https');
+      return 'no-https';
+    }
+
+    if (!('DeviceOrientationEvent' in window)) {
       setStatus('mouse');
       return 'mouse';
     }
@@ -59,8 +69,8 @@ export function useGyroscope(
         setStatus('denied');
         return 'denied';
       } catch {
-        setStatus('mouse');
-        return 'mouse';
+        setStatus('denied');
+        return 'denied';
       }
     }
 

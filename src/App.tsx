@@ -34,8 +34,10 @@ export function App() {
   }, [phase, currentSlide.audioTrack]);
 
   const handleUnlockAndStart = async () => {
-    await audioManager.unlock();
-    await requestPermission();
+    // Wichtig für iOS Safari: requestPermission() muss synchron im Tap-Handler starten (vor jedem await)
+    const gyroPromise = requestPermission();
+    const audioPromise = audioManager.unlock();
+    await Promise.all([gyroPromise, audioPromise]);
     goNext();
   };
 
