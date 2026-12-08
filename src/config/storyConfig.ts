@@ -32,8 +32,8 @@ export const STORY_CONFIG = {
   /** Referenz-Startdatum: 13.12.2024, 00:00 Uhr CET */
   anniversaryStartIso: '2024-12-13T00:00:00+01:00',
 
-  /** PIN für den Pre-Roll-Screen (0b) – später frei anpassbar */
-  pinCode: '1312',
+  /** 6-stelliger PIN für den Pre-Roll-Screen (0b) */
+  pinCode: '131224',
 
   /** Kapitel-Übersicht für Slide 2 */
   chapters: [
