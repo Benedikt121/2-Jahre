@@ -110,7 +110,7 @@ export const STORY_CONFIG = {
       subtitle: 'Ton an & tippen zum Starten',
       interactive: true,
       audioTrack: null,
-      gradient: ['#581c87', '#1e1b4b'],
+      gradient: ['#7c3aed', '#db2777'],
     },
     {
       id: 2,

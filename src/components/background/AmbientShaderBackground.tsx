@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { audioManager } from '../../services/audioManager';
 
 interface AmbientShaderBackgroundProps {
   /** 2–3 Hex-Farben für das aktuelle Kapitel */
@@ -44,42 +45,94 @@ const FRAG_SRC = `
   uniform vec2 u_res;
   uniform vec2 u_tilt;
   uniform float u_dim;
+  uniform float u_beat;
   uniform vec3 u_c1;
   uniform vec3 u_c2;
   uniform vec3 u_c3;
 
-  // Große, ultra-weiche, abstrakte Farbflächen (ruhige Bewegung, null unruhige Details)
+  // 2D-Hash für organisches 35mm-Analog-Grain (~12 fps)
+  float hash12(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+
+  // Sanfte elliptische Apple-Music-Farbfelder (abgestimmt auf iPhone-Hochformat)
+  float softField(vec2 p, vec2 center, vec2 radii, float angle) {
+    vec2 d = p - center;
+    float cs = cos(angle);
+    float sn = sin(angle);
+    vec2 rot = vec2(d.x * cs - d.y * sn, d.x * sn + d.y * cs) / radii;
+    return exp(-dot(rot, rot) * 2.2);
+  }
+
   void main() {
     vec2 uv = v_uv;
     float aspect = u_res.x / max(u_res.y, 1.0);
-    vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+    // Auf kürzere Seite normieren, damit Formen im iPhone-Hochformat klar sichtbar & plastisch sind
+    vec2 p = (uv - 0.5) * vec2(min(aspect, 1.0), min(1.0 / max(aspect, 0.001), 1.0)) * 2.0;
 
-    // Dezenter Gyroskop-/Maus-Parallax
-    p += u_tilt * 0.14;
+    // Zweischichtiger Gyroskop-Parallax (tiefe Farbwolke + gegenläufiger Lichtschimmer)
+    vec2 pDeep = p + u_tilt * 0.16;
+    vec2 pVeil = p - u_tilt * 0.22;
 
-    float t = u_time * 0.48;
+    float t = u_time * 0.55;
+    float pulse = 1.0 + u_beat * 0.22;
 
-    // Drei große, sanft driftende Licht-Zentren
-    vec2 c1Pos = vec2(sin(t * 0.72) * 0.34, cos(t * 0.58) * 0.28 + 0.12);
-    vec2 c2Pos = vec2(cos(t * 0.61 + 1.8) * 0.38, sin(t * 0.67 + 0.7) * 0.32 - 0.14);
-    vec2 c3Pos = vec2(sin(t * 0.52 + 3.4) * 0.32, cos(t * 0.49 + 2.2) * 0.34);
+    // 4 klar getrennte, samtige Farbwolken, die organisch über den Screen driften
+    float f1 = softField(
+      pDeep,
+      vec2(sin(t * 0.72) * 0.42 - 0.10, cos(t * 0.58) * 0.52 + 0.22),
+      vec2(0.62, 0.44) * pulse,
+      t * 0.24
+    );
+    float f2 = softField(
+      pDeep,
+      vec2(cos(t * 0.64 + 1.8) * 0.45 + 0.12, sin(t * 0.68 + 0.9) * 0.55 - 0.25),
+      vec2(0.58, 0.48) * pulse,
+      -t * 0.20 + 0.8
+    );
+    float f3 = softField(
+      pDeep,
+      vec2(sin(t * 0.51 + 3.5) * 0.40, cos(t * 0.49 + 2.2) * 0.58),
+      vec2(0.52, 0.56) * pulse,
+      t * 0.16 + 1.5
+    );
+    float f4 = softField(
+      pDeep,
+      vec2(cos(t * 0.44 + 4.9) * 0.36 - 0.08, sin(t * 0.53 + 2.8) * 0.48 + 0.08),
+      vec2(0.46, 0.40),
+      -t * 0.14
+    );
 
-    float b1 = exp(-dot(p - c1Pos, p - c1Pos) * 2.1);
-    float b2 = exp(-dot(p - c2Pos, p - c2Pos) * 1.85);
-    float b3 = exp(-dot(p - c3Pos, p - c3Pos) * 2.3);
+    // Satte OLED-Basis + leuchtende Farbwolken mit klaren hell/dunkel-Kontrasten
+    vec3 base = vec3(0.032, 0.030, 0.052);
+    vec3 cAccent = mix(u_c1, u_c2, 0.5) * 1.15 + vec3(0.06, 0.02, 0.10);
 
-    vec3 base = vec3(0.032, 0.032, 0.044);
-    vec3 col = base;
-    col += u_c1 * b1 * 0.95;
-    col += u_c2 * b2 * 0.85;
-    col += u_c3 * b3 * 0.65;
+    vec3 glow = vec3(0.0);
+    glow += u_c1 * f1 * 0.95;
+    glow += u_c2 * f2 * 0.88;
+    glow += u_c3 * f3 * 0.65;
+    glow += cAccent * f4 * 0.55;
 
-    // Sanftes Tonemapping & Dimmung
-    col = mix(base, col, u_dim);
+    // Gegenläufiger Vordergrund-Lichtschimmer (spürbare 3D-Tiefe beim Kippen)
+    float veil = softField(
+      pVeil,
+      vec2(sin(t * 0.40 + 1.1) * 0.36, cos(t * 0.46 + 0.4) * 0.46),
+      vec2(0.42, 0.30) * pulse,
+      t * 0.28
+    );
+    vec3 veilColor = mix(u_c1, vec3(1.0, 0.78, 0.92), 0.35);
+    glow += veilColor * veil * (0.34 + u_beat * 0.35);
 
-    // Subtiles Film-Grain gegen Color-Banding auf OLED-Displays
-    float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
-    col += (grain - 0.5) * 0.012;
+    // Soft-Screen-Tonemapping mit dezentem, organischem Musik-Atmen
+    vec3 luminous = 1.0 - exp(-glow * (1.15 + u_beat * 0.42));
+    vec3 col = mix(base, base + luminous * (0.88 + u_beat * 0.12), u_dim);
+
+    // Lebendiges 35mm-Analog-Film-Grain (~12 fps)
+    float grainFrame = floor(u_time * 12.0);
+    float grain = hash12(gl_FragCoord.xy + vec2(grainFrame * 17.3, grainFrame * 31.7));
+    col += (grain - 0.5) * 0.028;
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -116,7 +169,7 @@ export function AmbientShaderBackground({
     hexToRgb(colors[1]),
     hexToRgb(colors[2] ?? colors[1]),
   ]);
-  const targetDimRef = useRef<number>(dimmed ? 0.52 : 0.95);
+  const targetDimRef = useRef<number>(dimmed ? 0.68 : 1.0);
 
   useEffect(() => {
     targetColorsRef.current = [
@@ -127,7 +180,7 @@ export function AmbientShaderBackground({
   }, [colors]);
 
   useEffect(() => {
-    targetDimRef.current = dimmed ? 0.52 : 0.95;
+    targetDimRef.current = dimmed ? 0.68 : 1.0;
   }, [dimmed]);
 
   useEffect(() => {
@@ -172,6 +225,7 @@ export function AmbientShaderBackground({
     const uRes = gl.getUniformLocation(program, 'u_res');
     const uTilt = gl.getUniformLocation(program, 'u_tilt');
     const uDim = gl.getUniformLocation(program, 'u_dim');
+    const uBeat = gl.getUniformLocation(program, 'u_beat');
     const uC1 = gl.getUniformLocation(program, 'u_c1');
     const uC2 = gl.getUniformLocation(program, 'u_c2');
     const uC3 = gl.getUniformLocation(program, 'u_c3');
@@ -180,6 +234,7 @@ export function AmbientShaderBackground({
     const curC2: [number, number, number] = [...targetColorsRef.current[1]!];
     const curC3: [number, number, number] = [...targetColorsRef.current[2]!];
     let curDim = targetDimRef.current;
+    let curBeat = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -228,6 +283,10 @@ export function AmbientShaderBackground({
       lerpVec3(curC3, t3!, lerpSpeed);
       curDim += (targetDimRef.current - curDim) * lerpSpeed;
 
+      // Sanftes Musik-Atmen aus dem AudioManager-Analyser
+      const rawBeat = audioManager.getBassLevel();
+      curBeat += (rawBeat - curBeat) * Math.min(1, dt * 10.0);
+
       const el = gyroSourceRef?.current ?? document.documentElement;
       const rx = Number.parseFloat(el.style.getPropertyValue('--rx')) || 0;
       const ry = Number.parseFloat(el.style.getPropertyValue('--ry')) || 0;
@@ -236,6 +295,7 @@ export function AmbientShaderBackground({
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform2f(uTilt, ry, -rx);
       gl.uniform1f(uDim, curDim);
+      gl.uniform1f(uBeat, curBeat);
       gl.uniform3fv(uC1, curC1);
       gl.uniform3fv(uC2, curC2);
       gl.uniform3fv(uC3, curC3);

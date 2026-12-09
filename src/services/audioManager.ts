@@ -14,6 +14,8 @@ class AudioManager {
   private unlocked = false;
   private pausedByVisibility = false;
   private baseVolume = 0.75;
+  private analyser: AnalyserNode | null = null;
+  private freqData: Uint8Array<ArrayBuffer> | null = null;
 
   constructor() {
     if (typeof document !== 'undefined') {
@@ -32,6 +34,7 @@ class AudioManager {
       if (ctx && ctx.state === 'suspended') {
         await ctx.resume();
       }
+      this.setupAnalyser();
       this.unlocked = true;
     } catch (err) {
       console.warn('[AudioManager] AudioContext konnte nicht entsperrt werden:', err);
@@ -163,6 +166,46 @@ class AudioManager {
 
     howl.volume(volume);
     howl.play();
+  }
+
+  /**
+   * Liefert einen dynamischen Bass-Kick-Pegel (0..1) für Musik-Atmen im Hintergrund-Shader.
+   * Gibt 0 zurück, solange kein Audio läuft oder stummgeschaltet ist.
+   */
+  public getBassLevel(): number {
+    if (this.muted || !this.currentHowl?.playing()) return 0;
+    if (!this.analyser) {
+      this.setupAnalyser();
+    }
+    if (!this.analyser || !this.freqData) return 0;
+
+    this.analyser.getByteFrequencyData(this.freqData);
+    // Untere Bass-Bins (~40–180 Hz) mitteln und Kontrast per Kurve betonen
+    let sum = 0;
+    const bins = 6;
+    for (let i = 1; i <= bins; i++) {
+      sum += this.freqData[i] ?? 0;
+    }
+    const normalized = sum / (bins * 255);
+    const punch = Math.pow(Math.max(0, (normalized - 0.18) / 0.82), 1.8);
+    return Math.min(1, Math.max(0, punch));
+  }
+
+  private setupAnalyser(): void {
+    if (this.analyser) return;
+    try {
+      const ctx = Howler.ctx;
+      const masterGain = Howler.masterGain;
+      if (!ctx || !masterGain) return;
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.55;
+      masterGain.connect(analyser);
+      this.analyser = analyser;
+      this.freqData = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));
+    } catch {
+      // Falls Web Audio Analyser nicht verfügbar ist, bleibt getBassLevel() still bei 0
+    }
   }
 
   private handleVisibilityChange = (): void => {
