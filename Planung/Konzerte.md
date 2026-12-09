@@ -4,7 +4,6 @@
 - [x] Soundclash 13.12. Düsseldorf  ✅  
 2025    
 - [x] Eli preiss 08.03. Stuttgart ✅  
-- [x] Sampagne 28.03. Berlin pop-up ✅  
 - [x] Levin Liam 18.04. Berlin ✅  
 - [x] BHZ 29.04. Berlin ✅  
 - [x] Pashanim 15.05. Stuttgart ✅  

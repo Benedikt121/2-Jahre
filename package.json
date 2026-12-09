@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "upload": "node scripts/asset-uploader.mjs",
+    "optimize-videos": "node scripts/optimize-videos.mjs"
   },
   "dependencies": {
     "howler": "^2.2.4",
@@ -23,6 +25,7 @@
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "@vitejs/plugin-react": "^4.5.0",
+    "ffmpeg-static": "^5.3.0",
     "tailwindcss": "^4.1.7",
     "typescript": "~5.8.3",
     "vite": "^6.3.5"
