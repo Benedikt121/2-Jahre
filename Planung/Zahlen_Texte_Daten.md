@@ -14,13 +14,13 @@ Kapitel 2:
 Rückseite Text: "Arschgeiles (hihi) Konzert mit unangenehmer, aber trotzdem wichtigsten Nacht meines Lebens :)"
 Discord Nachrichten nach 13.12.24: 337 messages, 36 media, 84 Links, 40 Files
 Discord Nachrichten zwischen anfang 24 und 13.12.24: 1000+ messages, 158 Media, 52 Links, 161 Files
-Whatsapp Nachrichten: In WhatsApp Chat - Tati_3.zip
-Anrufe: Brauche noch hilfe beim daten bekommen
+Whatsapp Nachrichten: 19.006 Nachrichten ab 13.12.24 (Bene: 9.198, Tati: 9.808; gesamt seit 26.10.24: 19.284) -> Gesamt mit Discord ab 13.12.24: 19.343 Nachrichten
+Anrufe (ab 13.12.24): 401 angenommene Anrufe (516 inkl. Verpasst/Abgebrochen), 952 Std. 38 Min. Gesamtdauer (~39,7 Tage am Stück), längster Anruf: 16 Std. 12 Min. (13.09.25)
 Anzahl Fahrten (Stuttgart <-> Berlin oder andersrum):
     - 25.10.24: Stuttgart -> Berlin (Bene)
     - 27.10.24: Berlin -> Stuttgart (Hin und Rückfahrt: 87,98€)
     - 27.12.24: Stuttgart -> Berlin (Flixtrain, Bene)
-    - 02.01.24: Berlin -> Stuttgart (Flixtrain, Hin und zurück: 65.99€)
+    - 02.01.25: Berlin -> Stuttgart (Flixtrain, Hin und zurück: 65.99€)
     - 30.01.25: Stuttgart -> Berlin (Bene)
     - 02.02.25: Berlin -> Stuttgart (Hin und Rückfahrt: 75,89€)
     - 06.02.25: Stuttgart -> Berlin (Bene)
@@ -59,6 +59,7 @@ Anzahl Fahrten (Stuttgart <-> Berlin oder andersrum):
     - 25.08.26: Stuttgart -> Berlin (Beide)
     - 31.08.26: Berlin -> Stuttgart (Beide, Hin und Rückfahrt: 118,96€)
     - mindestens noch einmal tatjana hin und zurück (approximieren)
+    - Zusammenfassung Pendeln: ca. 41 Fahrten (~39 ab 13.12.24), ca. 1.860€ Gesamtkosten (bekannt ohne Bruder-Anteil HH: 1.599,69€ + 7 approx. Strecken à ~37€), ca. 26.200 km (~640 km/Strecke)
 
 Konzerte: 
     - Siehe Planung/Konzerte (haken emoji heißt "waren wir schon", angekreuzt heißt "Ticket gekauft", nicht angekreuzt: "geplant"). Anbei auch screenshot, wie die liste in der Notizen app aussieht (in markdown stehen nur die gemeinsamen).
