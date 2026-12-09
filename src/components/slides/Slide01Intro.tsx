@@ -6,6 +6,8 @@ import { MediaPlaceholder } from '../ui/MediaPlaceholder';
 
 interface Slide01IntroProps {
   onStart: () => void;
+  /** Wenn true (z. B. beim Zurückkehren auf Slide 1), direkt im finalen Sekunden- + Bild-State starten */
+  initialCompleted?: boolean;
 }
 
 interface UnitStep {
@@ -87,16 +89,22 @@ function getNumberSizeClass(charCount: number): string {
  * - Bleibt bei laufenden Sekunden stehen und blendet rechts das Cover-Bild ein
  * - Erst ab den Sekunden erscheint „Ton an & tippen zum Starten“ und entsperrt beim Tap Audio + Gyroskop
  */
-export function Slide01Intro({ onStart }: Slide01IntroProps) {
+export function Slide01Intro({
+  onStart,
+  initialCompleted = false,
+}: Slide01IntroProps) {
   const timer = useLiveTimer(1000);
-  const [stepIndex, setStepIndex] = useState(0);
+  const lastStepIndex = UNIT_STEPS.length - 1;
+  const [stepIndex, setStepIndex] = useState(
+    initialCompleted ? lastStepIndex : 0
+  );
   const [displayValue, setDisplayValue] = useState<number>(() =>
-    UNIT_STEPS[0]!.getValue(timer)
+    UNIT_STEPS[initialCompleted ? lastStepIndex : 0]!.getValue(timer)
   );
   const [isLeaving, setIsLeaving] = useState(false);
 
   const currentStep = UNIT_STEPS[stepIndex]!;
-  const isAtSeconds = stepIndex === UNIT_STEPS.length - 1;
+  const isAtSeconds = stepIndex === lastStepIndex;
 
   const timerRef = useRef<LiveTimerValues>(timer);
   timerRef.current = timer;
@@ -104,6 +112,7 @@ export function Slide01Intro({ onStart }: Slide01IntroProps) {
   const numberSpanRef = useRef<HTMLSpanElement | null>(null);
   const isCountingRef = useRef<boolean>(false);
   const morphRafRef = useRef<number>(0);
+  const skipInitialCountRef = useRef<boolean>(initialCompleted);
 
   // Automatisch durch die Einheiten bis zu den Sekunden wechseln
   useEffect(() => {
@@ -123,7 +132,8 @@ export function Slide01Intro({ onStart }: Slide01IntroProps) {
     const initialTarget = step.getValue(timerRef.current);
     setDisplayValue(initialTarget);
 
-    if (initialTarget <= 5) {
+    if (skipInitialCountRef.current || initialTarget <= 5) {
+      skipInitialCountRef.current = false;
       isCountingRef.current = false;
       if (numberSpanRef.current) {
         numberSpanRef.current.textContent = NUMBER_FORMAT.format(initialTarget);
@@ -257,12 +267,16 @@ export function Slide01Intro({ onStart }: Slide01IntroProps) {
             <AnimatePresence>
               {isAtSeconds && (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.94, y: 14, rotate: 2.2 }}
+                  initial={
+                    initialCompleted
+                      ? { opacity: 1, scale: 1, y: 0, rotate: 1.5 }
+                      : { opacity: 0, scale: 0.94, y: 14, rotate: 2.2 }
+                  }
                   animate={{ opacity: 1, scale: 1, y: 0, rotate: 1.5 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{
-                    duration: 1.85,
-                    delay: 0.3,
+                    duration: initialCompleted ? 0.25 : 1.85,
+                    delay: initialCompleted ? 0 : 0.3,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="w-full max-w-[215px] overflow-hidden rounded-2xl shadow-[0_22px_50px_rgba(0,0,0,0.65)] ring-1 ring-white/15 sm:max-w-[260px]"

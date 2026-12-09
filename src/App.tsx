@@ -28,6 +28,14 @@ export function App() {
   } = useStoryNav();
 
   const [isMuted, setIsMuted] = useState(false);
+  const [introCompleted, setIntroCompleted] = useState(false);
+
+  // Sobald Slide 1 einmal verlassen wurde, beim Zurückkehren direkt den finalen Sekunden-State zeigen
+  useEffect(() => {
+    if (phase === 'story' && slideId > 1 && !introCompleted) {
+      setIntroCompleted(true);
+    }
+  }, [phase, slideId, introCompleted]);
 
   // Kapitel-Audio beim Slide-Wechsel sanft überblenden (sobald Audio entsperrt)
   useEffect(() => {
@@ -36,6 +44,7 @@ export function App() {
   }, [phase, currentSlide.audioTrack]);
 
   const handleUnlockAndStart = async () => {
+    setIntroCompleted(true);
     // Wichtig für iOS Safari: requestPermission() muss synchron im Tap-Handler starten (vor jedem await)
     const gyroPromise = requestPermission();
     const audioPromise = audioManager.unlock();
@@ -91,7 +100,10 @@ export function App() {
 
           <div className="min-h-0 flex-1">
             {slideId === 1 ? (
-              <Slide01Intro onStart={handleUnlockAndStart} />
+              <Slide01Intro
+                onStart={handleUnlockAndStart}
+                initialCompleted={introCompleted}
+              />
             ) : slideId === 2 ? (
               <Slide02Overview onNext={goNext} onPrev={goPrev} />
             ) : (
