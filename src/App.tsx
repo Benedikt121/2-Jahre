@@ -7,6 +7,7 @@ import { ProgressBar } from './components/ui/ProgressBar';
 import { InstallScreen } from './components/slides/InstallScreen';
 import { PinScreen } from './components/slides/PinScreen';
 import { Slide01Intro } from './components/slides/Slide01Intro';
+import { Slide02Overview } from './components/slides/Slide02Overview';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -91,6 +92,8 @@ export function App() {
           <div className="min-h-0 flex-1">
             {slideId === 1 ? (
               <Slide01Intro onStart={handleUnlockAndStart} />
+            ) : slideId === 2 ? (
+              <Slide02Overview onNext={goNext} onPrev={goPrev} />
             ) : (
               <SlidePlaceholderView
                 slide={currentSlide}

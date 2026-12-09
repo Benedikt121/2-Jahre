@@ -24,7 +24,7 @@ export interface SlideMeta {
   subtitle: string;
   interactive: boolean;
   audioTrack: AudioTrackId | null;
-  gradient: [string, string];
+  gradient: readonly [string, string] | readonly [string, string, string];
   sampleAssetPath?: string;
 }
 
@@ -38,13 +38,14 @@ export const STORY_CONFIG = {
   /** Cover-Bild auf Slide 1 (erscheint rechts ab den Sekunden) */
   introCoverImage: 'images/cover-bild.jpeg',
 
-  /** Kapitel-Übersicht für Slide 2 */
+  /** Überschrift & Kapitel-Übersicht für Slide 2 (hier jederzeit frei anpassbar) */
+  overviewHeading: 'Worauf wir zurück schauen',
   chapters: [
-    'Wie alles begann',
+    'Der Beginn',
     'Tag 1',
     '2 Jahre in Zahlen',
     'Unterwegs & was uns verbindet',
-    'Was noch kommt',
+    'Weitere Jahre',
   ],
 
   /** Audio-Tracks je Kapitel */
@@ -120,7 +121,7 @@ export const STORY_CONFIG = {
       subtitle: '5 Kapitel unseres 2-Jahres-Wrapped',
       interactive: false,
       audioTrack: 'chapter1',
-      gradient: ['#1e1b4b', '#312e81'],
+      gradient: ['#be185d', '#ea580c', '#7c2d12'],
     },
     {
       id: 3,
