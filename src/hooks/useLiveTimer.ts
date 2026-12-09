@@ -6,6 +6,7 @@ export interface LiveTimerValues {
   totalMinutes: number;
   totalHours: number;
   totalDays: number;
+  totalWeeks: number;
   approxMonths: number;
   approxYears: number;
 }
@@ -18,6 +19,7 @@ function computeElapsed(nowMs: number): LiveTimerValues {
   const totalMinutes = Math.floor(totalSeconds / 60);
   const totalHours = Math.floor(totalMinutes / 60);
   const totalDays = Math.floor(totalHours / 24);
+  const totalWeeks = Math.floor(totalDays / 7);
   const approxMonths = Math.floor(totalDays / 30.4375);
   const approxYears = Math.floor(totalDays / 365.25);
 
@@ -26,6 +28,7 @@ function computeElapsed(nowMs: number): LiveTimerValues {
     totalMinutes,
     totalHours,
     totalDays,
+    totalWeeks,
     approxMonths,
     approxYears,
   };

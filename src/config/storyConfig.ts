@@ -35,6 +35,9 @@ export const STORY_CONFIG = {
   /** 6-stelliger PIN für den Pre-Roll-Screen (0b) */
   pinCode: '131224',
 
+  /** Cover-Bild auf Slide 1 (erscheint rechts ab den Sekunden) */
+  introCoverImage: 'images/cover-bild.jpeg',
+
   /** Kapitel-Übersicht für Slide 2 */
   chapters: [
     'Wie alles begann',
@@ -107,7 +110,7 @@ export const STORY_CONFIG = {
       subtitle: 'Ton an & tippen zum Starten',
       interactive: true,
       audioTrack: null,
-      gradient: ['#09090b', '#18181b'],
+      gradient: ['#581c87', '#1e1b4b'],
     },
     {
       id: 2,

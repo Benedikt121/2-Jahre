@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { audioManager } from './services/audioManager';
 import { useGyroscope } from './hooks/useGyroscope';
 import { useStoryNav } from './hooks/useStoryNav';
+import { AmbientShaderBackground } from './components/background/AmbientShaderBackground';
 import { ProgressBar } from './components/ui/ProgressBar';
 import { InstallScreen } from './components/slides/InstallScreen';
 import { PinScreen } from './components/slides/PinScreen';
+import { Slide01Intro } from './components/slides/Slide01Intro';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -36,7 +38,10 @@ export function App() {
     // Wichtig für iOS Safari: requestPermission() muss synchron im Tap-Handler starten (vor jedem await)
     const gyroPromise = requestPermission();
     const audioPromise = audioManager.unlock();
-    await Promise.all([gyroPromise, audioPromise]);
+    const fadeDelay = new Promise<void>((resolve) =>
+      window.setTimeout(resolve, 360)
+    );
+    await Promise.all([gyroPromise, audioPromise, fadeDelay]);
     goNext();
   };
 
@@ -45,20 +50,20 @@ export function App() {
     setIsMuted(nextMuted);
   };
 
-  const [bgFrom, bgTo] = currentSlide.gradient;
-
   return (
     <main
       ref={containerRef}
-      className="relative flex h-dvh w-full flex-col overflow-hidden bg-zinc-950 text-zinc-50 transition-colors duration-700"
-      style={
-        phase === 'story'
-          ? {
-              backgroundImage: `radial-gradient(circle at 20% 15%, ${bgFrom}, transparent 65%), linear-gradient(160deg, ${bgFrom} 0%, ${bgTo} 55%, #09090b 100%)`,
-            }
-          : undefined
-      }
+      className="relative flex h-dvh w-full flex-col overflow-hidden bg-zinc-950 text-zinc-50"
     >
+      {/* Animierter WebGL-Aurora-Hintergrund für alle Story-Slides (auf Slide 1 stark gedimmt) */}
+      {phase === 'story' && (
+        <AmbientShaderBackground
+          colors={currentSlide.gradient}
+          dimmed={slideId === 1}
+          gyroSourceRef={containerRef}
+        />
+      )}
+
       {/* Pre-Roll 0a: Install-Check (nur wenn nicht im Standalone-Modus) */}
       {phase === 'install' && <InstallScreen onDevSkip={skipInstall} />}
 
@@ -72,28 +77,34 @@ export function App() {
 
       {/* Story-Bühne (Slides 1–14) */}
       {phase === 'story' && (
-        <div className="flex h-full w-full flex-col">
-          <header className="px-4 pt-safe">
-            <ProgressBar
-              total={totalSlides}
-              current={slideId}
-              onSelect={goToSlide}
-            />
-          </header>
+        <div className="relative z-10 flex h-full w-full flex-col">
+          {slideId > 1 && (
+            <header className="px-4 pt-safe">
+              <ProgressBar
+                total={totalSlides}
+                current={slideId}
+                onSelect={goToSlide}
+              />
+            </header>
+          )}
 
           <div className="min-h-0 flex-1">
-            <SlidePlaceholderView
-              slide={currentSlide}
-              totalSlides={totalSlides}
-              isPaused={isPaused}
-              isMuted={isMuted}
-              gyroStatus={gyroStatus}
-              onPrev={goPrev}
-              onNext={goNext}
-              onTogglePause={togglePause}
-              onToggleMute={handleToggleMute}
-              onUnlockSensors={handleUnlockAndStart}
-            />
+            {slideId === 1 ? (
+              <Slide01Intro onStart={handleUnlockAndStart} />
+            ) : (
+              <SlidePlaceholderView
+                slide={currentSlide}
+                totalSlides={totalSlides}
+                isPaused={isPaused}
+                isMuted={isMuted}
+                gyroStatus={gyroStatus}
+                onPrev={goPrev}
+                onNext={goNext}
+                onTogglePause={togglePause}
+                onToggleMute={handleToggleMute}
+                onUnlockSensors={handleUnlockAndStart}
+              />
+            )}
           </div>
         </div>
       )}
