@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { LayoutGroup } from 'motion/react';
+import { STORY_CONFIG } from './config/storyConfig';
 import { audioManager } from './services/audioManager';
 import { useGyroscope } from './hooks/useGyroscope';
 import { useStoryNav } from './hooks/useStoryNav';
@@ -8,6 +10,7 @@ import { InstallScreen } from './components/slides/InstallScreen';
 import { PinScreen } from './components/slides/PinScreen';
 import { Slide01Intro } from './components/slides/Slide01Intro';
 import { Slide02Overview } from './components/slides/Slide02Overview';
+import { Slide03OnlineBegin } from './components/slides/Slide03OnlineBegin';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -29,6 +32,12 @@ export function App() {
 
   const [isMuted, setIsMuted] = useState(false);
   const [introCompleted, setIntroCompleted] = useState(false);
+  const [discordCallActive, setDiscordCallActive] = useState(false);
+  const [discordCallSeconds, setDiscordCallSeconds] = useState<number>(
+    STORY_CONFIG.onlineBegin.discord.initialCallSeconds
+  );
+  const prevSlideIdRef = useRef<number>(slideId);
+  const [slide3InitialPhase, setSlide3InitialPhase] = useState<1 | 2>(1);
 
   // Sobald Slide 1 einmal verlassen wurde, beim Zurückkehren direkt den finalen Sekunden-State zeigen
   useEffect(() => {
@@ -36,6 +45,26 @@ export function App() {
       setIntroCompleted(true);
     }
   }, [phase, slideId, introCompleted]);
+
+  // Beim Zurückkehren von Slide 4 -> Slide 3 direkt in Phase 2 (Twitch + Discord) starten
+  useEffect(() => {
+    if (slideId === 3 && prevSlideIdRef.current > 3) {
+      setSlide3InitialPhase(2);
+      setDiscordCallActive(true);
+    } else if (slideId === 3 && prevSlideIdRef.current < 3) {
+      setSlide3InitialPhase(1);
+    }
+    prevSlideIdRef.current = slideId;
+  }, [slideId]);
+
+  // Durchlaufender Discord-Call-Timer (läuft nahtlos von Slide 3 Phase 2 in Slide 4 weiter)
+  useEffect(() => {
+    if (!discordCallActive) return;
+    const id = window.setInterval(() => {
+      setDiscordCallSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [discordCallActive]);
 
   // Kapitel-Audio beim Slide-Wechsel sanft überblenden (sobald Audio entsperrt)
   useEffect(() => {
@@ -98,29 +127,39 @@ export function App() {
             </header>
           )}
 
-          <div className="min-h-0 flex-1">
-            {slideId === 1 ? (
-              <Slide01Intro
-                onStart={handleUnlockAndStart}
-                initialCompleted={introCompleted}
-              />
-            ) : slideId === 2 ? (
-              <Slide02Overview onNext={goNext} onPrev={goPrev} />
-            ) : (
-              <SlidePlaceholderView
-                slide={currentSlide}
-                totalSlides={totalSlides}
-                isPaused={isPaused}
-                isMuted={isMuted}
-                gyroStatus={gyroStatus}
-                onPrev={goPrev}
-                onNext={goNext}
-                onTogglePause={togglePause}
-                onToggleMute={handleToggleMute}
-                onUnlockSensors={handleUnlockAndStart}
-              />
-            )}
-          </div>
+          <LayoutGroup>
+            <div className="min-h-0 flex-1">
+              {slideId === 1 ? (
+                <Slide01Intro
+                  onStart={handleUnlockAndStart}
+                  initialCompleted={introCompleted}
+                />
+              ) : slideId === 2 ? (
+                <Slide02Overview onNext={goNext} onPrev={goPrev} />
+              ) : slideId === 3 ? (
+                <Slide03OnlineBegin
+                  initialPhase={slide3InitialPhase}
+                  callSeconds={discordCallSeconds}
+                  onDiscordEnter={() => setDiscordCallActive(true)}
+                  onNext={goNext}
+                  onPrev={goPrev}
+                />
+              ) : (
+                <SlidePlaceholderView
+                  slide={currentSlide}
+                  totalSlides={totalSlides}
+                  isPaused={isPaused}
+                  isMuted={isMuted}
+                  gyroStatus={gyroStatus}
+                  onPrev={goPrev}
+                  onNext={goNext}
+                  onTogglePause={togglePause}
+                  onToggleMute={handleToggleMute}
+                  onUnlockSensors={handleUnlockAndStart}
+                />
+              )}
+            </div>
+          </LayoutGroup>
         </div>
       )}
     </main>

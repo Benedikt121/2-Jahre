@@ -101,6 +101,40 @@ export const STORY_CONFIG = {
     vinylCrackle: '/assets/audio/sfx-vinyl-crackle.mp3',
   } satisfies Record<SfxId, string>,
 
+  /** Daten für Slide 3 (Online-Beginn: Twitch-Chat & Discord-Call) */
+  onlineBegin: {
+    title: 'Frühes kennenlernen',
+    twitchLogo: '/icons/Twitch Icon.png',
+    twitchUsers: {
+      bene: {
+        name: 'TaxifahrerKarl',
+        color: '#8a2be2',
+        badge: 'images/Badge_Bene.png',
+      },
+      tati: {
+        name: 'Teletatii',
+        color: '#ff69b4',
+        badge: 'images/badge_Tati.png',
+      },
+    },
+    twitchMessages: [
+      { id: 'm1', sender: 'tati' as const, text: '', emotes: ['images/emote1.webp'] },
+      { id: 'm2', sender: 'bene' as const, text: 'yoo tati', emotes: ['images/emote2.webp'] },
+      { id: 'm3', sender: 'tati' as const, text: 'alo', emotes: ['images/emote3.avif'] },
+      { id: 'm4', sender: 'bene' as const, text: 'dc?', emotes: ['images/emote1.webp'] },
+      { id: 'm5', sender: 'tati' as const, text: 'gleich da', emotes: ['images/emote2.webp', 'images/emote3.avif'] },
+    ],
+    discord: {
+      channelLabel: 'Pleb | TALK1',
+      /** Symbolischer Late-Night-Start: 03:42:10 */
+      initialCallSeconds: 3 * 3600 + 42 * 60 + 10,
+      users: [
+        { id: 'bene', name: 'Bene', avatar: 'images/discord-bene.png' },
+        { id: 'tati', name: 'Tatollini', avatar: 'images/discord-tati.png' },
+      ],
+    },
+  },
+
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [
     {
@@ -127,12 +161,12 @@ export const STORY_CONFIG = {
       id: 3,
       slug: 'online-begin',
       chapter: 'Kapitel 1 · Wie alles begann',
-      title: 'Der ganz frühe Beginn',
+      title: 'Frühes kennenlernen',
       subtitle: 'Twitch-Chat & Discord-Call',
       interactive: false,
       audioTrack: 'chapter1',
-      gradient: ['#4c1d95', '#3730a3'],
-      sampleAssetPath: 'images/discord-avatar-01.webp',
+      gradient: ['#9146FF', '#5865F2', '#1e1b4b'],
+      sampleAssetPath: 'images/discord-bene.png',
     },
     {
       id: 4,
