@@ -1,0 +1,8 @@
+{
+"uuid": "ee265467-8542-4029-bbc7-f19f45eb68ba",
+"borderData": [ 0, 0, 0, 0 ],
+"pixelsPerUnit": 160,
+"minFilter": "Nearest",
+"minFilter": "Nearest",
+"dontPack": false
+}

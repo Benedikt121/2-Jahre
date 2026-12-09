@@ -1,0 +1,671 @@
+<items>
+    <!--  HEAD  -->
+    <item name="pale-hat" title="@PALE_HAT" rarity="common" slot="head" > </item>
+    <item name="blue-hat" title="@BLUE_HAT" rarity="common" slot="head"> </item>
+    <item name="white-hat" title="@WHITE_HAT" rarity="common" slot="head"> </item>
+    <item name="damaged-hat" title="@DAMAGED_HAT" rarity="common" slot="head"> </item>
+    <item name="cracked-sunglasses" title="@CRACKED_SUNGLASSES" rarity="common" slot="head"> </item>
+    <item name="green-beanie" title="@GREEN_BEANIE" rarity="common" slot="head"> </item>
+    <item name="rusty-bucket" title="@RUSTY_BUCKET" rarity="common" slot="head"> </item>
+    <item name="plastic-shower-cap" title="@PLASTIC_SHOWER_CAP" rarity="common" slot="head"> </item>
+    <item name="beanie-with-headlamp" title="@BEANIE_WITH_HEADLAMP" rarity="common" slot="head"> </item>
+    <item name="knitted-mask" title="@KNITTED_MASK" rarity="common" slot="head"> </item>
+    <item name="foil-hat" title="@FOIL_HAT" rarity="common" slot="head"> </item>
+    <item name="kates-scarf" title="@KATES_SCARF" rarity="rare" slot="head">
+        <perk type="perfectItemChance" start="5">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="5">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="ear-warmers" title="@EAR_WARMERS" rarity="rare" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="15">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="wool-hat" title="@WOOL_HAT" rarity="rare" slot="head">
+        <perk type="instantItemChance" workerTags="player" start="15">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="cat-headphones" title="@CAT_HEADPHONES" rarity="rare" slot="head">
+        <perk type="WorkerTagWalkingSpeed" start="5">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="perfectItemChance" start="5">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="purple-hat" title="@PURPLE_HAT" rarity="rare" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="orange-hat" title="@ORANGE_HAT" rarity="rare" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="cracked-goggles" title="@CRACKED_GOGGLES" rarity="rare" slot="head">
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+    </item>
+    <item name="bonerama-panoramic" title="@BONERAMA_PANORAMIC" rarity="epic" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="35">@CHARACTER_SPEED</perk>
+    </item>
+    <item name="zombanama" title="@ZOMBANAMA" rarity="epic" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="illuminati-mask" title="@ILLUMINATI_MASK" rarity="epic" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="30">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="bone-helmet" title="@BONE_HELMET" rarity="epic" slot="head">
+        <perk type="instantItemChance" workerTags="player" start="35">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="soviet-ushanka" title="@SOVIET_USHANKA" rarity="epic" slot="head">
+        <perk type="slotTagSpeed" workerTags="player" start="30">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" start="10">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="cup-holder-cap" title="@CUP_HOLDER_CAP" rarity="epic" slot="head">
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+        <perk type="WorkerTagWalkingSpeed" start="10">@ALL_WORKERS_WALKING_SPEED</perk>
+    </item>
+    <item name="fox-fur-hat" title="@FOX_FUR_HAT" rarity="epic" slot="head" effect-back="vfx-p-fox-fur-coat-back">
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="instantItemChance" start="10">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="golden-hat" title="@GOLDEN_HAT" rarity="legendary" slot="head">
+        <perk type="WorkerTagWalkingSpeed" start="30">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+        <item name="spartan-helmet" title="@SPARTAN_HELMET" rarity="legendary" slot="head" effect-front="vfx-p-spartan-helmet-front">
+        <perk type="instantItemChance" workerTags="player" start="40">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="10">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" start="15">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="pumpkin-head" title="@PUMPKIN_HEAD" rarity="legendary" slot="head">
+        <perk type="WorkerTagWalkingSpeed" start="20">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="40">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="wrestler-mask" title="@WRESTLER_MASK" rarity="legendary" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="20">@CHARACTER_SPEED</perk>
+    </item>
+    <!--Exotic Head-->
+    <item name="motorcycle-helmet" title="@MOTORCYCLE_HELMET" rarity="exotic" slot="head" effect-back="vfx-p-motorcycle-helmet-back">
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+        <perk type="WorkerTagWalkingSpeed" start="25">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="halo" title="@HALO" rarity="exotic" slot="head" effect-back="vfx-p-halo-back">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="60">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" start="20">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="slotTagSpeed" start="10">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+        <!--v14p3-->
+    <item name="bone-crown" title="@BONE_CROWN" rarity="exotic" slot="head" effect-front="vfx-p-bone-crown-front">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="20">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" start="40">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="ghutra" title="@GHUTRA" rarity="exotic" slot="head" effect-back="vfx-p-ghutra-back">
+        <perk type="WorkerTagWalkingSpeed" start="25">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="perfectItemChance" start="25">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" start="25">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" start="25">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="cyclops-visor" title="@CYCLOPS_VISOR" rarity="exotic" slot="head" effect-back="vfx-p-cyclops-visor-back">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="50">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="50">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="samurai-helmet" title="@SAMURAI_HELMET" rarity="exotic" slot="head" effect-back="vfx-p-samurai-helmet-back">
+        <perk type="perfectItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="30">@PRODUCTION_SPEED</perk>
+        <perk type="slotTagSpeed" start="25">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="pilot-mask" title="@PILOT_MASK" rarity="exotic" slot="head" effect-back="vfx-p-pilot-mask-back">
+        <perk type="perfectItemChance" workerTags="player" start="50">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="bone-visor" title="@BONE_VISOR" rarity="exotic" slot="head" effect-back="vfx-p-bone-visor-back">
+        <perk type="WorkerTagWalkingSpeed" start="20">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" start="40">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="pilot-helmet" title="@PILOT_HELMET" rarity="exotic" slot="head" effect-back="vfx-p-pilot-helmet-back">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="60">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="train-hat" title="@TRAIN_HAT" rarity="exotic" slot="head" effect-front="vfx-p-train-hat-front">
+        <perk type="perfectItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="35">@PRODUCTION_SPEED</perk>
+        <perk type="slotTagSpeed" start="25">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="tentacle-hat" title="@TENTACLE_HAT" rarity="exotic" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="celestial-horns" title="@CELESTIAL_HORNS" rarity="exotic" slot="head">
+        <perk type="instantItemChance" start="40">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="heist-mask" title="@HEIST_MASK" rarity="exotic" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" start="40">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+    </item>
+
+    <!-- -->
+    <!--  HAND  -->
+    <item name="weathered-diary" title="@WEATHERED_DIARY" rarity="common" slot="hand"> </item>
+    <item name="old-newspaper" title="@OLD_NEWSPAPER" rarity="common" slot="hand"> </item>
+    <item name="twisted-screwdriver" title="@TWISTED_SCREWDRIVER" rarity="common" slot="hand"> </item>
+    <item name="bent-fork" title="@BENT_FORK" rarity="common" slot="hand"> </item>
+    <item name="spatula" title="@NEW_SPATULA" rarity="common" slot="hand"> </item>
+    <item name="flint-and-steel" title="@FLINT_AND_STEEL"  rarity="common" slot="hand"> </item>
+    <item name="pickle" title="@PICKLE" rarity="common" slot="hand"> </item>
+    <item name="horseshoe" title="@HORSESHOE" rarity="common" slot="hand"> </item>
+    <item name="hdmi-cable" title="@HDMI_CABLE"  rarity="common" slot="hand"> </item>
+    <item name="torch" title="@TORCH"  rarity="common" slot="hand"> </item>
+    <item name="water-jug" title="@WATER_JUG" rarity="rare" slot="hand">
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="pan" title="@PAN" rarity="rare" slot="hand">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="5">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="5">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="flowers" title="@FLOWERS" rarity="rare" slot="hand">
+        <perk type="instantItemChance" start="5">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="5">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="sturdy-flipper" title="@STURDY_FLIPPER" rarity="rare" slot="hand">
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="leaky-canteen" title="@LEAKY_CANTEEN" rarity="rare" slot="hand">
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="fishing-rod" title="@FISHING_ROD" rarity="rare" slot="hand">
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="flashlight" title="@FLASHLIGHT" rarity="epic" slot="hand">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="rusty-flask" title="@RUSTY_FLASK" rarity="epic" slot="hand">
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="damaged-teddy-bear" title="@DAMAGED_TEDDY_BEAR" rarity="epic" slot="hand">
+        <perk type="slotTagSpeed" workerTags="player" start="33">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+        <item name="calendar" title="@CALENDAR" rarity="epic" slot="hand">
+        <perk type="perfectItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="framed-picture" title="@FRAMED_PICTURE" rarity="epic" slot="hand">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="20">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="wrench" title="@WRENCH" rarity="epic" slot="hand">
+        <perk type="WorkerTagWalkingSpeed" start="10">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="nano-healing-patch" title="@NANO_HEALING_PATCH" rarity="epic" slot="hand">
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="perfectItemChance" start="15">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="skull-scepter" title="@SKULL_SCEPTER" rarity="epic" slot="hand">
+        <perk type="slotTagSpeed" workerTags="player" start="10">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" start="15">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="lighter" title="@LIGHTER" rarity="legendary" slot="hand">
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    
+    <item name="gaming-keyboard" title="@GAMING_KEYBOARD" rarity="legendary" slot="hand" effect-back="vfx-p-gaming-keyboard-back">
+        <perk type="slotTagSpeed" workerTags="player" start="60">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="perfectItemChance" start="10">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="boom-box" title="@BOOM_BOX" rarity="legendary" slot="hand" effect-back="vfx-p-boom-box-back">
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+    </item>
+    <item name="bio-scanner" title="@BIOSCANNER" rarity="legendary" slot="hand" effect-back="vfx-p-bio-scanner-back">
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="perfectItemChance" start="10">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+
+    <!--Exotic Hand-->
+    <item name="camera" title="@CAMERA" rarity="exotic" slot="hand" effect-front="vfx-p-camera-front">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="40">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" start="20">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="mighty-gauntlet" title="@MIGHTY_GAUNTLET" rarity="exotic" slot="hand" effect-back="vfx-p-mighty-gauntlet-back">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="20">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="50">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" start="20">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+    </item>
+    <!--V14p3-->
+    <item name="bio-limb" title="@BIO_LIMB" rarity="exotic" slot="hand" effect-back="vfx-p-bio-limb-back">
+        <perk type="perfectItemChance" workerTags="player" start="60">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" start="15">@ALL_WORKERS_WALKING_SPEED</perk>
+    </item>
+    <item name="megaphone" title="@MEGAPHONE" rarity="exotic" slot="hand" effect-front="vfx-p-megaphone-front">
+        <perk type="perfectItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="30">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" start="25">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="pocket-watch" title="@POCKET_WATCH" rarity="exotic" slot="hand" effect-front="vfx-p-pocket-watch-front">
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="40">@CHARACTER_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" start="40">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="balalaika" title="@BALALAIKA" rarity="exotic" slot="hand" effect-front="vfx-p-balalaika-front">
+        <perk type="slotTagSpeed" workerTags="player" start="40">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="40">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+    </item>
+    <item name="winter-lantern" title="@WINTER_LANTERN" rarity="exotic" slot="hand" effect-back="vfx-p-wintern-lantern-back" effect-front="vfx-p-wintern-lantern-front">
+        <perk type="perfectItemChance" workerTags="player" start="70">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" start="15">@ALL_WORKERS_WALKING_SPEED</perk>
+    </item>
+
+
+
+
+    <!--    -->
+    <!--  BODY  -->
+    <item name="white-shirt" title="@STRIPED_SHIRT" rarity="common" slot="body"> </item>
+    <item name="yellow-shirt" title="@YELLOW_SHIRT" rarity="common" slot="body"> </item>
+    <item name="blue-shirt" title="@BLUE_SHIRT" rarity="common" slot="body"> </item>
+    <item name="green-shirt" title="@GREEN_SHIRT" rarity="common" slot="body"> </item>
+    <item name="road-sign-jacket" title="@ROAD_SIGN_JACKET"  rarity="common" slot="body"> </item>
+    <item name="teared-shirt" title="@TEARED_SHIRT"  rarity="common" slot="body"> </item>
+    <item name="kevlar-shirt" title="@KEVLAR_SHIRT"  rarity="common" slot="body"> </item>
+    <item name="stripped-shirt" title="@STRIPPED_SHIRT"  rarity="common" slot="body"> </item>
+    <item name="zombie-shirt" title="@ZOMBIE_SHIRT"  rarity="common" slot="body"> </item>
+    <item name="heated-jacket" title="@HEATED_JACKET" rarity="rare" slot="body">
+        <perk type="perfectItemChance" workerTags="player" start="15">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="kevlar-jacket" title="@KEVLAR_JACKET" rarity="rare" slot="body">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="20">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="couple-hoodie" title="@COUPLE_HOODIE" rarity="rare" slot="body">
+        <perk type="WorkerTagWalkingSpeed" start="30">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="10">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="black-shirt" title="@BLACK_SHIRT" rarity="rare" slot="body">
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+    </item>
+    <item name="green-hoodie" title="@GREEN_HOODIE" rarity="rare" dmg="3" slot="body">
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+    </item>
+    <item name="gray-hoodie" title="@GRAY_HOODIE" rarity="rare" slot="body">
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="blue-jacket" title="@BLUE_JACKET" rarity="epic" profit="2" slot="body">
+        <perk type="slotTagSpeed" workerTags="player" start="33">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="purple-sweater" title="@PURPLE_SWEATER" rarity="epic" hp="3" slot="body">
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="pink-shirt" title="@RUGGED_RIDER" rarity="epic" slot="body">
+        <perk type="slotTagSpeed" workerTags="player" start="33">@PRODUCTION_SPEED</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="25">@CHARACTER_SPEED</perk>
+    </item>
+        <item name="wool-shirt" title="@WOOL_SHIRT" rarity="epic" slot="body">
+        <perk type="perfectItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="15">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="kangaroo-pijamas" title="@KANGAROO_PIJAMAS" rarity="epic" slot="body">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+        <perk type="perfectItemChance" start="10">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="30">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="wool-rug" title="@WOOL_RUG" rarity="epic" slot="body">
+        <perk type="slotTagSpeed" start="20">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="rain-poncho" title="@RAIN_PONCHO" rarity="epic" slot="body">
+        <perk type="instantItemChance" start="15">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="30">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="jeans-overall" title="@JEANS_OVERALL" rarity="epic" slot="body">
+        <perk type="perfectItemChance" start="30">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="brown-sweater" title="@BROWN_SWEATER" rarity="legendary" slot="body">
+        <perk type="slotTagSpeed" start="150">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+        <perk type="WorkerTagWalkingSpeed" start="30">@ALL_WORKERS_WALKING_SPEED</perk>
+    </item>
+    <item name="arctic-suit" title="@ARCTIC_SUIT" rarity="legendary" slot="body" effect-back="vfx-p-arctic-suit-back">
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" workerTags="player" start="50">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="ski-jacket" title="@SKI_JACKET" rarity="legendary" slot="body" effect-back="vfx-p-ski-jacket-back">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="40">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="15">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="instantItemChance" start="15">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" start="10">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="fox-fur-coat" title="@FOX_FUR_COAT" rarity="legendary" slot="body">
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" start="40">@ALL_WORKERS_WALKING_SPEED</perk>
+    </item>
+    <!--Exotic Body-->
+    <item name="pops-cloak" title="@POPS_CLOAK" rarity="exotic" slot="body" effect-back="vfx-p-pops-cloak-back">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="60">@CHARACTER_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" start="10">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="30">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="flex-armor" title="@FLEX_ARMOR" rarity="exotic" slot="body" effect-back="vfx-p-flex-armor-back">
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+        <!--v14p3-->
+    <item name="biker-jacket" title="@BIKER_JACKET" rarity="exotic" slot="body" effect-back="vfx-p-biker-jacket-back">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="50">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" start="20">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="kimano" title="@KIMANO" rarity="exotic" slot="body">
+        <perk type="instantItemChance" start="60">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="smoking" title="@SMOKING" rarity="exotic" slot="body" effect-back="vfx-p-smoking-back">
+        <perk type="perfectItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" start="20">@ALL_WORKERS_WALKING_SPEED</perk>
+    </item>
+    <item name="train-coat" title="@TRAIN_COAT" rarity="exotic" slot="body" effect-back="vfx-p-train-coat-back">
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+
+    <!--    -->
+    <!--  ACCESSORY  -->
+    <item name="bent-license-plate" title="@BENT_LICENSE_PLATE" rarity="common" slot="accessory"> </item>
+    <item name="ammunition" title="@AMMUNITION" rarity="common" slot="accessory"> </item>
+    <item name="corroded-coin" title="@CORRODED_COIN" rarity="common" slot="accessory"> </item>
+    <item name="broken-compass" title="@BROKEN_COMPASS" rarity="epic" slot="accessory"> </item>
+    <item name="burnt-recipe-book" title="@BURNT_RECIPE_BOOK" rarity="common" slot="accessory"> </item>
+    <item name="shredded-tire" title="@SHREDDED_TIRE" rarity="common" slot="accessory"> </item>
+    <item name="sunscreen" title="@SUNSCREEN"  rarity="common" slot="accessory"> </item>
+    <item name="tv-remote" title="@TV_REMOTE"  rarity="common" slot="accessory"> </item>
+    <item name="portable-stove" title="@PORTABLE_STOVE"  rarity="common" slot="accessory"> </item>
+    <item name="duct-tape" title="@DUCT_TAPE"  rarity="common" slot="accessory"> </item>
+    <item name="type-c-charger" title="@TYPE_C_CHARGER"  rarity="common" slot="accessory"> </item>
+    <item name="survival-watch" title="@SURVIVAL_WATCH" rarity="rare" slot="accessory">
+        <perk type="perfectItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="whistle" title="@WHISTLE" rarity="rare" slot="accessory">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="5">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="geiger-counter" title="@GEIGER_COUNTER" rarity="rare" slot="accessory">
+        <perk type="perfectItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="15">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="cracked-smartphone" title="@CRACKED_SMARTPHONE" rarity="rare" slot="accessory">
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="smashed-radio" title="@SMASHED_RADIO" rarity="rare" slot="accessory">
+        <perk type="perfectItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="dead-battery" title="@DEAD_BATTERY" rarity="rare" slot="accessory">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="walkie-talkie" title="@WALKIETALKIE" rarity="epic" slot="accessory">
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="road-map" title="@ROAD_MAP" rarity="epic" slot="accessory">
+        <perk type="instantItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="expired-medicine" title="@EXPIRED_MEDICINE" rarity="legendary" slot="accessory" effect-back="vfx-p-expired-medicine-back">
+        <perk type="instantItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" start="150">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="zombiebar-glasses" title="@PARTY_GLASSES" rarity="rare" lte="zombiebar" slot="head">
+        <perk type="perfectItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="5">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="zombiebar-beer" title="@ZOMBEER" rarity="rare" lte="zombiebar" slot="hand">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="35">@CHARACTER_SPEED</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="50">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="zombiebar-cola" title="@MOCKTAIL" rarity="epic" lte="zombiebar" slot="hand">
+        <perk type="perfectItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="40">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="zombiebar-icecube" title="@ICE_CUBES" rarity="epic" lte="zombiebar" slot="accessory">
+        <perk type="instantItemChance" strategy="linear" start="20" multiplier="1">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" itemTags="cocktail" strategy="linear" start="50" multiplier="5">@COCKTAIL_SPEED</perk>
+        <perk type="slotTagProfit" itemTags="cocktail" strategy="linear" start="100" multiplier="5">@COCKTAIL_PROFITS</perk>
+    </item>
+    <item name="zombiebar-fun" title="@FUN_STICKS" rarity="epic" lte="zombiebar" slot="accessory">
+        <perk type="slotTagProfit" itemTags="music" strategy="linear" start="50" multiplier="3">@MUSIC_PROFITS</perk>
+        <perk type="slotTagSpeed" itemTags="cocktail" strategy="linear" start="100" multiplier="10">@COCKTAILS_SPEED</perk>
+        <perk type="slotTagProfit" itemTags="entertainment" strategy="linear" start="100" multiplier="10">@ENTERTAINMENT_PROFITS</perk>
+    </item>
+        <item name="ice-axe" title="@ICE_AXE" rarity="epic" slot="accessory">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+        <perk type="perfectItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="dog-collar" title="@DOG_COLLAR" rarity="epic" slot="accessory">
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+        <perk type="slotTagSpeed" start="15">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="distress-beacon" title="@DISTRESS_BEACON" rarity="epic" slot="accessory">
+        <perk type="instantItemChance" start="25">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="first-aid-guide" title="@FIRST_AID_GUIDE" rarity="epic" slot="accessory">
+        <perk type="perfectItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" workerTags="player" start="10">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" start="10">@ALL_WORKERS_WALKING_SPEED</perk>
+    </item>
+    <item name="stack-of-cash" title="@STACK_OF_CASH" rarity="epic" slot="accessory">
+        <perk type="perfectItemChance" workerTags="player" start="25">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="20">@CHARACTER_SPEED</perk>
+    </item>
+        <item name="oscar-statue" title="@OSCAR_STATUE" rarity="legendary" slot="accessory">
+        <perk type="slotTagSpeed" workerTags="player" start="40">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="35">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" start="10">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="slotTagSpeed" start="15">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="medallion" title="@MEDALLION" rarity="legendary" slot="accessory" effect-back="vfx-p-medallion-back">
+        <perk type="slotTagSpeed" workerTags="player" start="25">@PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="perfectItemChance" workerTags="player" start="50">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="just-a-book" title="@JUST_A_BOOK" rarity="legendary" slot="accessory" effect-back="vfx-p-just-a-book-back">
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="60">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" start="20">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <!--Exotic Accessory-->
+    <item name="celestial-navigator" title="@CELESTIAL_NAVIGATOR" rarity="exotic" slot="accessory">
+        <perk type="perfectItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="40">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="20">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" workerTags="player" start="20">@PRODUCTION_SPEED</perk>
+    </item>
+    <item name="potus-red-button" title="@POTUSS_RED_BUTTON" rarity="exotic" slot="accessory" effect-front="vfx-p-potus-red-button-front">
+        <perk type="perfectItemChance" start="25">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="instantItemChance" start="25">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" start="25">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="slotTagSpeed" start="25">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <!--v14p3-->
+    <item name="balloon-dog" title="@BALLOON_DOG" rarity="exotic" slot="accessory" effect-front="vfx-p-balloon-dog-front">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" start="15">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <item name="head-massager" title="@HEAD_MASSAGER" rarity="exotic" slot="accessory" effect-back="vfx-p-head-massager-back">
+        <perk type="WorkerTagWalkingSpeed" start="10">@ALL_WORKERS_WALKING_SPEED</perk>
+        <perk type="slotTagSpeed" start="30">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+        <perk type="instantItemChance" start="30">@ALL_WORKERS_CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="perfectItemChance" start="30">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+    </item>
+    <item name="drone-controller" title="@DRONE_CONTROLLER" rarity="exotic" slot="accessory" effect-front="vfx-p-drone-controller-front">
+        <perk type="instantItemChance" workerTags="player" start="60">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="10">@CHARACTER_SPEED</perk>
+    </item>
+     <item name="kalimba" title="@KALIMBA" rarity="exotic" slot="accessory" effect-back="vfx-p-kalimba-back">
+        <perk type="perfectItemChance" start="30">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="big-pp-cup" title="@BIG_PP_CUP" rarity="exotic" slot="accessory" effect-front="vfx-p-big-pp-cup-front">
+        <perk type="perfectItemChance" start="30">@ALL_WORKERS_CHANCE_TO_MAKE_PERFECT_ITEM</perk>
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+    </item>
+    <item name="brew-mug" title="@BREW_MUG" rarity="exotic" slot="accessory">
+        <perk type="WorkerTagWalkingSpeed" workerTags="player" start="30">@CHARACTER_SPEED</perk>
+        <perk type="instantItemChance" workerTags="player" start="30">@CHANCE_TO_MAKE_ITEM_INSTANTLY</perk>
+        <perk type="slotTagSpeed" start="30">@ALL_WORKERS_PRODUCTION_SPEED</perk>
+    </item>
+    <!--    -->
+
+    <!--TOKENS-->
+    <item name="token-head-common" title="@TOKEN" icon="ui-token-head" rarity="common" slot="head" tags="special,token"/>
+    <item name="token-head-rare" title="@TOKEN" icon="ui-token-head" rarity="rare" slot="head" tags="special,token"/>
+    <item name="token-head-epic" title="@TOKEN" icon="ui-token-head" rarity="epic" slot="head" tags="special,token"/>
+    <item name="token-head-legendary" title="@TOKEN" icon="ui-token-head" rarity="legendary" slot="head" tags="special,token"/>
+    <item name="token-head-exotic" title="@TOKEN" icon="ui-token-head" rarity="exotic" slot="head" tags="special,token"/>
+
+    <item name="token-body-common" title="@TOKEN" icon="ui-token-body" rarity="common" slot="body" tags="special,token"/>
+    <item name="token-body-rare" title="@TOKEN" icon="ui-token-body" rarity="rare" slot="body" tags="special,token"/>
+    <item name="token-body-epic" title="@TOKEN" icon="ui-token-body" rarity="epic" slot="body" tags="special,token"/>
+    <item name="token-body-legendary" title="@TOKEN" icon="ui-token-body" rarity="legendary" slot="body" tags="special,token"/>
+    <item name="token-body-exotic" title="@TOKEN" icon="ui-token-body" rarity="exotic" slot="body" tags="special,token"/>
+
+    <item name="token-hand-common" title="@TOKEN" icon="ui-token-hand" rarity="common" slot="hand" tags="special,token"/>
+    <item name="token-hand-rare" title="@TOKEN" icon="ui-token-hand" rarity="rare" slot="hand" tags="special,token"/>
+    <item name="token-hand-epic" title="@TOKEN" icon="ui-token-hand" rarity="epic" slot="hand" tags="special,token"/>
+    <item name="token-hand-legendary" title="@TOKEN" icon="ui-token-hand" rarity="legendary" slot="hand" tags="special,token"/>
+    <item name="token-hand-exotic" title="@TOKEN" icon="ui-token-hand" rarity="exotic" slot="hand" tags="special,token"/>
+
+    <item name="token-accessory-common" title="@TOKEN" icon="ui-token-accessory" rarity="common" slot="accessory" tags="special,token"/>
+    <item name="token-accessory-rare" title="@TOKEN" icon="ui-token-accessory" rarity="rare" slot="accessory" tags="special,token"/>
+    <item name="token-accessory-epic" title="@TOKEN" icon="ui-token-accessory" rarity="epic" slot="accessory" tags="special,token"/>
+    <item name="token-accessory-legendary" title="@TOKEN" icon="ui-token-accessory" rarity="legendary" slot="accessory" tags="special,token"/>
+    <item name="token-accessory-exotic" title="@TOKEN" icon="ui-token-accessory" rarity="exotic" slot="accessory" tags="special,token"/>
+    <!---->
+
+    <!--  do not ever give this tag of consumable plz, just the attribute  -->
+    <item name="gem-pack-item" title="@GEMS" rarity="common" icon="ui-spinner-gem-icon" consumable="true" autoConsume="true" textColor="#c99842" tags="special">
+        <payload>
+            <hc>1</hc>
+        </payload>
+    </item>
+    <item name="gem-pack-item1" title="@GEMS" rarity="common" icon="ui-spinner-gem-icon" location="none" consumable="true" autoConsume="true" textColor="#c99842" tags="special">
+        <payload>
+            <hc>10</hc>
+        </payload>
+    </item>
+    <item name="coin-pack-item" title="@COIN" rarity="common" icon="ui-spinner-coin-icon" location="none" consumable="true" autoConsume="true" textColor="#c99842" tags="special">
+        <payload>
+            <scalableSC>40</scalableSC>
+        </payload>
+    </item>
+    <item name="coin-pack-item1" title="@COIN" rarity="common" icon="ui-spinner-coin-icon" location="none" consumable="true" autoConsume="true" textColor="#c99842" tags="special">
+        <payload>
+            <scalableSC>80</scalableSC>
+        </payload>
+    </item>
+    <item name="coin-pack-item2" title="@COIN" rarity="common" icon="ui-spinner-coin-icon" location="none" consumable="true" autoConsume="true" textColor="#c99842" tags="special">
+        <payload>
+            <scalableSC>700</scalableSC>
+        </payload>
+    </item>
+    <item name="shovel" title="@SHOVEL" rarity="common" icon="ui-shovel-icon" location="none" consumable="true" autoConsume="true" tags="special">
+        <payload>
+            <missionCurrency type="LOOT_SHOVEL">1</missionCurrency>
+        </payload>
+    </item>
+    <item name="talons" title="@GREEN_VOUCHERS" rarity="common" icon="ui-talon-item" location="none" consumable="true" autoConsume="true" tags="special" textColor="#519f4f">
+        <payload>
+            <missionCurrency type="TACTICAL_VOUCHER">2</missionCurrency>
+        </payload>
+    </item>
+    <item name="talons1" title="@GREEN_VOUCHERS" rarity="common" icon="ui-talon-item" location="none" consumable="true" autoConsume="true" tags="special" textColor="#519f4f">
+        <payload>
+            <missionCurrency type="TACTICAL_VOUCHER">1</missionCurrency>
+        </payload>
+    </item>
+    <item name="pet-voucher" title="@PET_VOUCHERS" rarity="rare" icon="ui-golden-tickets" location="none" consumable="true" autoConsume="true" tags="special" textColor="#bb7d2b">
+        <payload>
+            <missionCurrency type="PET_VOUCHER">1</missionCurrency>
+        </payload>
+    </item>
+    <item name="black-voucher" title="@BLACK_VOUCHERS" rarity="common" icon="ui-black-voucher" location="none" consumable="true" autoConsume="true" tags="special" textColor="#4d4b49">
+        <payload>
+            <missionCurrency type="BLACK_VOUCHER">1</missionCurrency>
+        </payload>
+    </item>
+    <item name="blue-voucher" title="@BLUE_VOUCHERS" rarity="common" icon="ui-blue-voucher" location="none" consumable="true" autoConsume="true" tags="special" textColor="#4d4b49">
+        <payload>
+            <missionCurrency type="FIGHT_VOUCHER">1</missionCurrency>
+        </payload>
+    </item>
+    <item name="thread" title="@THREAD" rarity="common" icon="ui-mission-flag-cloth" location="none" consumable="true" autoConsume="true" tags="special" textColor="#4d4b49">
+        <payload>
+            <missionCurrency type="THREAD">1</missionCurrency>
+        </payload>
+    </item>
+    <item name="golden-thread" title="@GOLDEN_THREAD" rarity="common" icon="ui-mission-flag-golden-cloth" location="none" consumable="true" autoConsume="true" tags="special" textColor="#4d4b49">
+        <payload>
+            <missionCurrency type="GOLDEN_THREAD">1</missionCurrency>
+        </payload>
+    </item>
+    <item name="bones" title="@PET_BONES" rarity="common" icon="ui-bone-icon" location="none" consumable="true" autoConsume="true" tags="special" textColor="#4d4b49">
+        <payload>
+            <missionCurrency type="PET_BONES">1</missionCurrency>
+        </payload>
+    </item>
+    <item name="5xboost" title="@5X_PROFITS" rarity="epic" icon="ui-shop-booster-2" location="none" consumable="true" autoConsume="true" tags="special">
+        <payload>
+            <timedBoost>5x-profit-shop</timedBoost>
+        </payload>
+    </item>
+    <item name="2xboost" title="@2X_PROFITS" rarity="rare" icon="ui-shop-booster-1" location="none" consumable="true" autoConsume="true" tags="special">
+        <payload>
+            <timedBoost>2x-profit-mini</timedBoost>
+        </payload>
+    </item>
+    <item name="uc" title="@UC" rarity="common" icon="ui-shop-booster-1" location="none" consumable="true" autoConsume="true" tags="special">
+        <payload>
+            <uc>1</uc>
+        </payload>
+    </item>
+</items>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>adjustmentBaseVersion</key>
+	<integer>0</integer>
+	<key>adjustmentData</key>
+	<data>
+	PY7BDoIwDIbfpeeFwCQEd/agF0000YPxUFyRGcbIVrgQ3t0hxlvz/X/7dQJLjBoZQU1g
+	MTD5PZlXw6A2ZZ6KH7sZzQ0omRUROW+oY2TjOlDpLKB23iJfyYcvygSM63zoarccrgbT
+	6uNgK/KgQMpdKUEA9v1/B/JUFkkpk20MwrMhi2cazRpGZ98iL5rYNKcLRCnq9xDYxk8C
+	qPtj/gA=
+	</data>
+	<key>adjustmentEditorBundleID</key>
+	<string>com.apple.camera</string>
+	<key>adjustmentFormatIdentifier</key>
+	<string>com.apple.photo</string>
+	<key>adjustmentFormatVersion</key>
+	<string>1.4</string>
+	<key>adjustmentRenderTypes</key>
+	<integer>24576</integer>
+	<key>adjustmentTimestamp</key>
+	<date>2025-04-18T21:09:47Z</date>
+</dict>
+</plist>
