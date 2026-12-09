@@ -10,10 +10,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const IMAGES_DIR = path.join(PROJECT_ROOT, 'public', 'assets', 'images');
 const VIDEOS_DIR = path.join(PROJECT_ROOT, 'public', 'assets', 'videos');
+const MOODBOARD_DIR = path.join(PROJECT_ROOT, 'Planung', 'wohnung-moodboard');
 const VIDEO_BACKUP_DIR = path.join(PROJECT_ROOT, 'Planung', 'videos-raw-backup');
 
 fs.mkdirSync(IMAGES_DIR, { recursive: true });
 fs.mkdirSync(VIDEOS_DIR, { recursive: true });
+fs.mkdirSync(MOODBOARD_DIR, { recursive: true });
 fs.mkdirSync(VIDEO_BACKUP_DIR, { recursive: true });
 
 const SECTIONS = [
@@ -47,10 +49,11 @@ const SECTIONS = [
       { id: 'konzert-01-ski-aggu-24', label: 'Ski Aggu · 26.10.24 Berlin', kind: 'video', multi: false },
       { id: 'konzert-02-soundclash', label: 'Soundclash · 13.12.24 Düsseldorf', kind: 'video', multi: false },
       { id: 'konzert-03-eli-preiss-25', label: 'Eli Preiss · 08.03.25 Stuttgart', kind: 'video', multi: false },
+      { id: 'konzert-04-sampagne-25', label: 'Sampagne · 28.03.25 Berlin Pop-up (Bild)', kind: 'image', multi: false },
       { id: 'konzert-05-levin-liam-25', label: 'Levin Liam · 18.04.25 Berlin', kind: 'video', multi: false },
       { id: 'konzert-06-bhz-25', label: 'BHZ · 29.04.25 Berlin', kind: 'video', multi: false },
       { id: 'konzert-07-pashanim-25', label: 'Pashanim · 15.05.25 Stuttgart', kind: 'video', multi: false },
-      { id: 'konzert-08-splash-25', label: 'Splash! · 03.–05.07.25', kind: 'video', multi: false },
+      { id: 'konzert-08-splash-25', label: 'Splash! · 03.–05.07.25 (mehrere Videos)', kind: 'video', multi: true },
       { id: 'konzert-09-ski-aggu-25', label: 'Ski Aggu · 26.07.25 Berlin', kind: 'video', multi: false },
       { id: 'konzert-10-paula-hartmann-25', label: 'Paula Hartmann · 01.08.25 Berlin', kind: 'video', multi: false },
       { id: 'konzert-11-cro-25', label: 'Cro · 09.08.25 Berlin', kind: 'video', multi: false },
@@ -117,6 +120,13 @@ const SECTIONS = [
     ],
   },
   {
+    id: 'slide13-moodboard',
+    title: 'Slide 13 · Wohnzimmer-Inspiration (Pinterest)',
+    slots: [
+      { id: 'mood-room', label: 'Raum-Bilder (einfach alle hier rein – mehrere wählbar)', kind: 'image', dir: 'moodboard', multi: true },
+    ],
+  },
+  {
     id: 'slide13-14',
     title: 'Slide 13 & 14 · Wohnung, Finale & Icon',
     slots: [
@@ -133,8 +143,13 @@ for (const sec of SECTIONS) {
   for (const s of sec.slots) SLOT_MAP.set(s.id, s);
 }
 
+function getSlotDir(slot) {
+  if (slot.dir === 'moodboard') return MOODBOARD_DIR;
+  return slot.kind === 'video' ? VIDEOS_DIR : IMAGES_DIR;
+}
+
 function getSlotFiles(slot) {
-  const dir = slot.kind === 'video' ? VIDEOS_DIR : IMAGES_DIR;
+  const dir = getSlotDir(slot);
   const all = fs.readdirSync(dir).filter((f) => f !== '.gitkeep');
   if (slot.multi) {
     const re = new RegExp(`^${slot.id}-(\\d+)\\.[^.]+$`, 'i');
@@ -171,12 +186,17 @@ const HTML = `<!doctype html>
     .badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); }
     .badge.done { background: rgba(34,197,94,.18); color: #86efac; }
     .slots { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
-    .slot { border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; background: rgba(0,0,0,.25); }
-    .slot-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .slot { border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; background: rgba(0,0,0,.25); transition: border-color .15s; }
+    .slot.armed { border-color: rgba(255,255,255,.45); }
+    .slot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .slot-title { font-size: 13px; font-weight: 500; }
     .slot-meta { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 2px; font-family: ui-monospace, monospace; word-break: break-all; }
-    .btn { flex-shrink: 0; padding: 7px 12px; border-radius: 10px; background: #fff; color: #09090b; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-block; }
+    .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn { flex-shrink: 0; padding: 7px 11px; border-radius: 10px; border: none; background: #fff; color: #09090b; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-block; font-family: inherit; }
     .btn.has { background: rgba(255,255,255,.12); color: #fff; }
+    .btn.paste { background: rgba(255,255,255,.08); color: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.14); }
+    .paste-box { margin-top: 8px; padding: 8px 10px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.3); background: rgba(255,255,255,.04); font-size: 12px; color: rgba(255,255,255,.75); outline: none; display: none; }
+    .paste-box.show { display: block; }
     input[type=file] { display: none; }
     .prog { margin-top: 8px; font-size: 11px; color: #a1a1aa; display: none; }
     .bar { height: 4px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; margin-top: 4px; }
@@ -186,12 +206,28 @@ const HTML = `<!doctype html>
 <body>
   <header>
     <h1>2 Jahre · Asset-Uploader</h1>
-    <p class="sub">Wähle eine Kategorie – Dateien werden automatisch passend umbenannt in <code>public/assets/</code> gespeichert.</p>
+    <p class="sub">Wähle eine Kategorie – Dateien (oder Zwischenablage via <strong>Einfügen</strong> / <strong>Strg+V</strong>) werden automatisch umbenannt in <code>public/assets/</code> gespeichert.</p>
   </header>
   <main id="app"></main>
   <script>
     const SECTIONS = ${JSON.stringify(SECTIONS)};
     let STATUS = {};
+    let ARMED = null;
+
+    function extFromMime(mime, kind) {
+      const map = {
+        'image/jpeg': '.jpg',
+        'image/png': '.png',
+        'image/webp': '.webp',
+        'image/avif': '.avif',
+        'image/gif': '.gif',
+        'image/heic': '.heic',
+        'video/mp4': '.mp4',
+        'video/quicktime': '.mov',
+        'video/webm': '.webm',
+      };
+      return map[mime] || (kind === 'video' ? '.mp4' : '.png');
+    }
 
     async function fetchStatus() {
       const r = await fetch('/api/status');
@@ -202,13 +238,64 @@ const HTML = `<!doctype html>
     function uploadOne(slotId, file, onProgress) {
       return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
-        xhr.open('POST', '/api/upload?slot=' + encodeURIComponent(slotId) + '&name=' + encodeURIComponent(file.name));
+        const name = file.name || ('clipboard' + extFromMime(file.type, 'image'));
+        xhr.open('POST', '/api/upload?slot=' + encodeURIComponent(slotId) + '&name=' + encodeURIComponent(name));
         xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100)); };
         xhr.onload = () => xhr.status === 200 ? resolve(JSON.parse(xhr.responseText)) : reject(new Error('HTTP ' + xhr.status));
         xhr.onerror = () => reject(new Error('Netzwerkfehler'));
         xhr.send(file);
       });
     }
+
+    async function handleFiles(slot, files, prog, ptext, fill) {
+      const list = [...files].filter(Boolean);
+      if (!list.length) return;
+      prog.style.display = 'block';
+      fill.style.width = '0%';
+      try {
+        for (let i = 0; i < list.length; i++) {
+          ptext.textContent = 'Lädt ' + (i + 1) + '/' + list.length + '…';
+          await uploadOne(slot.id, list[i], (pct) => {
+            fill.style.width = pct + '%';
+            ptext.textContent = pct >= 100 && slot.kind === 'video'
+              ? 'Optimiere Video für iOS (720p MP4)…'
+              : 'Lädt ' + (i + 1) + '/' + list.length + ' (' + pct + '%)';
+          });
+        }
+        ptext.textContent = 'Gespeichert!';
+        await fetchStatus();
+      } catch (err) {
+        ptext.textContent = 'Fehler: ' + err.message;
+      }
+    }
+
+    function extractClipboardFiles(clipboardData, slot) {
+      const out = [];
+      if (!clipboardData) return out;
+      const items = [...(clipboardData.items || [])];
+      for (const item of items) {
+        if (item.kind === 'file') {
+          const f = item.getAsFile();
+          if (!f) continue;
+          const okKind = slot.kind === 'video'
+            ? f.type.startsWith('video/')
+            : f.type.startsWith('image/') || !f.type;
+          if (okKind) {
+            const named = f.name ? f : new File([f], 'clipboard' + extFromMime(f.type, slot.kind), { type: f.type });
+            out.push(named);
+          }
+        }
+      }
+      return out;
+    }
+
+    window.addEventListener('paste', (e) => {
+      if (!ARMED) return;
+      const files = extractClipboardFiles(e.clipboardData, ARMED.slot);
+      if (!files.length) return;
+      e.preventDefault();
+      handleFiles(ARMED.slot, files, ARMED.prog, ARMED.ptext, ARMED.fill);
+    });
 
     function render() {
       const openIds = new Set([...document.querySelectorAll('details[open]')].map(d => d.dataset.id));
@@ -236,7 +323,7 @@ const HTML = `<!doctype html>
 
           const metaText = has
             ? '✓ ' + (files.length <= 2 ? files.join(', ') : files.length + ' Dateien (' + files[0] + ' …)')
-            : (slot.kind === 'video' ? 'videos/' : 'images/') + slot.id + (slot.multi ? '-01…' : '');
+            : (slot.dir === 'moodboard' ? 'Planung/wohnung-moodboard/' : slot.kind === 'video' ? 'videos/' : 'images/') + slot.id + (slot.multi ? '-01…' : '');
 
           card.innerHTML =
             '<div class="slot-top">' +
@@ -244,38 +331,78 @@ const HTML = `<!doctype html>
                 '<div class="slot-title">' + slot.label + '</div>' +
                 '<div class="slot-meta">' + metaText + '</div>' +
               '</div>' +
-              '<label class="btn ' + (has ? 'has' : '') + '">' +
-                (slot.multi ? (has ? '+ Mehr' : 'Fotos wählen') : (has ? 'Ersetzen' : 'Wählen')) +
-                '<input type="file" ' + (slot.multi ? 'multiple ' : '') + 'accept="' + (slot.kind === 'video' ? 'video/*,.mov,.mp4' : 'image/*,.heic,.webp,.png,.jpg,.jpeg') + '" />' +
-              '</label>' +
+              '<div class="actions">' +
+                (slot.kind === 'image' ? '<button type="button" class="btn paste">Einfügen</button>' : '') +
+                '<label class="btn ' + (has ? 'has' : '') + '">' +
+                  (slot.multi ? (has ? '+ Mehr' : 'Wählen') : (has ? 'Ersetzen' : 'Wählen')) +
+                  '<input type="file" ' + (slot.multi ? 'multiple ' : '') + 'accept="' + (slot.kind === 'video' ? 'video/*,.mov,.mp4' : 'image/*,.heic,.webp,.png,.jpg,.jpeg') + '" />' +
+                '</label>' +
+              '</div>' +
             '</div>' +
+            '<div class="paste-box" contenteditable="true" spellcheck="false">Hier tippen → Einsetzen (oder Strg+V)</div>' +
             '<div class="prog"><span class="ptext"></span><div class="bar"><div class="fill"></div></div></div>';
 
           const input = card.querySelector('input');
+          const pasteBtn = card.querySelector('.paste');
+          const pasteBox = card.querySelector('.paste-box');
           const prog = card.querySelector('.prog');
           const ptext = card.querySelector('.ptext');
           const fill = card.querySelector('.fill');
 
-          input.onchange = async () => {
-            const list = [...input.files];
-            if (!list.length) return;
-            prog.style.display = 'block';
-            try {
-              for (let i = 0; i < list.length; i++) {
-                ptext.textContent = 'Lädt ' + (i + 1) + '/' + list.length + '…';
-                await uploadOne(slot.id, list[i], (pct) => {
-                  fill.style.width = pct + '%';
-                  ptext.textContent = pct >= 100 && slot.kind === 'video'
-                    ? 'Optimiere Video für iOS (720p MP4)…'
-                    : 'Lädt ' + (i + 1) + '/' + list.length + ' (' + pct + '%)';
-                });
-              }
-              ptext.textContent = 'Gespeichert!';
-              await fetchStatus();
-            } catch (err) {
-              ptext.textContent = 'Fehler: ' + err.message;
-            }
+          const armSlot = () => {
+            document.querySelectorAll('.slot.armed').forEach(el => el.classList.remove('armed'));
+            card.classList.add('armed');
+            ARMED = { slot, prog, ptext, fill };
           };
+
+          card.addEventListener('click', armSlot);
+
+          input.onchange = () => handleFiles(slot, input.files, prog, ptext, fill);
+
+          pasteBox.addEventListener('paste', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const pasted = extractClipboardFiles(e.clipboardData, slot);
+            pasteBox.textContent = 'Hier tippen → Einsetzen (oder Strg+V)';
+            if (!pasted.length) {
+              prog.style.display = 'block';
+              ptext.textContent = 'Kein passendes ' + (slot.kind === 'video' ? 'Video' : 'Bild') + ' in der Zwischenablage.';
+              return;
+            }
+            pasteBox.classList.remove('show');
+            handleFiles(slot, pasted, prog, ptext, fill);
+          });
+
+          if (pasteBtn) pasteBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            armSlot();
+            if (navigator.clipboard && navigator.clipboard.read) {
+              try {
+                const items = await navigator.clipboard.read();
+                const collected = [];
+                for (const item of items) {
+                  const matchType = item.types.find(t =>
+                    slot.kind === 'video' ? t.startsWith('video/') : t.startsWith('image/')
+                  );
+                  if (matchType) {
+                    const blob = await item.getType(matchType);
+                    collected.push(new File([blob], 'clipboard' + extFromMime(matchType, slot.kind), { type: matchType }));
+                  }
+                }
+                if (collected.length) {
+                  await handleFiles(slot, collected, prog, ptext, fill);
+                  return;
+                }
+                prog.style.display = 'block';
+                ptext.textContent = 'Kein passendes ' + (slot.kind === 'video' ? 'Video' : 'Bild') + ' in der Zwischenablage.';
+                return;
+              } catch {
+                // Fallback über Paste-Feld (z. B. über http:// am iPhone)
+              }
+            }
+            pasteBox.classList.add('show');
+            pasteBox.focus();
+          });
 
           wrap.appendChild(card);
         }
@@ -315,24 +442,36 @@ const server = http.createServer((req, res) => {
       return;
     }
 
-    const dir = slot.kind === 'video' ? VIDEOS_DIR : IMAGES_DIR;
+    const dir = getSlotDir(slot);
     const rawExt = path.extname(origName).toLowerCase();
     const defaultExt = slot.kind === 'video' ? '.mp4' : '.jpg';
     const ext = /^\.[a-z0-9]{2,5}$/.test(rawExt) ? rawExt : defaultExt;
 
     if (slot.kind === 'video') {
-      const rawBackupPath = path.join(VIDEO_BACKUP_DIR, `${slot.id}${ext}`);
-      const targetName = `${slot.id}.mp4`;
+      let baseTarget = slot.id;
+      if (slot.multi) {
+        const existing = getSlotFiles(slot);
+        let maxNum = 0;
+        for (const f of existing) {
+          const m = f.match(/-(\d+)\.[^.]+$/);
+          if (m) maxNum = Math.max(maxNum, Number(m[1]));
+        }
+        baseTarget = `${slot.id}-${String(maxNum + 1).padStart(2, '0')}`;
+      }
+      const rawBackupPath = path.join(VIDEO_BACKUP_DIR, `${baseTarget}${ext}`);
+      const targetName = `${baseTarget}.mp4`;
       const finalMp4Path = path.join(VIDEOS_DIR, targetName);
       const ws = fs.createWriteStream(rawBackupPath);
       req.pipe(ws);
 
       ws.on('finish', async () => {
         try {
-          console.log(`OPTIMIZING VIDEO: ${slot.id}${ext} -> ${targetName} ...`);
-          for (const oldFile of getSlotFiles(slot)) {
-            if (oldFile !== targetName) {
-              fs.rmSync(path.join(VIDEOS_DIR, oldFile), { force: true });
+          console.log(`OPTIMIZING VIDEO: ${baseTarget}${ext} -> ${targetName} ...`);
+          if (!slot.multi) {
+            for (const oldFile of getSlotFiles(slot)) {
+              if (oldFile !== targetName) {
+                fs.rmSync(path.join(VIDEOS_DIR, oldFile), { force: true });
+              }
             }
           }
           const bytes = await optimizeVideoFile(rawBackupPath, finalMp4Path);
