@@ -228,6 +228,70 @@ function buildMinecraftChicken(texture: THREE.Texture): ChickenRig {
 
 const PLAINS_GRASS_TINT = { r: 0x79 / 255, g: 0xc0 / 255, b: 0x5a / 255 };
 
+/** Alle offiziellen Minecraft-Texturen für Slide 4 – werden ab Slide 2/3 vorab in den RAM geladen */
+const MINECRAFT_TEXTURE_PATHS = [
+  '/assets/images/minecraft/grass_block_top.png',
+  '/assets/images/minecraft/grass_block_side.png',
+  '/assets/images/minecraft/grass_block_side_overlay.png',
+  '/assets/images/minecraft/dirt.png',
+  '/assets/images/minecraft/torch.png',
+  '/assets/images/minecraft/chicken_temperate.png',
+  '/assets/images/minecraft/flame.png',
+  '/assets/images/minecraft/generic_0.png',
+  '/assets/images/minecraft/generic_1.png',
+  '/assets/images/minecraft/generic_2.png',
+  '/assets/images/minecraft/generic_3.png',
+  '/assets/images/minecraft/generic_4.png',
+  '/assets/images/minecraft/pink_tulip.png',
+  '/assets/images/minecraft/red_tulip.png',
+  '/assets/images/minecraft/white_tulip.png',
+  '/assets/images/minecraft/short_grass.png',
+  '/assets/images/minecraft/crafting_table_top.png',
+  '/assets/images/minecraft/crafting_table_front.png',
+  '/assets/images/minecraft/crafting_table_side.png',
+  '/assets/images/minecraft/furnace_front_on.png',
+  '/assets/images/minecraft/furnace_side.png',
+  '/assets/images/minecraft/furnace_top.png',
+  '/assets/images/minecraft/wheat_seeds.png',
+  '/assets/images/minecraft/moon_phases.png',
+] as const;
+
+const preloadedImages = new Map<string, HTMLImageElement>();
+
+function preloadImage(src: string) {
+  if (preloadedImages.has(src)) return;
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = () => {
+    if (typeof img.decode === 'function') {
+      img.decode().catch(() => {});
+    }
+  };
+  img.src = src;
+  preloadedImages.set(src, img);
+}
+
+function getReadyCachedImage(src: string): HTMLImageElement | null {
+  const img = preloadedImages.get(src);
+  if (img && img.complete && img.naturalWidth > 0) {
+    return img;
+  }
+  return null;
+}
+
+/**
+ * Lädt alle Minecraft-Texturen und beide Skins frühzeitig (z. B. ab Slide 2/3) vor,
+ * damit Slide 4 beim ersten Übergang ohne Verzögerung sofort vollständig rendert.
+ */
+export function preloadMinecraftAssets(extraSrcs: string[] = []) {
+  for (const path of MINECRAFT_TEXTURE_PATHS) {
+    preloadImage(path);
+  }
+  for (const path of extraSrcs) {
+    preloadImage(path);
+  }
+}
+
 /**
  * Erstellt die echte Minecraft-Grasblock-Seiten-Textur aus den originalen
  * Mojang-PNGs: grass_block_side.png + biome-gefärbtem grass_block_side_overlay.png.
@@ -252,13 +316,7 @@ function createCompositeGrassSideTexture(
   tex.minFilter = THREE.NearestFilter;
   tex.colorSpace = THREE.SRGBColorSpace;
 
-  const sideImg = new Image();
-  const overlayImg = new Image();
-  let loaded = 0;
-
-  const composite = () => {
-    loaded++;
-    if (loaded < 2) return;
+  const drawComposite = (sideImg: HTMLImageElement, overlayImg: HTMLImageElement) => {
     ctx.clearRect(0, 0, 16, 16);
     ctx.drawImage(sideImg, 0, 0, 16, 16);
 
@@ -282,10 +340,31 @@ function createCompositeGrassSideTexture(
     tex.needsUpdate = true;
   };
 
-  sideImg.onload = composite;
-  overlayImg.onload = composite;
-  sideImg.src = sideSrc;
-  overlayImg.src = overlaySrc;
+  const cachedSide = getReadyCachedImage(sideSrc);
+  const cachedOverlay = getReadyCachedImage(overlaySrc);
+  if (cachedSide && cachedOverlay) {
+    drawComposite(cachedSide, cachedOverlay);
+    return tex;
+  }
+
+  const sideImg = cachedSide ?? new Image();
+  const overlayImg = cachedOverlay ?? new Image();
+  let loaded = (cachedSide ? 1 : 0) + (cachedOverlay ? 1 : 0);
+
+  const onImgLoad = () => {
+    loaded++;
+    if (loaded < 2) return;
+    drawComposite(sideImg, overlayImg);
+  };
+
+  if (!cachedSide) {
+    sideImg.onload = onImgLoad;
+    sideImg.src = sideSrc;
+  }
+  if (!cachedOverlay) {
+    overlayImg.onload = onImgLoad;
+    overlayImg.src = overlaySrc;
+  }
 
   return tex;
 }
@@ -306,8 +385,7 @@ function createTransparentMoonTexture(src: string): THREE.CanvasTexture {
   tex.minFilter = THREE.NearestFilter;
   tex.colorSpace = THREE.SRGBColorSpace;
 
-  const img = new Image();
-  img.onload = () => {
+  const drawMoon = (img: HTMLImageElement) => {
     canvas.width = img.width || 32;
     canvas.height = img.height || 32;
     ctx.imageSmoothingEnabled = false;
@@ -336,6 +414,15 @@ function createTransparentMoonTexture(src: string): THREE.CanvasTexture {
     ctx.putImageData(imgData, 0, 0);
     tex.needsUpdate = true;
   };
+
+  const cachedMoon = getReadyCachedImage(src);
+  if (cachedMoon) {
+    drawMoon(cachedMoon);
+    return tex;
+  }
+
+  const img = new Image();
+  img.onload = () => drawMoon(img);
   img.src = src;
   return tex;
 }
@@ -470,10 +557,14 @@ export function MinecraftScene3D({
 
     const loader = new THREE.TextureLoader();
     const loadPixelTex = (src: string) => {
-      const tex = loader.load(src);
+      const cached = getReadyCachedImage(src);
+      const tex = cached ? new THREE.Texture(cached) : loader.load(src);
       tex.magFilter = THREE.NearestFilter;
       tex.minFilter = THREE.NearestFilter;
       tex.colorSpace = THREE.SRGBColorSpace;
+      if (cached) {
+        tex.needsUpdate = true;
+      }
       return tex;
     };
 
@@ -676,6 +767,17 @@ export function MinecraftScene3D({
     ];
 
     const loadSkin = (src: string, onReady: (tex: THREE.Texture) => void) => {
+      const cached = getReadyCachedImage(src);
+      if (cached) {
+        const tex = new THREE.Texture(cached);
+        tex.magFilter = THREE.NearestFilter;
+        tex.minFilter = THREE.NearestFilter;
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        loadedTextures.push(tex);
+        onReady(tex);
+        return;
+      }
       loader.load(src, (tex) => {
         tex.magFilter = THREE.NearestFilter;
         tex.minFilter = THREE.NearestFilter;
@@ -722,7 +824,9 @@ export function MinecraftScene3D({
     const startMs = performance.now();
 
     const animate = (now: number) => {
-      rafId = window.requestAnimationFrame(animate);
+      // Sofort ersten Frame rendern, damit beim Slide-Übergang kein leerer Frame aufblitzt
+    renderer.render(scene, camera);
+    rafId = window.requestAnimationFrame(animate);
       if (document.hidden) return;
 
       const t = (now - startMs) / 1000;
@@ -815,6 +919,8 @@ export function MinecraftScene3D({
       renderer.render(scene, camera);
     };
 
+    // Sofort ersten Frame rendern, damit beim Slide-Übergang kein leerer Frame aufblitzt
+    renderer.render(scene, camera);
     rafId = window.requestAnimationFrame(animate);
 
     return () => {

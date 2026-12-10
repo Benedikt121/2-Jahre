@@ -6,6 +6,7 @@ import { useGyroscope } from './hooks/useGyroscope';
 import { useStoryNav } from './hooks/useStoryNav';
 import { AmbientShaderBackground } from './components/background/AmbientShaderBackground';
 import { ProgressBar } from './components/ui/ProgressBar';
+import { preloadMinecraftAssets } from './components/ui/MinecraftScene3D';
 import { InstallScreen } from './components/slides/InstallScreen';
 import { PinScreen } from './components/slides/PinScreen';
 import { Slide01Intro } from './components/slides/Slide01Intro';
@@ -43,9 +44,16 @@ export function App() {
   const [slide3InitialPhase, setSlide3InitialPhase] = useState<1 | 2>(1);
 
   // Sobald Slide 1 einmal verlassen wurde, beim Zurückkehren direkt den finalen Sekunden-State zeigen
+  // und alle Minecraft-Texturen + Skins für Slide 4 vorab in den Speicher laden
   useEffect(() => {
-    if (phase === 'story' && slideId > 1 && !introCompleted) {
-      setIntroCompleted(true);
+    if (phase === 'story' && slideId > 1) {
+      if (!introCompleted) {
+        setIntroCompleted(true);
+      }
+      preloadMinecraftAssets([
+        `/assets/${STORY_CONFIG.minecraft.skins.bene}`,
+        `/assets/${STORY_CONFIG.minecraft.skins.tati}`,
+      ]);
     }
   }, [phase, slideId, introCompleted]);
 
