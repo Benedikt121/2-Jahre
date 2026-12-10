@@ -101,33 +101,35 @@ body,
   background-position: calc(50% + var(--ry) * 45%) calc(50% + var(--rx) * 45%);
 }
 
-/* Regenbogen-prismatischer Holo-Foil-Schimmer über dem Foto */
+/* Regenbogen-prismatischer Holo-Foil-Schimmer über dem Foto (mehrfarbig & gyroskop-reaktiv) */
 .holo-foil {
   background:
     repeating-linear-gradient(
-      128deg,
-      rgba(255, 90, 140, 0.22) 0%,
-      rgba(255, 220, 110, 0.2) 16%,
-      rgba(90, 240, 210, 0.22) 32%,
-      rgba(120, 175, 255, 0.24) 48%,
-      rgba(205, 130, 255, 0.22) 64%,
-      rgba(255, 90, 140, 0.22) 80%
+      calc(124deg + var(--ry) * 32deg),
+      rgba(255, 65, 145, 0.42) 0%,
+      rgba(255, 205, 70, 0.38) 14%,
+      rgba(55, 240, 200, 0.42) 28%,
+      rgba(85, 165, 255, 0.46) 42%,
+      rgba(205, 95, 255, 0.44) 56%,
+      rgba(255, 65, 145, 0.42) 70%
     );
-  background-size: 240% 240%;
+  background-size: 260% 260%;
   background-position: calc(var(--px) * 100%) calc(var(--py) * 100%);
   mix-blend-mode: color-dodge;
   pointer-events: none;
 }
 
-/* Feiner diagonaler Lichtstreifen, der über das Gyroskop über die Karte wandert */
+/* Mehrfarbiger, diagonaler Prisma-Lichtstreifen beim Neigen */
 .holo-streak {
   background: linear-gradient(
-    118deg,
-    transparent 34%,
-    rgba(255, 255, 255, 0.08) 44%,
-    rgba(255, 255, 255, 0.36) 50%,
-    rgba(255, 255, 255, 0.08) 56%,
-    transparent 66%
+    calc(118deg - var(--ry) * 24deg),
+    transparent 30%,
+    rgba(255, 95, 170, 0.22) 41%,
+    rgba(254, 240, 138, 0.34) 47%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(103, 232, 249, 0.34) 53%,
+    rgba(192, 132, 252, 0.24) 59%,
+    transparent 70%
   );
   background-size: 260% 260%;
   background-position: calc(100% - var(--px) * 100%) calc(100% - var(--py) * 100%);

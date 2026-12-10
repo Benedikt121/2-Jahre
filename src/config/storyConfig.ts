@@ -65,6 +65,29 @@ export interface TripStopConfig {
   photos: readonly string[];
 }
 
+export interface BoosterCardConfig {
+  id: string;
+  title: string;
+  date?: string;
+  note: string;
+  image: string;
+  isRare?: boolean;
+}
+
+export interface BoosterPackConfig {
+  id: 'dates' | 'food' | 'watch';
+  shortTitle: string;
+  title: string;
+  /** Fotorealistisches, freigestelltes Satin-Folien-Booster-Pack */
+  packImage: string;
+  /** Metallischer Farbverlauf der Foil-Verpackung */
+  gradientFrom: string;
+  gradientVia: string;
+  gradientTo: string;
+  accentColor: string;
+  cards: readonly BoosterCardConfig[];
+}
+
 export const STORY_CONFIG = {
   /** Referenz-Startdatum: 13.12.2024, 00:00 Uhr CET */
   anniversaryStartIso: '2024-12-13T00:00:00+01:00',
@@ -554,6 +577,152 @@ export const STORY_CONFIG = {
         ],
       },
     ] satisfies readonly TripStopConfig[],
+  },
+
+  /** Daten für Slide 11 (Karten-Sammelspiel – 3 Booster-Packs à 5 Erinnerungskarten) */
+  boosterPacks: {
+    introTitle: 'Was uns verbindet',
+    packs: [
+      {
+        id: 'dates',
+        shortTitle: 'Dates',
+        title: 'Dates, die ich gerne mochte',
+        packImage: 'images/pack-dates.webp',
+        gradientFrom: '#9d174d',
+        gradientVia: '#db2777',
+        gradientTo: '#f59e0b',
+        accentColor: '#fbcfe8',
+        cards: [
+          {
+            id: 'd1',
+            title: 'Weihnachtsmarkt in Berlin',
+            date: '28.12.24',
+            note: 'Erstes Date, nachdem wir zusammen waren.',
+            image: 'images/card-date-01-weihnachtsmarkt.jpeg',
+          },
+          {
+            id: 'd2',
+            title: 'Straßburg Städtetrip',
+            date: '14.07.25',
+            note: 'Lecker Essen, neues Kind, hübsche Stadt.',
+            image: 'images/card-date-02-strassburg.jpeg',
+          },
+          {
+            id: 'd3',
+            title: 'Veganes Sushi essen',
+            date: '14.02.26',
+            note: 'Du sahst so wunderschön aus, ich hoffe wir verbringen jeden Valentinstag zusammen.',
+            image: 'images/card-date-03-sushi.jpeg',
+          },
+          {
+            id: 'd4',
+            title: 'Bento Cake-Workshop',
+            date: '05.12.25',
+            note: 'Super süßer Workshop, entspannte Atmosphäre und spaß beim Verziehren.',
+            image: 'images/card-date-04-bento-cake.jpeg',
+          },
+          {
+            id: 'd5',
+            title: 'Kunst-Haus, Weihnachtsmarkt & Udon',
+            date: '28.11.26',
+            note: 'Sehr coole Ausstellung, krasse Outfits, gute Bilder und suuuper leckere Suppe.',
+            image: 'images/card-date-05-kunsthaus.jpeg',
+            isRare: true,
+          },
+        ],
+      },
+      {
+        id: 'food',
+        shortTitle: 'Essen',
+        title: 'Leckeres Essen, das wir gegessen haben',
+        packImage: 'images/pack-food.webp',
+        gradientFrom: '#92400e',
+        gradientVia: '#d97706',
+        gradientTo: '#fb7185',
+        accentColor: '#fde68a',
+        cards: [
+          {
+            id: 'f1',
+            title: 'Maison Karl',
+            date: 'Red Velvet Cheesecake',
+            note: 'Immer wieder gegessen, er ist einfach so unglaublich lecker.',
+            image: 'images/card-food-01-maison-karl.jpeg',
+          },
+          {
+            id: 'f2',
+            title: 'Doen Doen',
+            date: 'Burger',
+            note: 'Wir haben soo oft dort schon Burger gegessen, es sind einfach die besten Burger und auch noch vegan, geilo.',
+            image: 'images/card-food-02-doen-doen.jpeg',
+          },
+          {
+            id: 'f3',
+            title: 'TwoSizes',
+            date: 'Tiramisu',
+            note: 'So gutes und günstiges Tiramisu, wow ich hasse, dass der Laden in Rom ist.',
+            image: 'images/card-food-03-twosizes.jpeg',
+          },
+          {
+            id: 'f4',
+            title: 'Kicho',
+            date: 'Udon',
+            note: 'Es hat sich so gelohnt bis zum Tisch um 21:15 zu warten, die Suppe war so krass.',
+            image: 'images/card-food-04-kicho.jpeg',
+          },
+          {
+            id: 'f5',
+            title: 'Mariuccia',
+            date: 'Pizza',
+            note: 'Die beste Pizza jemals, es vergeht kein Tag an dem ich nicht an diese Pizza denke.',
+            image: 'images/card-food-05-mariuccia.jpeg',
+            isRare: true,
+          },
+        ],
+      },
+      {
+        id: 'watch',
+        shortTitle: 'Serien & Filme',
+        title: 'Serien & Filme, die wir zusammen gesehen haben',
+        packImage: 'images/pack-watch.webp',
+        gradientFrom: '#312e81',
+        gradientVia: '#6d28d9',
+        gradientTo: '#06b6d4',
+        accentColor: '#c4b5fd',
+        cards: [
+          {
+            id: 'w1',
+            title: 'In Time',
+            note: 'Hatte noch nie was von dem Film gehört und war aber sehr froh, dass du ihn mir gezeigt hast.',
+            image: 'images/card-watch-01-in-time.jpg',
+          },
+          {
+            id: 'w2',
+            title: 'Spider-Man: Brand New Day',
+            note: 'Ich liebe mit dir ins Kino zu gehen und der Film war auch noch super gut.',
+            image: 'images/card-watch-02-spiderman.jpg',
+          },
+          {
+            id: 'w3',
+            title: 'Om Shanti Om',
+            note: 'Erster gemeinsamer Bollywoodfilm, kann mich gut an die 480p YouTube-Qualität erinnern.',
+            image: 'images/card-watch-03-om-shanti-om.jpg',
+          },
+          {
+            id: 'w4',
+            title: 'Friends',
+            note: 'Super cozy Serie, kann man immer gut beim Essen schauen.',
+            image: 'images/card-watch-04-friends.jpg',
+          },
+          {
+            id: 'w5',
+            title: "Grey's Anatomy",
+            note: 'Wir haben gemeinsam schon so viel Zeit mit dieser Serie verbracht, ich verbinde sie außerdem komplett mit dir.',
+            image: 'images/card-watch-05-greys-anatomy.jpg',
+            isRare: true,
+          },
+        ],
+      },
+    ] satisfies readonly BoosterPackConfig[],
   },
 
   /** Slide-Metadaten (1–14) laut Storyboard */

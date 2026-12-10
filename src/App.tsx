@@ -20,6 +20,7 @@ import { Slide07MessagesCalls } from './components/slides/Slide07MessagesCalls';
 import { Slide08Commute } from './components/slides/Slide08Commute';
 import { Slide09ConcertsNotes } from './components/slides/Slide09ConcertsNotes';
 import { Slide10Trips } from './components/slides/Slide10Trips';
+import { Slide11BoosterPacks } from './components/slides/Slide11BoosterPacks';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -253,7 +254,13 @@ export function App() {
                 />
               ) : slideId === 10 ? (
                 <Slide10Trips
-               initialStage={enteredFromAhead ? 'overview' : 'intro'}
+                  initialStage={enteredFromAhead ? 'overview' : 'intro'}
+                  onNext={goNext}
+                  onPrev={goPrev}
+                />
+              ) : slideId === 11 ? (
+                <Slide11BoosterPacks
+                  initialCompleted={enteredFromAhead}
                   onNext={goNext}
                   onPrev={goPrev}
                 />
