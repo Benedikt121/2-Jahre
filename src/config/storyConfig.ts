@@ -221,6 +221,32 @@ export const STORY_CONFIG = {
     },
   },
 
+  /** Daten für Slide 8 (Pendeln Stuttgart ↔ Berlin) */
+  commute: {
+    label: 'Pendeln',
+    cityA: 'Stuttgart Hbf',
+    cityB: 'Berlin Hbf',
+    rides: 41,
+    costQuiz: {
+      question: 'Wie viel haben alle Tickets zusammen gekostet?',
+      actual: 1860,
+      min: 400,
+      max: 2200,
+      step: 20,
+      initial: 1100,
+      unit: '€',
+    },
+    distanceQuiz: {
+      question: 'Wie viele Kilometer haben wir zurückgelegt?',
+      actual: 26200,
+      min: 5000,
+      max: 30000,
+      step: 200,
+      initial: 14000,
+      unit: 'km',
+    },
+  },
+
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [
     {
@@ -305,7 +331,7 @@ export const STORY_CONFIG = {
       subtitle: 'Fahrten, Kosten- & Kilometer-Quiz',
       interactive: true,
       audioTrack: 'chapter4',
-      gradient: ['#9a3412', '#78350f'],
+      gradient: ['#111217', '#450a0a', '#b91c1c'],
     },
     {
       id: 9,
