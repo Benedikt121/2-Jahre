@@ -167,3 +167,34 @@ body,
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
   cursor: pointer;
 }
+
+/* Hauchdünne iOS-Fotos-Scrub-Zeitleiste (Slide 9 Quick-Look) */
+.ios-scrub-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 9999px;
+  outline: none;
+  touch-action: pan-x;
+}
+
+.ios-scrub-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.ios-scrub-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}

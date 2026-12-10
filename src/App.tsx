@@ -16,7 +16,8 @@ import { Slide04Minecraft } from './components/slides/Slide04Minecraft';
 import { Slide05Berlin } from './components/slides/Slide05Berlin';
 import { Slide06DayOne } from './components/slides/Slide06DayOne';
 import { Slide07MessagesCalls } from './components/slides/Slide07MessagesCalls';
-import { Slide08Commute, type CommuteStep } from './components/slides/Slide08Commute';
+import { Slide08Commute } from './components/slides/Slide08Commute';
+import { Slide09ConcertsNotes } from './components/slides/Slide09ConcertsNotes';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -45,9 +46,8 @@ export function App() {
   );
   const hasFastForwardedCallRef = useRef<boolean>(false);
   const prevSlideIdRef = useRef<number>(slideId);
-  const [slide3InitialPhase, setSlide3InitialPhase] = useState<1 | 2>(1);
-  const [slide7InitialPhase, setSlide7InitialPhase] = useState<1 | 2 | 3 | 4>(1);
-  const [slide8InitialStep, setSlide8InitialStep] = useState<CommuteStep>('rides');
+  // Synchron beim Render ermitteln, ob wir von einer späteren Slide zurückspringen (verhindert Stale-State beim Mount)
+  const enteredFromAhead = prevSlideIdRef.current > slideId;
 
   // Sobald Slide 1 einmal verlassen wurde, beim Zurückkehren direkt den finalen Sekunden-State zeigen
   // und alle Minecraft-Texturen + Skins für Slide 4 vorab in den Speicher laden
@@ -71,10 +71,7 @@ export function App() {
     let rafId = 0;
 
     if (slideId === 3 && prevSlideIdRef.current > 3) {
-      setSlide3InitialPhase(2);
       setDiscordCallActive(true);
-    } else if (slideId === 3 && prevSlideIdRef.current < 3) {
-      setSlide3InitialPhase(1);
     } else if (slideId === 4) {
       setDiscordCallActive(true);
       const target = STORY_CONFIG.onlineBegin.discord.minecraftTargetCallSeconds;
@@ -94,14 +91,6 @@ export function App() {
         };
         rafId = window.requestAnimationFrame(step);
       }
-    } else if (slideId === 7 && prevSlideIdRef.current > 7) {
-      setSlide7InitialPhase(4);
-    } else if (slideId === 7 && prevSlideIdRef.current < 7) {
-      setSlide7InitialPhase(1);
-    } else if (slideId === 8 && prevSlideIdRef.current > 8) {
-      setSlide8InitialStep('summary');
-    } else if (slideId === 8 && prevSlideIdRef.current < 8) {
-      setSlide8InitialStep('rides');
     }
     prevSlideIdRef.current = slideId;
 
@@ -192,7 +181,7 @@ export function App() {
                 <Slide02Overview onNext={goNext} onPrev={goPrev} />
               ) : slideId === 3 ? (
                 <Slide03OnlineBegin
-                  initialPhase={slide3InitialPhase}
+                  initialPhase={enteredFromAhead ? 2 : 1}
                   callSeconds={discordCallSeconds}
                   onDiscordEnter={() => setDiscordCallActive(true)}
                   onNext={goNext}
@@ -216,13 +205,19 @@ export function App() {
                 />
               ) : slideId === 7 ? (
                 <Slide07MessagesCalls
-                  initialPhase={slide7InitialPhase}
+                  initialPhase={enteredFromAhead ? 4 : 1}
                   onNext={goNext}
                   onPrev={goPrev}
                 />
               ) : slideId === 8 ? (
                 <Slide08Commute
-                  initialStep={slide8InitialStep}
+                  initialStep={enteredFromAhead ? 'summary' : 'rides'}
+                  onNext={goNext}
+                  onPrev={goPrev}
+                />
+              ) : slideId === 9 ? (
+                <Slide09ConcertsNotes
+                  initialView={enteredFromAhead ? 'notes' : 'switcher'}
                   onNext={goNext}
                   onPrev={goPrev}
                 />

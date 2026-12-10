@@ -28,6 +28,26 @@ export interface SlideMeta {
   sampleAssetPath?: string;
 }
 
+export interface ConcertMediaItem {
+  kind: 'video' | 'image';
+  src: string;
+}
+
+export interface ConcertNoteItem {
+  id: string;
+  text: string;
+  /** Optionaler Teilstring (z. B. Datumsbereich), der wie in iOS Notizen gelb unterstrichen wird */
+  yellowUnderline?: string;
+  checked: boolean;
+  completed: boolean;
+  media?: readonly ConcertMediaItem[];
+}
+
+export interface ConcertNoteGroup {
+  year: string;
+  items: readonly ConcertNoteItem[];
+}
+
 export const STORY_CONFIG = {
   /** Referenz-Startdatum: 13.12.2024, 00:00 Uhr CET */
   anniversaryStartIso: '2024-12-13T00:00:00+01:00',
@@ -247,6 +267,184 @@ export const STORY_CONFIG = {
     },
   },
 
+  /** Daten für Slide 9 (Apple Notizen – Konzerte & Festival aus Planung/Konzerte.md) */
+  concertsNote: {
+    title: 'Konzerte 2024/2025/26/27',
+    groups: [
+      {
+        year: '2024',
+        items: [
+          {
+            id: 'c01',
+            text: 'Ski Aggu 26.10. Berlin',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-01-ski-aggu-24.mp4' }],
+          },
+          {
+            id: 'c02',
+            text: 'Soundclash 13.12. Düsseldorf',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-02-soundclash.mp4' }],
+          },
+        ],
+      },
+      {
+        year: '2025',
+        items: [
+          {
+            id: 'c03',
+            text: 'Eli preiss 08.03. Stuttgart',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-03-eli-preiss-25.mp4' }],
+          },
+          {
+            id: 'c04',
+            text: 'Sampagne 28.03. Berlin pop-up',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'image', src: 'images/konzert-04-sampagne-25.jpeg' }],
+          },
+          {
+            id: 'c05',
+            text: 'Levin Liam 18.04. Berlin',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-05-levin-liam-25.mp4' }],
+          },
+          {
+            id: 'c06',
+            text: 'BHZ 29.04. Berlin',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-06-bhz-25.mp4' }],
+          },
+          {
+            id: 'c07',
+            text: 'Pashanim 15.05. Stuttgart',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-07-pashanim-25.mp4' }],
+          },
+          {
+            id: 'c08',
+            text: 'Splash! 03.07.-05.07.',
+            yellowUnderline: '03.07.-05.07.',
+            checked: true,
+            completed: true,
+            media: [
+              { kind: 'video', src: 'videos/konzert-08-splash-25-01.mp4' },
+              { kind: 'video', src: 'videos/konzert-08-splash-25-02.mp4' },
+              { kind: 'video', src: 'videos/konzert-08-splash-25-03.mp4' },
+              { kind: 'video', src: 'videos/konzert-08-splash-25-04.mp4' },
+              { kind: 'video', src: 'videos/konzert-08-splash-25-05.mp4' },
+              { kind: 'video', src: 'videos/konzert-08-splash-25-06.mp4' },
+            ],
+          },
+          {
+            id: 'c09',
+            text: 'Ski Aggu 26.07. Berlin',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-09-ski-aggu-25.mp4' }],
+          },
+          {
+            id: 'c10',
+            text: 'Paula Hartmann 01.08. Berlin',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-10-paula-hartmann-25.mp4' }],
+          },
+          {
+            id: 'c11',
+            text: 'Cro 9.8. Berlin',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-11-cro-25.mp4' }],
+          },
+          {
+            id: 'c12',
+            text: 'Jassin 10.12. Stuttgart',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-12-jassin-25.mp4' }],
+          },
+          {
+            id: 'c13',
+            text: '01099 20.12. Berlin',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-13-01099-25.mp4' }],
+          },
+        ],
+      },
+      {
+        year: '2026',
+        items: [
+          {
+            id: 'c14',
+            text: 'Rin 22.07. Ludwigsburg (free)',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-14-rin-26.mp4' }],
+          },
+          {
+            id: 'c15',
+            text: 'BHZ 27.08. Berlin',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-15-bhz-26.mp4' }],
+          },
+          {
+            id: 'c16',
+            text: 'Sampagne 23.09. Stuttgart',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-16-sampagne-26.mp4' }],
+          },
+          {
+            id: 'c17',
+            text: 'Eli Preiss 26.10. Stuttgart',
+            checked: true,
+            completed: true,
+            media: [{ kind: 'video', src: 'videos/konzert-17-eli-preiss-26.mp4' }],
+          },
+        ],
+      },
+      {
+        year: '2027',
+        items: [
+          {
+            id: 'c18',
+            text: 'Levin Liam 24.01. Stuttgart',
+            checked: true,
+            completed: false,
+          },
+          {
+            id: 'c19',
+            text: 'Bhz 25.03. Berlin',
+            checked: false,
+            completed: false,
+          },
+          {
+            id: 'c20',
+            text: 'Paula Hartmann 30.04. Berlin',
+            checked: true,
+            completed: false,
+          },
+          {
+            id: 'c21',
+            text: 'Campus festival 28.05/29.05 Konstanz',
+            checked: false,
+            completed: false,
+          },
+        ],
+      },
+    ] satisfies readonly ConcertNoteGroup[],
+  },
+
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [
     {
@@ -340,9 +538,9 @@ export const STORY_CONFIG = {
       title: 'Konzerte & Festival',
       subtitle: 'Apple-Notizen-Liste mit Konzert-Clips',
       interactive: true,
-      audioTrack: null,
-      gradient: ['#18181b', '#27272a'],
-      sampleAssetPath: 'videos/konzert-01.mp4',
+      audioTrack: 'chapter4',
+      gradient: ['#000000', '#09090b'],
+      sampleAssetPath: 'videos/konzert-01-ski-aggu-24.mp4',
     },
     {
       id: 10,
