@@ -1,3 +1,6 @@
+import { APARTMENT_CONFIG } from './apartmentConfig';
+export * from './apartmentConfig';
+
 export type AudioTrackId =
   | 'chapter1'
   | 'chapter2'
@@ -802,6 +805,9 @@ export const STORY_CONFIG = {
       },
     ] satisfies readonly VinylTrackConfig[],
   },
+
+  /** Daten für Slide 13 (Interaktiver Zine-Wohnzimmer-Konfigurator) */
+  apartment: APARTMENT_CONFIG,
 
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [

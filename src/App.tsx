@@ -22,6 +22,7 @@ import { Slide09ConcertsNotes } from './components/slides/Slide09ConcertsNotes';
 import { Slide10Trips } from './components/slides/Slide10Trips';
 import { Slide11BoosterPacks } from './components/slides/Slide11BoosterPacks';
 import { Slide12Turntable } from './components/slides/Slide12Turntable';
+import { Slide13Apartment } from './components/slides/Slide13Apartment';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -276,6 +277,12 @@ export function App() {
                 <Slide12Turntable
                   gyroSourceRef={containerRef}
                   onPaletteChange={setTurntablePalette}
+                  onNext={goNext}
+                  onPrev={goPrev}
+                />
+              ) : slideId === 13 ? (
+                <Slide13Apartment
+                  initialSkipIntro={enteredFromAhead}
                   onNext={goNext}
                   onPrev={goPrev}
                 />

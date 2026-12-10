@@ -1,0 +1,796 @@
+{
+  "roomGeometry": {
+    "canonicalWidthPx": 1000,
+    "canonicalHeightPx": 1250,
+    "aspectRatio": "4:5",
+    "cornerSeamX": 48,
+    "floorCorner": [48, 58],
+    "leftBaseboard": [[48, 58], [0, 73]],
+    "rightBaseboard": [[48, 58], [100, 73]],
+    "ceilingCorner": [48, 6],
+    "leftCeiling": [[48, 6], [0, 0]],
+    "rightCeiling": [[48, 6], [100, 0]]
+  },
+  "items": [
+    {
+      "id": "window-sunset-corner",
+      "category": "window",
+      "label": "Sunset-Eckfenster",
+      "file": "room-layers/window-sunset-corner.png",
+      "source": "mood-room-02.jpeg",
+      "widthPx": 780,
+      "heightPx": 549,
+      "wallSide": "corner",
+      "lightingMood": "golden-hour",
+      "placement": {
+        "cx": 47.5,
+        "cy": 32,
+        "width": 56,
+        "zIndex": 10,
+        "rotation": 0
+      },
+      "placementNote": "Eckpfeiler sitzt exakt auf der Raumecken-Naht (x=48%), Unterkante sauber oberhalb der Sofalehne."
+    },
+    {
+      "id": "window-blue-hour-left",
+      "category": "window",
+      "label": "Blue-Hour-Fenster",
+      "file": "room-layers/window-blue-hour-left.png",
+      "source": "mood-room-03.jpeg",
+      "widthPx": 365,
+      "heightPx": 646,
+      "wallSide": "left",
+      "lightingMood": "blue-hour",
+      "placement": {
+        "cx": 24,
+        "cy": 34,
+        "width": 29,
+        "zIndex": 10,
+        "rotation": -0.5
+      },
+      "placementNote": "Trapez-Perspektive schmiegt sich exakt an die linke Wand oberhalb der linken Fußleiste."
+    },
+    {
+      "id": "window-garden-left",
+      "category": "window",
+      "label": "Garten-Sprossenfenster",
+      "file": "room-layers/window-garden-left.png",
+      "source": "mood-room-17.jpeg",
+      "widthPx": 736,
+      "heightPx": 780,
+      "wallSide": "left",
+      "lightingMood": "garden",
+      "placement": {
+        "cx": 23,
+        "cy": 35,
+        "width": 38,
+        "zIndex": 10,
+        "rotation": -0.5
+      },
+      "placementNote": "Hohes Holz-Sprossenfenster auf der linken Wand, Unterkante deutlich über Fußleiste und Sofa."
+    },
+    {
+      "id": "window-sea-arch",
+      "category": "window",
+      "label": "Meerblick-Bogenfenster",
+      "file": "room-layers/window-sea-arch.png",
+      "source": "mood-room-19.jpeg",
+      "widthPx": 532,
+      "heightPx": 780,
+      "wallSide": "front",
+      "lightingMood": "sea",
+      "placement": {
+        "cx": 25,
+        "cy": 34,
+        "width": 27,
+        "zIndex": 10,
+        "rotation": 0.5
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 74, "cy": 34, "width": 27, "zIndex": 10, "rotation": -0.5 },
+        "right": { "cx": 25, "cy": 34, "width": 27, "zIndex": 10, "rotation": 0.5 },
+        "corner": { "cx": 24, "cy": 33, "width": 26, "zIndex": 10, "rotation": 0.5 }
+      },
+      "placementNote": "Frontales Bogenfenster wechselt bei linkem Sofa auf die freie rechte Wand."
+    },
+    {
+      "id": "window-stained-glass",
+      "category": "window",
+      "label": "Magnolien-Buntglas",
+      "file": "room-layers/window-stained-glass.png",
+      "source": "mood-room-21.jpeg",
+      "widthPx": 390,
+      "heightPx": 780,
+      "wallSide": "front",
+      "lightingMood": "stained-glass",
+      "placement": {
+        "cx": 25,
+        "cy": 34,
+        "width": 20,
+        "zIndex": 10,
+        "rotation": -0.5
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 74, "cy": 34, "width": 20, "zIndex": 10, "rotation": 0.5 },
+        "right": { "cx": 25, "cy": 34, "width": 20, "zIndex": 10, "rotation": -0.5 },
+        "corner": { "cx": 75, "cy": 33, "width": 19, "zIndex": 10, "rotation": 0.5 }
+      },
+      "placementNote": "Hohes Buntglasfenster wandert je nach Sofaposition auf die ruhigere Wandseite."
+    },
+    {
+      "id": "window-skyline-right",
+      "category": "window",
+      "label": "Altbau-Skyline-Fenster",
+      "file": "room-layers/window-skyline-right.png",
+      "source": "mood-room-24.jpeg",
+      "widthPx": 143,
+      "heightPx": 352,
+      "wallSide": "right",
+      "lightingMood": "golden-hour",
+      "placement": {
+        "cx": 74,
+        "cy": 32,
+        "width": 18,
+        "zIndex": 10,
+        "rotation": 0.5
+      },
+      "placementNote": "Schmales Altbaufenster in Rechts-Perspektive hängt mittig über dem rechten Wandbereich."
+    },
+    {
+      "id": "rug-green-pink-wave",
+      "category": "rug",
+      "label": "Grün-Pinker Wellenteppich",
+      "file": "room-layers/rug-green-pink-wave.png",
+      "source": "mood-room-16.jpeg",
+      "widthPx": 780,
+      "heightPx": 249,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 80,
+        "width": 74,
+        "zIndex": 20,
+        "rotation": -0.5
+      },
+      "placementNote": "Flacher Wellenteppich liegt mittig auf dem Parkett unter Couchtisch und vor dem Sofa."
+    },
+    {
+      "id": "rug-rainbow-wave",
+      "category": "rug",
+      "label": "Regenbogen-Wellenteppich",
+      "file": "room-layers/rug-rainbow-wave.png",
+      "source": "mood-room-02.jpeg",
+      "widthPx": 780,
+      "heightPx": 431,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 79,
+        "width": 71,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "placementNote": "Großflächiger Wellenteppich rahmt die Bodenmitte sauber unterhalb der Raumecke."
+    },
+    {
+      "id": "rug-pastel-checker",
+      "category": "rug",
+      "label": "Pastell-Schachbrett-Teppich",
+      "file": "room-layers/rug-pastel-checker.png",
+      "source": "mood-room-05.jpeg",
+      "widthPx": 335,
+      "heightPx": 263,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 49,
+        "cy": 78.5,
+        "width": 55,
+        "zIndex": 20,
+        "rotation": 0.5
+      },
+      "placementNote": "Organischer Pastellteppich liegt kompakt im Vordergrund-Parkett vor dem Sofa."
+    },
+    {
+      "id": "rug-70s-geo",
+      "category": "rug",
+      "label": "70s-Geo-Teppich",
+      "file": "room-layers/rug-70s-geo.png",
+      "source": "mood-room-15.jpeg",
+      "widthPx": 780,
+      "heightPx": 422,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 79.5,
+        "width": 71,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "placementNote": "Perspektivischer 70s-Teppich folgt den Bodenlinien ab y=65% bis in den Vordergrund."
+    },
+    {
+      "id": "rug-checker-sheep",
+      "category": "rug",
+      "label": "Schachbrett & Schaffell",
+      "file": "room-layers/rug-checker-sheep.png",
+      "source": "mood-room-23.jpeg",
+      "widthPx": 780,
+      "heightPx": 495,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 52,
+        "cy": 79,
+        "width": 64,
+        "zIndex": 20,
+        "rotation": -0.5
+      },
+      "placementNote": "Schachbrett-Teppich mit Schaffell liegt satt auf dem Parkett vor dem rechten Sofa."
+    },
+    {
+      "id": "sofa-cream-camaleonda",
+      "category": "sofa",
+      "label": "Creme Camaleonda",
+      "file": "room-layers/sofa-cream-camaleonda.png",
+      "source": "mood-room-05.jpeg",
+      "widthPx": 388,
+      "heightPx": 232,
+      "wallSide": "left",
+      "placement": {
+        "cx": 32,
+        "cy": 65,
+        "width": 58,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "placementNote": "Lehne entlang der linken Wand, Sitzfläche fest auf dem Parkett bis y=79%."
+    },
+    {
+      "id": "sofa-olive-bubble",
+      "category": "sofa",
+      "label": "Olivgrünes Bubble-Sofa",
+      "file": "room-layers/sofa-olive-bubble.png",
+      "source": "mood-room-24.jpeg",
+      "widthPx": 442,
+      "heightPx": 207,
+      "wallSide": "left",
+      "placement": {
+        "cx": 33,
+        "cy": 66,
+        "width": 60,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "placementNote": "Langes Bubble-Sofa schmiegt sich an die linke Fußleiste mit bodennaher Front."
+    },
+    {
+      "id": "sofa-brown-cord",
+      "category": "sofa",
+      "label": "Schokobraunes Cord-Sofa",
+      "file": "room-layers/sofa-brown-cord.png",
+      "source": "mood-room-15.jpeg",
+      "widthPx": 780,
+      "heightPx": 466,
+      "wallSide": "left",
+      "placement": {
+        "cx": 34,
+        "cy": 66,
+        "width": 62,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "placementNote": "Tiefes Cord-Camaleonda steht bündig an der linken Wand und ragt bis in die Raumecke."
+    },
+    {
+      "id": "sofa-rainbow-corner",
+      "category": "sofa",
+      "label": "Regenbogen-Ecksofa",
+      "file": "room-layers/sofa-rainbow-corner.png",
+      "source": "mood-room-02.jpeg",
+      "widthPx": 780,
+      "heightPx": 384,
+      "wallSide": "corner",
+      "placement": {
+        "cx": 49,
+        "cy": 64.5,
+        "width": 72,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "placementNote": "Geschwungenes Ecksofa umarmt die Raumecke (48%, 58%) und steht satt auf dem Boden."
+    },
+    {
+      "id": "sofa-orange-bubble",
+      "category": "sofa",
+      "label": "Oranges Bubble-Sofa",
+      "file": "room-layers/sofa-orange-bubble.png",
+      "source": "mood-room-23.jpeg",
+      "widthPx": 603,
+      "heightPx": 395,
+      "wallSide": "right",
+      "placement": {
+        "cx": 68,
+        "cy": 65,
+        "width": 56,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "placementNote": "Rechte-Wand-Perspektive lehnt an der rechten Wand und steht fest auf dem Boden."
+    },
+    {
+      "id": "sofa-pink-togo",
+      "category": "sofa",
+      "label": "Rosa Togo-Sofa",
+      "file": "room-layers/sofa-pink-togo.png",
+      "source": "mood-room-25.jpeg",
+      "widthPx": 624,
+      "heightPx": 402,
+      "wallSide": "right",
+      "placement": {
+        "cx": 68,
+        "cy": 65,
+        "width": 56,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "placementNote": "Weiches Togo-Sofa ruht an der rechten Wand direkt unter der rechten Wand-Deko."
+    },
+    {
+      "id": "table-marble-round",
+      "category": "table",
+      "label": "Runder Marmor-Tisch",
+      "file": "room-layers/table-marble-round.png",
+      "source": "mood-room-24.jpeg",
+      "widthPx": 301,
+      "heightPx": 195,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 52,
+        "cy": 82,
+        "width": 34,
+        "zIndex": 40,
+        "rotation": -1
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 53, "cy": 80.5, "width": 33, "zIndex": 40, "rotation": -1 },
+        "right": { "cx": 48, "cy": 81, "width": 33, "zIndex": 40, "rotation": 1 },
+        "corner": { "cx": 50, "cy": 81, "width": 33, "zIndex": 40, "rotation": 0 }
+      },
+      "placementNote": "Runder Couchtisch rückt je nach Sofa-Seite leicht vor die Sitzfläche auf den Teppich."
+    },
+    {
+      "id": "table-chrome-glass",
+      "category": "table",
+      "label": "Chrom-Glas-Couchtisch",
+      "file": "room-layers/table-chrome-glass.png",
+      "source": "mood-room-25.jpeg",
+      "widthPx": 442,
+      "heightPx": 351,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 48,
+        "cy": 81,
+        "width": 34,
+        "zIndex": 40,
+        "rotation": 0.5
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 54, "cy": 81, "width": 34, "zIndex": 40, "rotation": -0.5 },
+        "right": { "cx": 49, "cy": 81, "width": 34, "zIndex": 40, "rotation": 0.5 },
+        "corner": { "cx": 50, "cy": 81, "width": 34, "zIndex": 40, "rotation": 0 }
+      },
+      "placementNote": "Chrom-Glastisch steht im Vordergrund auf dem Teppich vor dem jeweiligen Sofa."
+    },
+    {
+      "id": "table-red-spaceage",
+      "category": "table",
+      "label": "Roter Space-Age-Tisch",
+      "file": "room-layers/table-red-spaceage.png",
+      "source": "mood-room-06.jpeg",
+      "widthPx": 577,
+      "heightPx": 481,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 51,
+        "cy": 81,
+        "width": 34,
+        "zIndex": 40,
+        "rotation": -0.5
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 54, "cy": 81, "width": 34, "zIndex": 40, "rotation": -0.5 },
+        "right": { "cx": 48, "cy": 81, "width": 34, "zIndex": 40, "rotation": 0.5 },
+        "corner": { "cx": 52, "cy": 81, "width": 34, "zIndex": 40, "rotation": -0.5 }
+      },
+      "placementNote": "Skulpturaler Tisch steht zentriert auf dem Teppich vor dem Eck- oder Wandsofa."
+    },
+    {
+      "id": "table-turquoise-ottoman",
+      "category": "table",
+      "label": "Türkiser Samt-Ottoman",
+      "file": "room-layers/table-turquoise-ottoman.png",
+      "source": "mood-room-03.jpeg",
+      "widthPx": 279,
+      "heightPx": 207,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 52,
+        "cy": 81,
+        "width": 33,
+        "zIndex": 40,
+        "rotation": 0.5
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 54, "cy": 81, "width": 33, "zIndex": 40, "rotation": 0.5 },
+        "right": { "cx": 48, "cy": 81, "width": 33, "zIndex": 40, "rotation": -0.5 },
+        "corner": { "cx": 50, "cy": 81, "width": 33, "zIndex": 40, "rotation": 0 }
+      },
+      "placementNote": "Weicher Samt-Ottoman positioniert sich mittig vor der gewählten Sitzgruppe."
+    },
+    {
+      "id": "table-mirror-orb",
+      "category": "table",
+      "label": "Spiegeltisch mit Kugellampe",
+      "file": "room-layers/table-mirror-orb.png",
+      "source": "mood-room-15.jpeg",
+      "widthPx": 433,
+      "heightPx": 278,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 81,
+        "width": 34,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 54, "cy": 81, "width": 34, "zIndex": 40, "rotation": -0.5 },
+        "right": { "cx": 49, "cy": 81, "width": 34, "zIndex": 40, "rotation": 0.5 },
+        "corner": { "cx": 50, "cy": 81, "width": 34, "zIndex": 40, "rotation": 0 }
+      },
+      "placementNote": "Spiegel-Couchtisch mit warmer Kugellampe steht direkt vor dem Sofa auf dem Teppich."
+    },
+    {
+      "id": "lamp-disco-ball",
+      "category": "lamp",
+      "label": "Discokugel",
+      "file": "room-layers/lamp-disco-ball.png",
+      "source": "mood-room-22.jpeg",
+      "widthPx": 128,
+      "heightPx": 219,
+      "wallSide": "ceiling",
+      "placement": {
+        "cx": 49,
+        "cy": 12,
+        "width": 16,
+        "zIndex": 50,
+        "rotation": 1
+      },
+      "placementNote": "Hängt direkt von der Decken-Ecke (48%, 6%) frei in den oberen Raum."
+    },
+    {
+      "id": "lamp-pink-lantern",
+      "category": "lamp",
+      "label": "Rosa Papier-Lampion",
+      "file": "room-layers/lamp-pink-lantern.png",
+      "source": "mood-room-25.jpeg",
+      "widthPx": 275,
+      "heightPx": 276,
+      "wallSide": "ceiling",
+      "placement": {
+        "cx": 49,
+        "cy": 13,
+        "width": 23,
+        "zIndex": 50,
+        "rotation": -1
+      },
+      "placementNote": "Schwebt mittig unter der Decke ohne Fenster oder Wandbilder zu verdecken."
+    },
+    {
+      "id": "lamp-akari-floor",
+      "category": "lamp",
+      "label": "Akari 5-Kugel-Stehlampe",
+      "file": "room-layers/lamp-akari-floor.png",
+      "source": "mood-room-15.jpeg",
+      "widthPx": 175,
+      "heightPx": 680,
+      "wallSide": "corner",
+      "placement": {
+        "cx": 42,
+        "cy": 46,
+        "width": 12,
+        "zIndex": 35,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 60, "cy": 48, "width": 12, "zIndex": 35, "rotation": 0.5 },
+        "right": { "cx": 39.5, "cy": 48, "width": 12, "zIndex": 35, "rotation": -0.5 },
+        "corner": { "cx": 11, "cy": 54, "width": 12, "zIndex": 35, "rotation": 0.5 }
+      },
+      "placementNote": "Schlanke Stehlampe flankiert die freie Eck-Seite neben dem Sofa mit Sockel auf dem Boden."
+    },
+    {
+      "id": "lamp-lava-green",
+      "category": "lamp",
+      "label": "Grüne Riesen-Lavalampe",
+      "file": "room-layers/lamp-lava-green.png",
+      "source": "mood-room-22.jpeg",
+      "widthPx": 138,
+      "heightPx": 675,
+      "wallSide": "corner",
+      "placement": {
+        "cx": 42,
+        "cy": 47,
+        "width": 9,
+        "zIndex": 35,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 60, "cy": 47, "width": 9, "zIndex": 35, "rotation": 0.5 },
+        "right": { "cx": 40, "cy": 47, "width": 9, "zIndex": 35, "rotation": -0.5 },
+        "corner": { "cx": 88, "cy": 54, "width": 9, "zIndex": 35, "rotation": -0.5 }
+      },
+      "placementNote": "Hohe Lavalampe steht bodennah in der freien Raumecke neben dem Sofa."
+    },
+    {
+      "id": "lamp-neon-palm",
+      "category": "lamp",
+      "label": "Neon-Palme",
+      "file": "room-layers/lamp-neon-palm.png",
+      "source": "mood-room-01.jpeg",
+      "widthPx": 192,
+      "heightPx": 338,
+      "wallSide": "left",
+      "placement": {
+        "cx": 87,
+        "cy": 62,
+        "width": 18,
+        "zIndex": 35,
+        "rotation": 1
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 63, "cy": 55, "width": 17, "zIndex": 35, "rotation": -1 },
+        "right": { "cx": 36, "cy": 55, "width": 17, "zIndex": 35, "rotation": 1 },
+        "corner": { "cx": 88, "cy": 62, "width": 18, "zIndex": 35, "rotation": -1 }
+      },
+      "placementNote": "Leuchtende Neon-Palme stellt sich als Statement-Licht an die freie Sofaseite."
+    },
+    {
+      "id": "lamp-ciao-bella",
+      "category": "lamp",
+      "label": "CIAO BELLA Neon",
+      "file": "room-layers/lamp-ciao-bella.png",
+      "source": "mood-room-12.jpeg",
+      "widthPx": 86,
+      "heightPx": 88,
+      "wallSide": "right",
+      "placement": {
+        "cx": 62,
+        "cy": 26,
+        "width": 13,
+        "zIndex": 15,
+        "rotation": -2
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 60, "cy": 25, "width": 13, "zIndex": 15, "rotation": 1.5 },
+        "right": { "cx": 38, "cy": 25, "width": 13, "zIndex": 15, "rotation": -1.5 },
+        "corner": { "cx": 87, "cy": 27, "width": 13, "zIndex": 15, "rotation": 1.5 }
+      },
+      "placementNote": "Kompaktes Wand-Neon setzt einen leuchtenden Akzent im oberen Wanddrittel."
+    },
+    {
+      "id": "wall-music-posters",
+      "category": "wall",
+      "label": "Musik-Poster-Trio",
+      "file": "room-layers/wall-music-posters.png",
+      "source": "mood-room-22.jpeg",
+      "widthPx": 324,
+      "heightPx": 498,
+      "wallSide": "right",
+      "placement": {
+        "cx": 77,
+        "cy": 33,
+        "width": 23,
+        "zIndex": 15,
+        "rotation": 0.5
+      },
+      "placementNote": "Rechts-perspektivische Poster-Collage hängt passend über Vinyl-Regal oder rechtem Sofa."
+    },
+    {
+      "id": "wall-matisse-mirror",
+      "category": "wall",
+      "label": "Matisse & Wellenspiegel",
+      "file": "room-layers/wall-matisse-mirror.png",
+      "source": "mood-room-25.jpeg",
+      "widthPx": 545,
+      "heightPx": 472,
+      "wallSide": "right",
+      "placement": {
+        "cx": 74,
+        "cy": 34,
+        "width": 36,
+        "zIndex": 15,
+        "rotation": 0
+      },
+      "placementNote": "Galeriewand mit rosa Wellenspiegel hängt zentriert auf der rechten Wand über dem Sofa."
+    },
+    {
+      "id": "wall-bauhaus-left",
+      "category": "wall",
+      "label": "Bauhaus-Galerie",
+      "file": "room-layers/wall-bauhaus-left.png",
+      "source": "mood-room-24.jpeg",
+      "widthPx": 246,
+      "heightPx": 289,
+      "wallSide": "left",
+      "placement": {
+        "cx": 23,
+        "cy": 34,
+        "width": 24,
+        "zIndex": 15,
+        "rotation": -0.5
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 23, "cy": 34, "width": 24, "zIndex": 15, "rotation": -0.5 },
+        "right": { "cx": 23, "cy": 34, "width": 24, "zIndex": 15, "rotation": -0.5 },
+        "corner": { "cx": 10.5, "cy": 37, "width": 18, "zIndex": 15, "rotation": -0.5 }
+      },
+      "placementNote": "Links-perspektivische 5er-Galerie rückt bei Eckfenster sauber an die äußere linke Wand."
+    },
+    {
+      "id": "wall-shelves-front",
+      "category": "wall",
+      "label": "Bilderleisten & Birnen-Print",
+      "file": "room-layers/wall-shelves-front.png",
+      "source": "mood-room-09.jpeg",
+      "widthPx": 476,
+      "heightPx": 364,
+      "wallSide": "front",
+      "placement": {
+        "cx": 74,
+        "cy": 34,
+        "width": 31,
+        "zIndex": 15,
+        "rotation": 0.5
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 74, "cy": 34, "width": 31, "zIndex": 15, "rotation": 0.5 },
+        "right": { "cx": 24, "cy": 34, "width": 31, "zIndex": 15, "rotation": -0.5 },
+        "corner": { "cx": 82, "cy": 35, "width": 26, "zIndex": 15, "rotation": 0.5 }
+      },
+      "placementNote": "Frontale Bilderleisten wechseln auf die freie Wand gegenüber dem Sofa."
+    },
+    {
+      "id": "wall-fire-of-love",
+      "category": "wall",
+      "label": "Fire-of-Love-Poster",
+      "file": "room-layers/wall-fire-of-love.png",
+      "source": "mood-room-15.jpeg",
+      "widthPx": 305,
+      "heightPx": 397,
+      "wallSide": "left",
+      "placement": {
+        "cx": 21,
+        "cy": 35,
+        "width": 23,
+        "zIndex": 15,
+        "rotation": -1
+      },
+      "placementNote": "Filmposter mit Ranken hängt auf der linken Wand mit Luft zur Raumecke."
+    },
+    {
+      "id": "extra-vinyl-shelf",
+      "category": "extra",
+      "label": "Vinyl-Regal & Plattenspieler",
+      "file": "room-layers/extra-vinyl-shelf.png",
+      "source": "mood-room-22.jpeg",
+      "widthPx": 237,
+      "heightPx": 324,
+      "wallSide": "right",
+      "placement": {
+        "cx": 79,
+        "cy": 65.5,
+        "width": 27,
+        "zIndex": 25,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 79, "cy": 65.5, "width": 27, "zIndex": 25, "rotation": 0 },
+        "right": { "cx": 19, "cy": 66, "width": 25, "zIndex": 25, "rotation": 0 },
+        "corner": { "cx": 86, "cy": 68, "width": 24, "zIndex": 25, "rotation": 0 }
+      },
+      "placementNote": "Plattenregal steht bodenfest an der rechten Wand unter den Musikpostern."
+    },
+    {
+      "id": "extra-monstera",
+      "category": "extra",
+      "label": "Monstera-Pflanze",
+      "file": "room-layers/extra-monstera.png",
+      "source": "mood-room-15.jpeg",
+      "widthPx": 303,
+      "heightPx": 265,
+      "wallSide": "corner",
+      "placement": {
+        "cx": 48,
+        "cy": 54,
+        "width": 27,
+        "zIndex": 25,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 61, "cy": 56, "width": 27, "zIndex": 25, "rotation": 1 },
+        "right": { "cx": 36, "cy": 56, "width": 27, "zIndex": 25, "rotation": -1 },
+        "corner": { "cx": 14, "cy": 65, "width": 25, "zIndex": 25, "rotation": -1 }
+      },
+      "placementNote": "Üppige Monstera füllt als grüner Ruhepol die freie Ecke neben dem Sofa."
+    },
+    {
+      "id": "extra-togo-chair",
+      "category": "extra",
+      "label": "Creme Togo-Sessel",
+      "file": "room-layers/extra-togo-chair.png",
+      "source": "mood-room-14.jpeg",
+      "widthPx": 680,
+      "heightPx": 579,
+      "wallSide": "left",
+      "placement": {
+        "cx": 20,
+        "cy": 74.5,
+        "width": 31,
+        "zIndex": 45,
+        "rotation": -1
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 80, "cy": 74.5, "width": 31, "zIndex": 45, "rotation": 1 },
+        "right": { "cx": 20, "cy": 74.5, "width": 31, "zIndex": 45, "rotation": -1 },
+        "corner": { "cx": 17, "cy": 80, "width": 29, "zIndex": 45, "rotation": -1 }
+      },
+      "placementNote": "Loungesessel steht gegenüber dem Sofa auf dem Parkett und schließt die Sitzgruppe."
+    },
+    {
+      "id": "extra-magenta-chair",
+      "category": "extra",
+      "label": "Magenta Lounge-Sessel",
+      "file": "room-layers/extra-magenta-chair.png",
+      "source": "mood-room-24.jpeg",
+      "widthPx": 227,
+      "heightPx": 200,
+      "wallSide": "right",
+      "placement": {
+        "cx": 80,
+        "cy": 75,
+        "width": 29,
+        "zIndex": 45,
+        "rotation": 1
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 80, "cy": 75, "width": 29, "zIndex": 45, "rotation": 1 },
+        "right": { "cx": 21, "cy": 75, "width": 29, "zIndex": 45, "rotation": -1 },
+        "corner": { "cx": 83, "cy": 80, "width": 27, "zIndex": 45, "rotation": 1 }
+      },
+      "placementNote": "Runder Akzentsessel wechselt auf die freie Raumseite gegenüber dem Sofa."
+    },
+    {
+      "id": "extra-black-cat",
+      "category": "extra",
+      "label": "Schwarze Katze",
+      "file": "room-layers/extra-black-cat.png",
+      "source": "mood-room-09.jpeg",
+      "widthPx": 119,
+      "heightPx": 125,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 21,
+        "cy": 84.5,
+        "width": 13,
+        "zIndex": 45,
+        "rotation": -1
+      },
+      "altPlacementBySofaSide": {
+        "left": { "cx": 78, "cy": 85, "width": 13, "zIndex": 45, "rotation": 1 },
+        "right": { "cx": 22, "cy": 85, "width": 13, "zIndex": 45, "rotation": -1 },
+        "corner": { "cx": 21, "cy": 84.5, "width": 13, "zIndex": 45, "rotation": -1 }
+      },
+      "placementNote": "Sitzt gemütlich im Vordergrund auf dem Teppich neben dem Couchtisch."
+    }
+  ]
+}
