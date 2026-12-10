@@ -22,37 +22,37 @@ const UNIT_STEPS: readonly UnitStep[] = [
     key: 'years',
     getValue: (t) => t.approxYears,
     getLabel: (n) => (n === 1 ? 'Jahr' : 'Jahre'),
-    holdMs: 2100,
+    holdMs: 1150,
   },
   {
     key: 'months',
     getValue: (t) => t.approxMonths,
     getLabel: (n) => (n === 1 ? 'Monat' : 'Monate'),
-    holdMs: 2000,
+    holdMs: 1150,
   },
   {
     key: 'weeks',
     getValue: (t) => t.totalWeeks,
     getLabel: (n) => (n === 1 ? 'Woche' : 'Wochen'),
-    holdMs: 1950,
+    holdMs: 1150,
   },
   {
     key: 'days',
     getValue: (t) => t.totalDays,
     getLabel: (n) => (n === 1 ? 'Tag' : 'Tage'),
-    holdMs: 1950,
+    holdMs: 1150,
   },
   {
     key: 'hours',
     getValue: (t) => t.totalHours,
     getLabel: (n) => (n === 1 ? 'Stunde' : 'Stunden'),
-    holdMs: 1950,
+    holdMs: 1150,
   },
   {
     key: 'minutes',
     getValue: (t) => t.totalMinutes,
     getLabel: (n) => (n === 1 ? 'Minute' : 'Minuten'),
-    holdMs: 1950,
+    holdMs: 1150,
   },
   {
     key: 'seconds',
@@ -142,7 +142,7 @@ export function Slide01Intro({
     }
 
     const startVal = Math.floor(initialTarget * 0.85);
-    const durationMs = 580;
+    const durationMs = 420;
     const startTs = performance.now();
     isCountingRef.current = true;
 

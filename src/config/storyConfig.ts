@@ -207,7 +207,7 @@ export const STORY_CONFIG = {
         { min: 6500, label: 'Porsche-Arena, Stuttgart (~6.500)' },
         { min: 10000, label: 'Max-Schmeling-Halle, Berlin (~10.000)' },
         { min: 15000, label: 'PSD Bank Dome, Düsseldorf (~15.000)' },
-        { min: 18500, label: 'Lanxcess Arena, Köln (~20.000)' },
+        { min: 18500, label: 'LANXESS arena, Köln (~20.000)' },
       ],
     },
     calls: {
