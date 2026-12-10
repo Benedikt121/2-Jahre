@@ -21,6 +21,7 @@ import { Slide08Commute } from './components/slides/Slide08Commute';
 import { Slide09ConcertsNotes } from './components/slides/Slide09ConcertsNotes';
 import { Slide10Trips } from './components/slides/Slide10Trips';
 import { Slide11BoosterPacks } from './components/slides/Slide11BoosterPacks';
+import { Slide12Turntable } from './components/slides/Slide12Turntable';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -44,6 +45,9 @@ export function App() {
   const [introCompleted, setIntroCompleted] = useState(false);
   const [dayOneCompleted, setDayOneCompleted] = useState(false);
   const [maxVisitedSlide, setMaxVisitedSlide] = useState<number>(slideId);
+  const [turntablePalette, setTurntablePalette] = useState<
+    readonly [string, string, string] | null
+  >(null);
   const [discordCallActive, setDiscordCallActive] = useState(false);
   const [discordCallSeconds, setDiscordCallSeconds] = useState<number>(
     STORY_CONFIG.onlineBegin.discord.initialCallSeconds
@@ -155,7 +159,11 @@ export function App() {
       {/* Animierter WebGL-Aurora-Hintergrund für alle Story-Slides (auf Slide 1 stark gedimmt) */}
       {phase === 'story' && (
         <AmbientShaderBackground
-          colors={currentSlide.gradient}
+          colors={
+            slideId === 12 && turntablePalette
+              ? turntablePalette
+              : currentSlide.gradient
+          }
           dimmed={slideId === 1}
           gyroSourceRef={containerRef}
         />
@@ -261,6 +269,13 @@ export function App() {
               ) : slideId === 11 ? (
                 <Slide11BoosterPacks
                   initialCompleted={enteredFromAhead}
+                  onNext={goNext}
+                  onPrev={goPrev}
+                />
+              ) : slideId === 12 ? (
+                <Slide12Turntable
+                  gyroSourceRef={containerRef}
+                  onPaletteChange={setTurntablePalette}
                   onNext={goNext}
                   onPrev={goPrev}
                 />

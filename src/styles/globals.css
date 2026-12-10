@@ -200,3 +200,18 @@ body,
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
   cursor: pointer;
 }
+
+/* GPU-Rotation für die Vinyl-Schallplatte auf Slide 12 */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spinning {
+  animation: vinyl-spin 4.2s linear infinite;
+  will-change: transform;
+}

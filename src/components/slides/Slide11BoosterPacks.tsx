@@ -6,7 +6,7 @@ import {
   useTransform,
   type PanInfo,
 } from 'motion/react';
-import { ArrowRight, ChevronLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import {
   STORY_CONFIG,
   type BoosterCardConfig,
@@ -475,24 +475,30 @@ export function Slide11BoosterPacks({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE }}
-            className="flex min-h-0 flex-1 flex-col justify-between"
+            onClick={(e) => {
+              if (!allOpened) return;
+              const rect = e.currentTarget.getBoundingClientRect();
+              const relX = (e.clientX - rect.left) / (rect.width || 1);
+              if (relX >= 0.5) {
+                onNext();
+              }
+            }}
+            className={`flex min-h-0 flex-1 flex-col justify-between ${
+              allOpened ? 'cursor-pointer' : ''
+            }`}
           >
             {/* Header */}
             <header className="flex items-start justify-between gap-3 pt-2">
-              <div>
-                <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                  {introTitle}
-                </h1>
-                <p className="mt-1 text-xs font-medium text-white/60">
-                  {allOpened
-                    ? 'Alle 3 Packs geöffnet – jederzeit erneut ansehbar'
-                    : `${openedIds.length} von ${packs.length} Packs geöffnet`}
-                </p>
-              </div>
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                {introTitle}
+              </h1>
 
               <button
                 type="button"
-                onClick={handleBack}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleBack();
+                }}
                 aria-label="Zurück zu Unsere Reisen"
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 transition active:scale-90"
               >
@@ -502,7 +508,10 @@ export function Slide11BoosterPacks({
 
             {/* 3er-Fächer: Geschlossenes Foil-Pack ODER geöffneter Kartenstapel mit Full-Art-Favorit */}
             <div className="my-auto flex items-center justify-center py-4">
-              <div className="grid w-full max-w-[360px] grid-cols-3 items-center gap-2.5">
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="grid w-full max-w-[360px] grid-cols-3 items-center gap-2.5"
+              >
                 {packs.map((pack, idx) => {
                   const rot = idx === 0 ? -6 : idx === 2 ? 6 : 0;
                   const yShift = idx === 1 ? -10 : 6;
@@ -539,26 +548,7 @@ export function Slide11BoosterPacks({
               </div>
             </div>
 
-            {/* Footer: „Weiter“-Button erscheint, sobald alle 3 Packs geöffnet wurden */}
-            <div className="flex min-h-[56px] items-center justify-center pb-1">
-              {allOpened ? (
-                <motion.button
-                  type="button"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, ease: EASE }}
-                  onClick={onNext}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-2.5 text-[15px] font-bold text-zinc-950 shadow-[0_12px_32px_rgba(255,255,255,0.2)] transition active:scale-95"
-                >
-                  <span>Weiter</span>
-                  <ArrowRight className="h-4 w-4" />
-                </motion.button>
-              ) : (
-                <p className="text-xs font-medium text-white/50">
-                  Wähle ein Booster-Pack zum Aufreißen
-                </p>
-              )}
-            </div>
+            <div className="h-6 shrink-0" aria-hidden="true" />
           </motion.div>
         )}
 

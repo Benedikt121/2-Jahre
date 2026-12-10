@@ -88,6 +88,16 @@ export interface BoosterPackConfig {
   cards: readonly BoosterCardConfig[];
 }
 
+export interface VinylTrackConfig {
+  id: string;
+  title: string;
+  artist: string;
+  note: string;
+  cover: string;
+  audio: string;
+  palette: readonly [string, string, string];
+}
+
 export const STORY_CONFIG = {
   /** Referenz-Startdatum: 13.12.2024, 00:00 Uhr CET */
   anniversaryStartIso: '2024-12-13T00:00:00+01:00',
@@ -723,6 +733,74 @@ export const STORY_CONFIG = {
         ],
       },
     ] satisfies readonly BoosterPackConfig[],
+  },
+
+  /** Daten für Slide 12 (Interaktiver Plattenspieler – 6 Vinyls) */
+  turntable: {
+    title: 'Musik, die mich an uns erinnert',
+    subtitle: '(abgesehen von den aus dem Wrapped bis jetzt)',
+    tracks: [
+      {
+        id: 'v1',
+        title: 'btw',
+        artist: 'Levin Liam',
+        note: 'So viel gehört letztes Jahr, Levin beste.',
+        cover: 'images/vinyl-01-btw.jpg',
+        audio: '/assets/audio/vinyl-01-btw.mp3',
+        // Echtes Cover: sattes Park-Grün, Sommersonne & heller Himmel
+        palette: ['#0f291c', '#2e7d32', '#93c5fd'],
+      },
+      {
+        id: 'v2',
+        title: 'august',
+        artist: '01099',
+        note: 'August ist nen super Monat.',
+        cover: 'images/vinyl-02-august.jpg',
+        audio: '/assets/audio/vinyl-02-august.mp3',
+        // Echtes Cover: warmes Abend-Gold & Orange-Amber
+        palette: ['#241208', '#c2410c', '#f59e0b'],
+      },
+      {
+        id: 'v3',
+        title: 'GELD',
+        artist: 'Longus Mongus',
+        note: 'Toller Song zum klassisch Tanzen.',
+        cover: 'images/vinyl-03-geld.jpg',
+        audio: '/assets/audio/vinyl-03-GELD.mp3',
+        // Echtes Cover: dunkles Oliv, warmes Sepia & Creme-Gold
+        palette: ['#1c1810', '#6b5b3e', '#d6c194'],
+      },
+      {
+        id: 'v4',
+        title: 'Hunde',
+        artist: 'Levin Liam',
+        note: 'So viel gehört dieses Jahr, Levin beste.',
+        cover: 'images/vinyl-04-hunde.jpg',
+        audio: '/assets/audio/vinyl-04-hunde.mp3',
+        // Echtes Cover: knalliges, ikonisches Signalrot + weißer Würfel
+        palette: ['#450a0a', '#dc2626', '#ff2a2a'],
+      },
+      {
+        id: 'v5',
+        title: 'Reiche Eltern',
+        artist: 'Makko',
+        note: 'Ich weiß, du erinnerst dich nicht so, aber hab den Song wegen dir angefangen zu hören.',
+        cover: 'images/vinyl-05-reiche-eltern.jpg',
+        audio: '/assets/audio/vinyl-05-reiche-eltern.mp3',
+        // Echtes Cover: helles Skizzen-Weiß & kühles Graphit
+        palette: ['#27272a', '#71717a', '#e4e4e7'],
+      },
+      {
+        id: 'v6',
+        title: 'Wein in Wien',
+        artist: 'Eli Preiss',
+        note: 'Eli Preiss Konzert (vorallem das erste) wird mir immer in Erinnerung bleiben.',
+        cover: 'images/vinyl-06-wein-in-wien.jpg',
+        audio: '/assets/audio/vinyl-06-wein-in-wien.mp3',
+        // Echtes Cover: verträumtes Lavendel-Violett & warmes Laternen-Gold
+        palette: ['#1e1b4b', '#7c3aed', '#eab308'],
+      },
+    ] satisfies readonly VinylTrackConfig[],
   },
 
   /** Slide-Metadaten (1–14) laut Storyboard */
