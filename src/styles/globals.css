@@ -86,3 +86,51 @@ body,
   mix-blend-mode: overlay;
   pointer-events: none;
 }
+
+/* Metallisch-prismatischer Rahmen für Gyroskop-Holo-Karten (Slide 6 & Slide 11) */
+.holo-card-border {
+  background: linear-gradient(
+    calc(115deg + var(--ry) * 45deg),
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(244, 114, 182, 0.55) 22%,
+    rgba(125, 211, 252, 0.65) 48%,
+    rgba(253, 224, 71, 0.5) 72%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  background-size: 220% 220%;
+  background-position: calc(50% + var(--ry) * 45%) calc(50% + var(--rx) * 45%);
+}
+
+/* Regenbogen-prismatischer Holo-Foil-Schimmer über dem Foto */
+.holo-foil {
+  background:
+    repeating-linear-gradient(
+      128deg,
+      rgba(255, 90, 140, 0.22) 0%,
+      rgba(255, 220, 110, 0.2) 16%,
+      rgba(90, 240, 210, 0.22) 32%,
+      rgba(120, 175, 255, 0.24) 48%,
+      rgba(205, 130, 255, 0.22) 64%,
+      rgba(255, 90, 140, 0.22) 80%
+    );
+  background-size: 240% 240%;
+  background-position: calc(var(--px) * 100%) calc(var(--py) * 100%);
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+}
+
+/* Feiner diagonaler Lichtstreifen, der über das Gyroskop über die Karte wandert */
+.holo-streak {
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0.08) 56%,
+    transparent 66%
+  );
+  background-size: 260% 260%;
+  background-position: calc(100% - var(--px) * 100%) calc(100% - var(--py) * 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}

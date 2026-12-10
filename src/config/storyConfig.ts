@@ -176,6 +176,21 @@ export const STORY_CONFIG = {
     ],
   },
 
+  /** Daten für Slide 6 (Tag 1 – 13.12.2024 Düsseldorf · Red Bull Soundclash) */
+  dayOne: {
+    title: '...haben wir uns gefunden',
+    dateLabel: '13.12.24',
+    eventTitle: 'Red Bull Soundclash',
+    venue: 'PSD Bank Dome, Düsseldorf',
+    locationDate: 'Düsseldorf, 13.12.24',
+    lineupRed: 'Ski Aggu & 01099',
+    lineupBlue: 'Summer Cem & KC Rebell',
+    photo: 'images/duesseldorf-holo.jpeg',
+    arenaPhoto: 'images/duesseldorf-arena.webp',
+    personalNote:
+      'Die unangenehmste und gleichzeitig wichtigste Nacht meines Lebens :))',
+  },
+
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [
     {
@@ -239,8 +254,8 @@ export const STORY_CONFIG = {
       subtitle: 'Red Bull Soundclash · Holo-Karte',
       interactive: true,
       audioTrack: 'chapter3',
-      gradient: ['#7f1d1d', '#1e3a8a'],
-      sampleAssetPath: 'images/duesseldorf-holo.webp',
+      gradient: ['#991b1b', '#1d4ed8', '#0b0f1f'],
+      sampleAssetPath: 'images/duesseldorf-holo.jpeg',
     },
     {
       id: 7,

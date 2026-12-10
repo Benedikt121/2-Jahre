@@ -14,6 +14,7 @@ import { Slide02Overview } from './components/slides/Slide02Overview';
 import { Slide03OnlineBegin } from './components/slides/Slide03OnlineBegin';
 import { Slide04Minecraft } from './components/slides/Slide04Minecraft';
 import { Slide05Berlin } from './components/slides/Slide05Berlin';
+import { Slide06DayOne } from './components/slides/Slide06DayOne';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -35,6 +36,7 @@ export function App() {
 
   const [isMuted, setIsMuted] = useState(false);
   const [introCompleted, setIntroCompleted] = useState(false);
+  const [dayOneCompleted, setDayOneCompleted] = useState(false);
   const [discordCallActive, setDiscordCallActive] = useState(false);
   const [discordCallSeconds, setDiscordCallSeconds] = useState<number>(
     STORY_CONFIG.onlineBegin.discord.initialCallSeconds
@@ -53,6 +55,8 @@ export function App() {
       preloadMinecraftAssets([
         `/assets/${STORY_CONFIG.minecraft.skins.bene}`,
         `/assets/${STORY_CONFIG.minecraft.skins.tati}`,
+        `/assets/${STORY_CONFIG.dayOne.photo}`,
+        `/assets/${STORY_CONFIG.dayOne.arenaPhoto}`,
       ]);
     }
   }, [phase, slideId, introCompleted]);
@@ -191,6 +195,13 @@ export function App() {
                 />
               ) : slideId === 5 ? (
                 <Slide05Berlin onNext={goNext} onPrev={goPrev} />
+              ) : slideId === 6 ? (
+                <Slide06DayOne
+                  initialCompleted={dayOneCompleted}
+                  onIntroComplete={() => setDayOneCompleted(true)}
+                  onNext={goNext}
+                  onPrev={goPrev}
+                />
               ) : (
                 <SlidePlaceholderView
                   slide={currentSlide}
