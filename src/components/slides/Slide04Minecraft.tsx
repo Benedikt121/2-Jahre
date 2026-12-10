@@ -63,14 +63,14 @@ export function Slide04Minecraft({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4, ease: EASE }}
-      className="relative z-10 flex h-full w-full cursor-pointer flex-col justify-between px-5 pb-safe pt-6 text-left"
+      className="relative z-10 flex h-full w-full cursor-pointer flex-col justify-between pt-6 text-left"
     >
       {/* Titel oben links (konsistent zu Slide 3) */}
       <motion.header
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EASE }}
-        className="shrink-0 pt-1"
+        className="shrink-0 px-5 pt-1"
       >
         <h1 className="font-display text-2xl font-extrabold tracking-tight text-white/95 sm:text-3xl">
           {title}
@@ -78,12 +78,12 @@ export function Slide04Minecraft({
       </motion.header>
 
       {/* Exakt dasselbe Discord-Call-Fenster aus Slide 3, gleitet per layoutId nahtlos nach oben */}
-      <div className="mx-auto mt-2.5 w-full max-w-sm shrink-0">
+      <div className="mx-auto mt-2.5 w-full max-w-sm shrink-0 px-5">
         <DiscordCallCard callSeconds={callSeconds} />
       </div>
 
-      {/* 3D-Minecraft-Bühne mit Skins, Fackel-Insel & interaktivem Huhn-Nametag */}
-      <div className="relative mx-auto flex min-h-0 w-full max-w-md flex-1 items-center justify-center">
+      {/* 3D-Minecraft-Bühne: volle Bildschirmbreite von Rand zu Rand */}
+      <div className="relative flex min-h-0 w-full flex-1 items-center justify-center">
         <MinecraftScene3D
           beneSkinSrc={`/assets/${skins.bene}`}
           tatiSkinSrc={`/assets/${skins.tati}`}
@@ -124,13 +124,6 @@ export function Slide04Minecraft({
           {/* Unsichtbare Touch-Fläche direkt über dem 3D-Huhn */}
           <span className="block h-20 w-24" aria-hidden="true" />
         </button>
-      </div>
-
-      {/* Dezenter Hinweis unten links */}
-      <div className="flex h-10 shrink-0 items-end justify-between pb-1">
-        <p className="text-xs font-medium tracking-wide text-white/60">
-          Tipp aufs Huhn · Tippen für weiter
-        </p>
       </div>
     </motion.section>
   );

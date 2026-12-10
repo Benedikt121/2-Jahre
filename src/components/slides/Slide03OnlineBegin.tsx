@@ -80,8 +80,6 @@ export function Slide03OnlineBegin({
     }
   };
 
-  const allMessagesShown = visibleCount >= twitchMessages.length;
-
   return (
     <motion.section
       onClick={handleTap}
@@ -209,18 +207,6 @@ export function Slide03OnlineBegin({
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-
-      {/* Dezenter Weiter-Hinweis unten links */}
-      <div className="flex h-10 shrink-0 items-end justify-start pb-1">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: allMessagesShown ? [0.4, 0.85, 0.4] : 0 }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="text-xs font-medium tracking-wide text-white/70"
-        >
-          Tippen für weiter
-        </motion.p>
       </div>
     </motion.section>
   );

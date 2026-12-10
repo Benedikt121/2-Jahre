@@ -291,6 +291,56 @@ function createCompositeGrassSideTexture(
 }
 
 /**
+ * Entfernt den schwarzen Hintergrund von Minecrafts full_moon.png (echte Alpha-Transparenz
+ * für transparente WebGL-Canvas über dem Nacht-Shader).
+ */
+function createTransparentMoonTexture(src: string): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 32;
+  canvas.height = 32;
+  const ctx = canvas.getContext('2d')!;
+  ctx.imageSmoothingEnabled = false;
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.colorSpace = THREE.SRGBColorSpace;
+
+  const img = new Image();
+  img.onload = () => {
+    canvas.width = img.width || 32;
+    canvas.height = img.height || 32;
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const d = imgData.data;
+    // Exaktes Screen-zu-Alpha-Unpremultiply: das 8x8 Mond-Quadrat bleibt messerscharf eckig,
+    // und der feine Halo-Rand blendet nahtlos ohne harte Kreis- oder Schwarzkante in den Himmel aus.
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i]!;
+      const g = d[i + 1]!;
+      const b = d[i + 2]!;
+      const maxC = Math.max(r, g, b);
+      if (maxC <= 6) {
+        d[i + 3] = 0;
+      } else {
+        const a = Math.min(255, Math.round(maxC * 1.15));
+        const scale = 255 / maxC;
+        d[i] = Math.min(255, Math.round(r * scale));
+        d[i + 1] = Math.min(255, Math.round(g * scale));
+        d[i + 2] = Math.min(255, Math.round(b * scale));
+        d[i + 3] = a;
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    tex.needsUpdate = true;
+  };
+  img.src = src;
+  return tex;
+}
+
+/**
  * Setzt die UVs der 2x10x2 Minecraft-Fackel direkt auf die echte 16x16 torch.png (x: 7..9, y: 6..16).
  */
 function applyTorchUVs(geo: THREE.BoxGeometry) {
@@ -316,6 +366,46 @@ function applyTorchUVs(geo: THREE.BoxGeometry) {
   // Unterseite (-y): 2x2 Holz-Boden (x: 7..9, y: 14..16)
   setFace(3, 7, 14, 9, 16);
   uvAttr.needsUpdate = true;
+}
+
+/** Erstellt ein echtes gekreuztes Minecraft-Pflanzen-/Blumen-Mesh (2 sich kreuzende Planes im ±45°-Winkel) */
+function buildCrossPlant(
+  texture: THREE.Texture,
+  size = 0.72,
+  tintHex?: number
+): THREE.Group {
+  const group = new THREE.Group();
+  const geo = new THREE.PlaneGeometry(size, size);
+  const mat = new THREE.MeshLambertMaterial({
+    map: texture,
+    color: tintHex ?? 0xffffff,
+    transparent: true,
+    alphaTest: 0.4,
+    side: THREE.DoubleSide,
+  });
+
+  const p1 = new THREE.Mesh(geo, mat);
+  p1.position.y = size / 2;
+  p1.rotation.y = Math.PI / 4;
+
+  const p2 = new THREE.Mesh(geo, mat);
+  p2.position.y = size / 2;
+  p2.rotation.y = -Math.PI / 4;
+
+  group.add(p1, p2);
+  return group;
+}
+
+/** Erstellt ein echtes Minecraft-Hand-Item (flaches Pixel-Item für die Hand eines Charakters) */
+function buildHeldItem(texture: THREE.Texture, size = 0.44): THREE.Mesh {
+  const geo = new THREE.PlaneGeometry(size, size);
+  const mat = new THREE.MeshLambertMaterial({
+    map: texture,
+    transparent: true,
+    alphaTest: 0.4,
+    side: THREE.DoubleSide,
+  });
+  return new THREE.Mesh(geo, mat);
 }
 
 /**
@@ -346,11 +436,11 @@ export function MinecraftScene3D({
 
     const scene = new THREE.Scene();
 
-    const width = container.clientWidth || 340;
-    const height = container.clientHeight || 340;
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 60);
-    camera.position.set(0, 2.35, 6.2);
-    camera.lookAt(0, 0.95, 0);
+    const width = container.clientWidth || 390;
+    const height = container.clientHeight || 390;
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
+    camera.position.set(0, 2.25, 5.45);
+    camera.lookAt(0, 0.88, 0);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -400,6 +490,20 @@ export function MinecraftScene3D({
     const smokeTextures = [0, 1, 2, 3, 4].map((i) =>
       loadPixelTex(`/assets/images/minecraft/generic_${i}.png`)
     );
+    const pinkTulipTex = loadPixelTex('/assets/images/minecraft/pink_tulip.png');
+    const redTulipTex = loadPixelTex('/assets/images/minecraft/red_tulip.png');
+    const whiteTulipTex = loadPixelTex('/assets/images/minecraft/white_tulip.png');
+    const shortGrassTex = loadPixelTex('/assets/images/minecraft/short_grass.png');
+    const craftTopTex = loadPixelTex('/assets/images/minecraft/crafting_table_top.png');
+    const craftFrontTex = loadPixelTex('/assets/images/minecraft/crafting_table_front.png');
+    const craftSideTex = loadPixelTex('/assets/images/minecraft/crafting_table_side.png');
+    const furnaceFrontTex = loadPixelTex('/assets/images/minecraft/furnace_front_on.png');
+    const furnaceSideTex = loadPixelTex('/assets/images/minecraft/furnace_side.png');
+    const furnaceTopTex = loadPixelTex('/assets/images/minecraft/furnace_top.png');
+    const wheatSeedsTex = loadPixelTex('/assets/images/minecraft/wheat_seeds.png');
+    const moonTex = createTransparentMoonTexture(
+      '/assets/images/minecraft/moon_phases.png'
+    );
 
     const grassMaterials = [
       new THREE.MeshLambertMaterial({ map: grassSideTex }),
@@ -412,24 +516,21 @@ export function MinecraftScene3D({
     const dirtMat = new THREE.MeshLambertMaterial({ map: dirtTex });
 
     const blockGeo = new THREE.BoxGeometry(1, 1, 1);
-    for (let x = -1.5; x <= 1.5; x += 1) {
-      for (let z = -1; z <= 1; z += 1) {
-        // Ecken hinten weglassen für organischere schwebende Insel-Form
-        if (Math.abs(x) === 1.5 && z === -1) continue;
+    // Breiter Minecraft-Boden von Rand zu Rand (10 Blöcke breit, 4 Blöcke tief + solide Erdschicht darunter)
+    for (let x = -4.5; x <= 4.5; x += 1) {
+      for (let z = -2; z <= 1; z += 1) {
         const block = new THREE.Mesh(blockGeo, grassMaterials);
         block.position.set(x, -0.5, z);
         islandGroup.add(block);
       }
-    }
-    // Kleine Erdblöcke unter der Insel-Mitte
-    for (const [x, z] of [
-      [-0.5, 0],
-      [0.5, 0],
-      [0, 0.3],
-    ] as const) {
-      const under = new THREE.Mesh(blockGeo, dirtMat);
-      under.position.set(x, -1.48, z);
-      islandGroup.add(under);
+      // 2 Lagen Erde direkt darunter für durchgehenden Boden bis ganz nach unten
+      for (let y = -1.5; y >= -2.5; y -= 1) {
+        for (let z = -1; z <= 1; z += 1) {
+          const under = new THREE.Mesh(blockGeo, dirtMat);
+          under.position.set(x, y, z);
+          islandGroup.add(under);
+        }
+      }
     }
 
     // Originale Minecraft-Fackel vorne links auf der Insel (gemappt aus torch.png)
@@ -487,13 +588,69 @@ export function MinecraftScene3D({
       });
     }
 
+    // Werkbank & glühender Ofen hinten auf der Insel (originale Mojang-Texturen)
+    const utilityGeo = new THREE.BoxGeometry(0.68, 0.68, 0.68);
+    const craftingTable = new THREE.Mesh(utilityGeo, [
+      new THREE.MeshLambertMaterial({ map: craftSideTex }),
+      new THREE.MeshLambertMaterial({ map: craftSideTex }),
+      new THREE.MeshLambertMaterial({ map: craftTopTex }),
+      new THREE.MeshLambertMaterial({ map: craftSideTex }),
+      new THREE.MeshLambertMaterial({ map: craftFrontTex }),
+      new THREE.MeshLambertMaterial({ map: craftSideTex }),
+    ]);
+    craftingTable.position.set(-0.42, 0.34, -0.95);
+    islandGroup.add(craftingTable);
+
+    const furnace = new THREE.Mesh(utilityGeo, [
+      new THREE.MeshLambertMaterial({ map: furnaceSideTex }),
+      new THREE.MeshLambertMaterial({ map: furnaceSideTex }),
+      new THREE.MeshLambertMaterial({ map: furnaceTopTex }),
+      new THREE.MeshLambertMaterial({ map: furnaceTopTex }),
+      new THREE.MeshLambertMaterial({ map: furnaceFrontTex }),
+      new THREE.MeshLambertMaterial({ map: furnaceSideTex }),
+    ]);
+    furnace.position.set(0.32, 0.34, -0.95);
+    islandGroup.add(furnace);
+
+    // Tulpen (ihre Lieblingsblumen!) & kurzes Minecraft-Gras verteilt über den breiten Boden
+    const plants: [THREE.Texture, number, number, number, number | undefined][] = [
+      [pinkTulipTex, 1.48, 0.72, 0.62, undefined],
+      [pinkTulipTex, -1.62, -0.15, 0.56, undefined],
+      [pinkTulipTex, -2.65, 0.45, 0.6, undefined],
+      [whiteTulipTex, 1.56, 0.08, 0.56, undefined],
+      [whiteTulipTex, 2.55, 0.52, 0.58, undefined],
+      [redTulipTex, -0.95, 1.08, 0.52, undefined],
+      [redTulipTex, 2.25, -0.45, 0.56, undefined],
+      [shortGrassTex, 1.05, 1.02, 0.58, 0x79c05a],
+      [shortGrassTex, -1.55, 0.42, 0.52, 0x79c05a],
+      [shortGrassTex, -2.35, -0.55, 0.58, 0x79c05a],
+      [shortGrassTex, 2.95, 0.15, 0.56, 0x79c05a],
+    ];
+    for (const [tex, px, pz, size, tint] of plants) {
+      const plant = buildCrossPlant(tex, size, tint);
+      plant.position.set(px, 0, pz);
+      islandGroup.add(plant);
+    }
+
+    // Originaler Minecraft-Vollmond (geht beim Wechsel von Slide 3 -> 4 synchron zum Call-Timer auf!)
+    const moonMat = new THREE.SpriteMaterial({
+      map: moonTex,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+    });
+    const moonSprite = new THREE.Sprite(moonMat);
+    moonSprite.scale.set(1.55, 1.55, 1);
+    moonSprite.position.set(0.6, 0.5, -5.2);
+    scene.add(moonSprite);
+
     // 3D-Minecraft-Huhn vorne mittig mit originaler Mojang-Textur (chicken_temperate.png)
     const chicken = buildMinecraftChicken(chickenTex);
     chicken.root.position.set(0, 0, 0.72);
     chicken.root.scale.setScalar(1.05);
     islandGroup.add(chicken.root);
 
-    // Eure beiden 3D-Minecraft-Skins laden
+    // Eure beiden 3D-Minecraft-Skins laden (+ Items in den Händen: Bene Weizensamen, Tati pinke Tulpe)
     let beneRig: CharacterRig | null = null;
     let tatiRig: CharacterRig | null = null;
     const loadedTextures: THREE.Texture[] = [
@@ -504,6 +661,18 @@ export function MinecraftScene3D({
       chickenTex,
       flameTex,
       ...smokeTextures,
+      pinkTulipTex,
+      redTulipTex,
+      whiteTulipTex,
+      shortGrassTex,
+      craftTopTex,
+      craftFrontTex,
+      craftSideTex,
+      furnaceFrontTex,
+      furnaceSideTex,
+      furnaceTopTex,
+      wheatSeedsTex,
+      moonTex,
     ];
 
     const loadSkin = (src: string, onReady: (tex: THREE.Texture) => void) => {
@@ -518,15 +687,25 @@ export function MinecraftScene3D({
 
     loadSkin(beneSkinSrc, (tex) => {
       beneRig = buildMinecraftCharacter(tex);
-      beneRig.root.position.set(-0.92, 0, -0.12);
+      beneRig.root.position.set(-0.92, 0, -0.08);
       beneRig.root.rotation.y = 0.28;
+      // Bene hält originale Minecraft-Weizensamen (frontal Richtung Kamera & Huhn)
+      const seeds = buildHeldItem(wheatSeedsTex, 0.42);
+      seeds.position.set(0.4 * PX, -7.8 * PX, 2.9 * PX);
+      seeds.rotation.set(-0.18, 0.12, 0.08);
+      beneRig.rightArm.add(seeds);
       islandGroup.add(beneRig.root);
     });
 
     loadSkin(tatiSkinSrc, (tex) => {
       tatiRig = buildMinecraftCharacter(tex);
-      tatiRig.root.position.set(0.92, 0, -0.12);
+      tatiRig.root.position.set(0.92, 0, -0.08);
       tatiRig.root.rotation.y = -0.28;
+      // Tati hält eine originale pinke Minecraft-Tulpe (Stiel sauber in der Hand, Blüte oben)
+      const tulip = buildHeldItem(pinkTulipTex, 0.48);
+      tulip.position.set(-0.3 * PX, -6.6 * PX, 2.7 * PX);
+      tulip.rotation.set(0.18, -0.15, -0.08);
+      tatiRig.leftArm.add(tulip);
       islandGroup.add(tatiRig.root);
     });
 
@@ -548,8 +727,8 @@ export function MinecraftScene3D({
 
       const t = (now - startMs) / 1000;
 
-      // Sanftes Schweben der ganzen Insel
-      islandGroup.position.y = Math.sin(t * 1.15) * 0.06;
+      // Fester Boden (kein Schweben nach oben, damit unten kein Spalt entsteht)
+      islandGroup.position.y = 0;
 
       // Flackerndes Fackel-Licht + echte Minecraft-Flamme & Rauch-Sprites (generic_0..4.png)
       torchLight.intensity =
@@ -578,17 +757,27 @@ export function MinecraftScene3D({
         p.mat.opacity = Math.sin(life * Math.PI) * 0.72;
       }
 
-      // Sanfte Idle-Bewegung für beide Charaktere
+      // Aufgehender Minecraft-Vollmond (synchron zum 2,4s Zeitraffer des Call-Timers!)
+      const moonProgress = Math.min(1, t / 2.4);
+      const moonEase = 1 - Math.pow(1 - moonProgress, 3);
+      moonSprite.position.set(
+        0.55 + moonEase * 1.25,
+        0.65 + moonEase * 2.45 + Math.sin(t * 0.6) * 0.04,
+        -5.2
+      );
+      moonMat.opacity = Math.min(0.95, moonEase * 1.15);
+
+      // Sanfte Idle-Bewegung für beide Charaktere (Arme mit Items leicht nach vorne gehoben)
       if (beneRig) {
         beneRig.head.rotation.y = Math.sin(t * 0.9) * 0.16;
         beneRig.head.rotation.x = Math.sin(t * 0.65) * 0.06;
         beneRig.leftArm.rotation.x = Math.sin(t * 1.6) * 0.07;
-        beneRig.rightArm.rotation.x = -Math.sin(t * 1.6) * 0.07;
+        beneRig.rightArm.rotation.x = -0.42 - Math.sin(t * 1.4) * 0.06;
       }
       if (tatiRig) {
         tatiRig.head.rotation.y = Math.sin(t * 0.85 + 1.4) * 0.16;
         tatiRig.head.rotation.x = Math.cos(t * 0.7) * 0.06;
-        tatiRig.leftArm.rotation.x = -Math.sin(t * 1.55 + 0.5) * 0.07;
+        tatiRig.leftArm.rotation.x = -0.40 - Math.sin(t * 1.35 + 0.5) * 0.06;
         tatiRig.rightArm.rotation.x = Math.sin(t * 1.55 + 0.5) * 0.07;
       }
 

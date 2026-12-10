@@ -131,22 +131,6 @@ export function Slide02Overview({ onNext, onPrev }: Slide02OverviewProps) {
           );
         })}
       </ol>
-
-      {/* Dezenter, schlichter Weiter-Hinweis (erscheint nach Abschluss der Animation) */}
-      <div className="flex h-10 shrink-0 items-end justify-start pb-1">
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: spotlightFirst ? [0.4, 0.85, 0.4] : 0 }}
-          transition={{
-            duration: 2.6,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="text-xs font-medium tracking-wide text-white/70"
-        >
-          Tippen für weiter
-        </motion.p>
-      </div>
     </motion.section>
   );
 }
