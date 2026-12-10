@@ -503,7 +503,7 @@ export const STORY_CONFIG = {
         country: 'Deutschland',
         date: '12.–14.12.25',
         occasion: '1-jähriges Jubiläum',
-        note: 'Zum 1-jährigen Jubiläum in den Norden',
+        note: 'Erstes Jubiläum in Hamburg',
         transport: 'train',
         lat: 53.5511,
         lon: 9.9937,

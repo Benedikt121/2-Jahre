@@ -317,8 +317,13 @@ export function Slide10Trips({
             onSelectStop={handleSelectPin}
           />
 
-          {/* Oberer schwebender Header (Titel + Zurück-Button) */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-[#0b1726]/90 via-[#0b1726]/45 to-transparent px-4 pb-6 pt-3">
+          {/* Oberer schwebender Header (Titel + Zurück-Button, sauber unter der Progress-Bar) */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-[#0b1726]/90 via-[#0b1726]/45 to-transparent px-4 pb-6"
+            style={{
+              paddingTop: 'calc(max(0.75rem, var(--safe-top)) + 20px)',
+            }}
+          >
             <button
               type="button"
               onClick={handleBackButton}

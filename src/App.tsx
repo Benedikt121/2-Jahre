@@ -42,6 +42,7 @@ export function App() {
   const [isMuted, setIsMuted] = useState(false);
   const [introCompleted, setIntroCompleted] = useState(false);
   const [dayOneCompleted, setDayOneCompleted] = useState(false);
+  const [maxVisitedSlide, setMaxVisitedSlide] = useState<number>(slideId);
   const [discordCallActive, setDiscordCallActive] = useState(false);
   const [discordCallSeconds, setDiscordCallSeconds] = useState<number>(
     STORY_CONFIG.onlineBegin.discord.initialCallSeconds
@@ -50,6 +51,13 @@ export function App() {
   const prevSlideIdRef = useRef<number>(slideId);
   // Synchron beim Render ermitteln, ob wir von einer späteren Slide zurückspringen (verhindert Stale-State beim Mount)
   const enteredFromAhead = prevSlideIdRef.current > slideId;
+
+  // Höchste besuchte Slide für die Progress-Bar tracken (kein Spoilern späterer Slides)
+  useEffect(() => {
+    if (phase === 'story') {
+      setMaxVisitedSlide((prev) => Math.max(prev, slideId));
+    }
+  }, [phase, slideId]);
 
   // Sobald Slide 1 einmal verlassen wurde, beim Zurückkehren direkt den finalen Sekunden-State zeigen
   // und alle Minecraft-Texturen + Skins für Slide 4 vorab in den Speicher laden
@@ -167,17 +175,33 @@ export function App() {
       {phase === 'story' && (
         <div className="relative z-10 flex h-full w-full flex-col">
           {slideId > 1 && (
-            <header className="px-4 pt-safe">
+            <header
+              className="pointer-events-auto absolute inset-x-0 top-0 z-40 px-4"
+              style={{
+                paddingTop: 'max(0.35rem, calc(var(--safe-top) - 10px))',
+              }}
+            >
               <ProgressBar
                 total={totalSlides}
                 current={slideId}
+                maxVisited={maxVisitedSlide}
                 onSelect={goToSlide}
               />
             </header>
           )}
 
           <LayoutGroup>
-            <div className="min-h-0 flex-1">
+            <div
+              className="min-h-0 flex-1"
+              style={
+                slideId > 1 && slideId !== 9 && slideId !== 10
+                  ? {
+                      paddingTop:
+                        'calc(max(0.75rem, var(--safe-top)) + 14px)',
+                    }
+                  : undefined
+              }
+            >
               {slideId === 1 ? (
                 <Slide01Intro
                   onStart={handleUnlockAndStart}

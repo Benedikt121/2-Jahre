@@ -258,8 +258,13 @@ export function Slide09ConcertsNotes({
             isSwitcher ? 'pointer-events-none' : ''
           }`}
         >
-          {/* Schwebende iOS-Notizen-Top-Leiste (1:1 wie im Screenshot) */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-black via-black/85 to-transparent px-4 pb-4 pt-3">
+          {/* Schwebende iOS-Notizen-Top-Leiste (1:1 wie im Screenshot, sauber unter der Progress-Bar) */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-black via-black/85 to-transparent px-4 pb-4"
+            style={{
+              paddingTop: 'calc(max(0.75rem, var(--safe-top)) + 20px)',
+            }}
+          >
             <button
               type="button"
               onClick={onPrev}
@@ -281,8 +286,11 @@ export function Slide09ConcertsNotes({
 
           {/* Vertikal scrollbare Konzert-Notiz */}
           <div
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-28 pt-16"
-            style={{ WebkitOverflowScrolling: 'touch' }}
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-28 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            style={{
+              WebkitOverflowScrolling: 'touch',
+              paddingTop: 'calc(max(0.75rem, var(--safe-top)) + 74px)',
+            }}
           >
             <h1 className="text-[24px] leading-tight font-bold tracking-[-0.02em] text-white">
               {title}
