@@ -70,7 +70,6 @@ export function Slide06DayOne({
   const {
     title,
     dateLabel,
-    subtitle,
     venue,
     lineupRed,
     lineupBlue,
@@ -260,13 +259,6 @@ export function Slide06DayOne({
                 className="font-numbers inline-block text-sm font-bold tracking-tight text-white/95"
               >
                 {dateLabel}
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.2, ease: EASE }}
-              >
-                {subtitle}
               </motion.span>
             </div>
           </header>

@@ -191,6 +191,36 @@ export const STORY_CONFIG = {
       'Die unangenehmste und gleichzeitig wichtigste Nacht meines Lebens :))',
   },
 
+  /** Daten für Slide 7 (Nachrichten & Anrufe ab 13.12.24) */
+  messagesCalls: {
+    introTitle: 'Was haben wir seit dem erlebt?',
+    messages: {
+      total: 19343,
+      whatsappTotal: 19006,
+      discordTotal: 337,
+      tatiCount: 9808,
+      beneCount: 9198,
+      milestones: [
+        { min: 0, label: 'Schräglage, Stuttgart (~350)' },
+        { min: 1300, label: 'Im Wizemann, Stuttgart (~1.300)' },
+        { min: 3500, label: 'Columbiahalle, Berlin (~3.500)' },
+        { min: 6500, label: 'Porsche-Arena, Stuttgart (~6.500)' },
+        { min: 10000, label: 'Max-Schmeling-Halle, Berlin (~10.000)' },
+        { min: 15000, label: 'PSD Bank Dome, Düsseldorf (~15.000)' },
+        { min: 18500, label: 'Lanxcess Arena, Köln (~20.000)' },
+      ],
+    },
+    calls: {
+      totalCalls: 401,
+      totalHours: 952,
+      totalMinutes: 38,
+      daysSummary: 'fast 40 Tage am Stück',
+      longestLabel: 'Längster Anruf',
+      longestValue: '16 Std. 12 Min.',
+      longestDate: '13.09.25',
+    },
+  },
+
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [
     {
@@ -265,7 +295,7 @@ export const STORY_CONFIG = {
       subtitle: 'WhatsApp, Discord, Telefon & FaceTime',
       interactive: false,
       audioTrack: 'chapter4',
-      gradient: ['#7c2d12', '#9a3412'],
+      gradient: ['#052e16', '#15803d', '#22c55e'],
     },
     {
       id: 8,

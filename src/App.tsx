@@ -15,6 +15,7 @@ import { Slide03OnlineBegin } from './components/slides/Slide03OnlineBegin';
 import { Slide04Minecraft } from './components/slides/Slide04Minecraft';
 import { Slide05Berlin } from './components/slides/Slide05Berlin';
 import { Slide06DayOne } from './components/slides/Slide06DayOne';
+import { Slide07MessagesCalls } from './components/slides/Slide07MessagesCalls';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -44,6 +45,7 @@ export function App() {
   const hasFastForwardedCallRef = useRef<boolean>(false);
   const prevSlideIdRef = useRef<number>(slideId);
   const [slide3InitialPhase, setSlide3InitialPhase] = useState<1 | 2>(1);
+  const [slide7InitialPhase, setSlide7InitialPhase] = useState<1 | 2 | 3 | 4>(1);
 
   // Sobald Slide 1 einmal verlassen wurde, beim Zurückkehren direkt den finalen Sekunden-State zeigen
   // und alle Minecraft-Texturen + Skins für Slide 4 vorab in den Speicher laden
@@ -90,6 +92,10 @@ export function App() {
         };
         rafId = window.requestAnimationFrame(step);
       }
+    } else if (slideId === 7 && prevSlideIdRef.current > 7) {
+      setSlide7InitialPhase(4);
+    } else if (slideId === 7 && prevSlideIdRef.current < 7) {
+      setSlide7InitialPhase(1);
     }
     prevSlideIdRef.current = slideId;
 
@@ -199,6 +205,12 @@ export function App() {
                 <Slide06DayOne
                   initialCompleted={dayOneCompleted}
                   onIntroComplete={() => setDayOneCompleted(true)}
+                  onNext={goNext}
+                  onPrev={goPrev}
+                />
+              ) : slideId === 7 ? (
+                <Slide07MessagesCalls
+                  initialPhase={slide7InitialPhase}
                   onNext={goNext}
                   onPrev={goPrev}
                 />
