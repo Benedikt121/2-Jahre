@@ -12,6 +12,7 @@ import { Slide01Intro } from './components/slides/Slide01Intro';
 import { Slide02Overview } from './components/slides/Slide02Overview';
 import { Slide03OnlineBegin } from './components/slides/Slide03OnlineBegin';
 import { Slide04Minecraft } from './components/slides/Slide04Minecraft';
+import { Slide05Berlin } from './components/slides/Slide05Berlin';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -180,6 +181,8 @@ export function App() {
                   onNext={goNext}
                   onPrev={goPrev}
                 />
+              ) : slideId === 5 ? (
+                <Slide05Berlin onNext={goNext} onPrev={goPrev} />
               ) : (
                 <SlidePlaceholderView
                   slide={currentSlide}

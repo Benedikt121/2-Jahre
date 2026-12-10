@@ -153,6 +153,28 @@ export const STORY_CONFIG = {
     ],
   },
 
+  /** Daten für Slide 5 (Erstes Treffen in echt – Berlin) */
+  berlin: {
+    title: '...unser erstes Treffen...',
+    locationTag: 'Berlin · 25.–27.10.24',
+    ticket: {
+      artist: 'Ski Aggu',
+      tour: 'Die letzte Tour',
+      date: '26.10.24',
+      venue: 'Max-Schmeling-Halle',
+      city: 'Berlin',
+    },
+    polaroids: [
+      { id: 'b1', kind: 'image' as const, src: 'images/berlin-01.jpeg', caption: '' },
+      { id: 'b2', kind: 'image' as const, src: 'images/berlin-02.jpeg', caption: '' },
+      { id: 'b3', kind: 'image' as const, src: 'images/berlin-03.jpeg', caption: '' },
+      { id: 'b4', kind: 'video' as const, src: 'videos/berlin-ski-aggu.mp4', caption: '' },
+      { id: 'b5', kind: 'image' as const, src: 'images/berlin-04.jpeg', caption: '' },
+      { id: 'b6', kind: 'image' as const, src: 'images/berlin-05.jpeg', caption: '' },
+      { id: 'b7', kind: 'image' as const, src: 'images/berlin-06.jpeg', caption: '' },
+    ],
+  },
+
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [
     {
@@ -201,12 +223,12 @@ export const STORY_CONFIG = {
       id: 5,
       slug: 'berlin',
       chapter: 'Kapitel 1 · Wie alles begann',
-      title: 'Erstes Treffen in echt (Berlin)',
-      subtitle: 'Ski-Aggu-Ticket & Polaroid-Stapel',
+      title: 'Erstes Treffen in echt',
+      subtitle: 'Berlin · 25.–27.10.24',
       interactive: true,
       audioTrack: 'chapter2',
-      gradient: ['#3b0764', '#1e1b4b'],
-      sampleAssetPath: 'images/berlin-01.webp',
+      gradient: ['#052e22', '#0f5c43', '#d97706'],
+      sampleAssetPath: 'images/berlin-01.jpeg',
     },
     {
       id: 6,
