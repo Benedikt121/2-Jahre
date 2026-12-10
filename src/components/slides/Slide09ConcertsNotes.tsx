@@ -9,7 +9,6 @@ import {
   PenTool,
   Share,
   SquarePen,
-  TrainFront,
   Users,
 } from 'lucide-react';
 import {
@@ -19,6 +18,13 @@ import {
 } from '../../config/storyConfig';
 import { audioManager } from '../../services/audioManager';
 import { ConcertQuickLook } from '../ui/ConcertQuickLook';
+import {
+  AppleMapsAppIcon,
+  AppleMapsPreviewCard,
+  AppleNotesAppIcon,
+  DbNavigatorAppIcon,
+  DbNavigatorPreviewCard,
+} from '../ui/IosAppIcons';
 
 export type NotesViewMode = 'switcher' | 'notes';
 
@@ -55,35 +61,6 @@ function NotesCheckbox({ checked }: { checked: boolean }) {
       >
         <path d="M2.8 7.3L5.6 10.1L11.3 4.2" />
       </svg>
-    </span>
-  );
-}
-
-/** Authentisches Apple-Notizen-App-Icon (gelbe Kopfzeile + liniertes weißes Papier) */
-function AppleNotesAppIcon() {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex h-6 w-6 shrink-0 flex-col overflow-hidden rounded-[6px] bg-white shadow-sm ring-1 ring-white/15"
-    >
-      <span className="h-[7px] w-full bg-gradient-to-b from-[#facc15] to-[#eab308]" />
-      <span className="flex flex-1 flex-col justify-evenly px-1 py-0.5">
-        <span className="h-[1px] w-full bg-zinc-300" />
-        <span className="h-[1px] w-full bg-zinc-300" />
-        <span className="h-[1px] w-3/4 bg-zinc-300" />
-      </span>
-    </span>
-  );
-}
-
-/** Authentisches DB-Navigator-App-Icon */
-function DbNavigatorAppIcon() {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[#ec0016] text-[9px] font-black tracking-tighter text-white shadow-sm ring-1 ring-white/20"
-    >
-      DB
     </span>
   );
 }
@@ -127,7 +104,6 @@ export function Slide09ConcertsNotes({
 }: Slide09ConcertsNotesProps) {
   const title = STORY_CONFIG.concertsNote.title;
   const groups: readonly ConcertNoteGroup[] = STORY_CONFIG.concertsNote.groups;
-  const { cityA, cityB, rides, costQuiz, distanceQuiz } = STORY_CONFIG.commute;
 
   const [view, setView] = useState<NotesViewMode>(initialView);
   const [hasOpenedAny, setHasOpenedAny] = useState<boolean>(false);
@@ -163,132 +139,121 @@ export function Slide09ConcertsNotes({
 
   return (
     <section
-      className="relative z-10 h-full w-full overflow-hidden bg-zinc-950 text-left"
+      className="relative z-10 h-full w-full overflow-hidden bg-[#14171c] text-left"
       style={{
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif',
       }}
     >
-      {/* Vorne rechts (wie im echten iOS App-Switcher): DB Navigator gleitet nach rechts raus */}
+      {/* Subtiler iOS-App-Switcher-Wallpaper-Blur im Hintergrund */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 90% 60% at 30% 25%, rgba(56,189,248,0.16) 0%, transparent 65%), radial-gradient(ellipse 80% 60% at 75% 75%, rgba(99,102,241,0.14) 0%, transparent 65%), #111318',
+        }}
+      />
+
+      {/* 1. Ganz links dahinter (z-10, scale 0.56): Apple Karten als authentischer iOS-Deck-Teaser */}
+      <motion.div
+        initial={
+          initialView === 'switcher'
+            ? { x: '-85%', scale: 0.54, opacity: 0 }
+            : { x: '-95%', scale: 0.54, opacity: 0 }
+        }
+        animate={
+          isSwitcher
+            ? { x: '-44%', scale: 0.56, opacity: 0.72 }
+            : { x: '-95%', scale: 0.54, opacity: 0 }
+        }
+        transition={{ type: 'spring', stiffness: 165, damping: 25 }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 flex h-full w-full flex-col"
+      >
+        <motion.div
+          animate={{ opacity: isSwitcher ? 1 : 0 }}
+          transition={{ duration: 0.2 }}
+          className="absolute -top-11 left-3 flex items-center gap-2.5"
+        >
+          <AppleMapsAppIcon />
+          <span className="text-[18px] font-semibold text-white/80">Karten</span>
+        </motion.div>
+        <AppleMapsPreviewCard />
+      </motion.div>
+
+      {/* 3. Vorne rechts (z-30, scale 0.68): DB Navigator – kommt von Vollbild & rutscht nach rechts weg */}
       <motion.button
         type="button"
         onClick={onPrev}
         initial={
           initialView === 'switcher'
             ? { x: '0%', scale: 1, opacity: 1 }
-            : { x: '120%', scale: 0.78, opacity: 0 }
+            : { x: '115%', scale: 0.68, opacity: 0 }
         }
         animate={
           isSwitcher
-            ? { x: '74%', scale: 0.8, opacity: 0.94 }
-            : { x: '120%', scale: 0.78, opacity: 0 }
+            ? { x: '56%', scale: 0.68, opacity: 0.96 }
+            : { x: '115%', scale: 0.68, opacity: 0 }
         }
-        transition={{ type: 'spring', stiffness: 155, damping: 24, mass: 0.95 }}
+        transition={{ type: 'spring', stiffness: 165, damping: 25, mass: 0.95 }}
         aria-label="Zurück zu DB Navigator (Pendeln)"
         style={{ pointerEvents: isSwitcher ? 'auto' : 'none' }}
         className="absolute inset-0 z-30 flex h-full w-full cursor-pointer flex-col text-left focus:outline-none"
       >
-        {/* App-Icon + Name über der Karte (nur im App-Switcher sichtbar) */}
         <motion.div
           animate={{ opacity: isSwitcher ? 1 : 0, y: isSwitcher ? 0 : -8 }}
-          transition={{ duration: 0.25 }}
-          className="absolute -top-9 left-2 flex items-center gap-2"
+          transition={{ duration: 0.22 }}
+          className="absolute -top-11 left-3 flex items-center gap-2.5"
         >
           <DbNavigatorAppIcon />
-          <span className="text-[15px] font-semibold text-white/90">
+          <span className="text-[17px] font-semibold text-white/95">
             DB Navigator
           </span>
         </motion.div>
-
-        {/* Vollformat-Miniatur von Slide 8 (exakt gleiches Seitenverhältnis wie das iPhone!) */}
-        <div className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[38px] bg-gradient-to-b from-[#1a1316] via-[#2c0d11] to-[#111217] p-6 shadow-[-24px_24px_65px_rgba(0,0,0,0.85)] ring-1 ring-white/15">
-          <div className="pt-4">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#ff4d5a]">
-              <TrainFront className="h-4 w-4" />
-              <span>Pendeln</span>
-            </div>
-            <div className="mt-5 flex justify-between text-xs font-semibold text-white/85">
-              <span>{cityA}</span>
-              <span>{cityB}</span>
-            </div>
-            <div className="relative mt-2.5 flex items-center">
-              <div className="h-[2px] w-full bg-white/20" />
-              <span className="absolute left-0 h-2.5 w-2.5 rounded-full border-2 border-[#ec0016] bg-white" />
-              <span className="absolute right-0 h-2.5 w-2.5 rounded-full border-2 border-[#ec0016] bg-white" />
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            <div>
-              <p className="text-xs uppercase tracking-[0.16em] text-white/55">
-                Fahrten
-              </p>
-              <p className="font-numbers mt-1 text-[2.25rem] leading-none font-black text-white">
-                ~{rides}
-              </p>
-            </div>
-            <div className="border-t border-white/15 pt-5">
-              <p className="text-xs uppercase tracking-[0.16em] text-white/55">
-                Strecke
-              </p>
-              <p className="font-numbers mt-1 text-[2.25rem] leading-none font-black text-white">
-                ~{distanceQuiz.actual.toLocaleString('de-DE')} km
-              </p>
-            </div>
-            <div className="border-t border-white/15 pt-5">
-              <p className="text-xs uppercase tracking-[0.16em] text-white/55">
-                Ticketkosten
-              </p>
-              <p className="font-numbers mt-1 text-[2.25rem] leading-none font-black text-white">
-                ~{costQuiz.actual.toLocaleString('de-DE')} €
-              </p>
-            </div>
-          </div>
-
-          <div className="h-4" />
-        </div>
+        <DbNavigatorPreviewCard />
       </motion.button>
 
-      {/* Dahinter links (wie im echten iOS App-Switcher): Apple Notizen gleitet von links herein & zoomt nahtlos auf Vollbild */}
+      {/* 2. Mitte (z-20, scale 0.63 → 1.0): Apple Notizen – exakt wie im echten iPhone-App-Switcher */}
       <motion.div
         initial={
           initialView === 'switcher'
-            ? { x: '-88%', scale: 0.72, borderRadius: 40 }
+            ? { x: '-62%', scale: 0.6, borderRadius: 44 }
             : { x: '0%', scale: 1, borderRadius: 0 }
         }
         animate={
           isSwitcher
-            ? { x: '-6%', scale: 0.75, borderRadius: 40 }
+            ? { x: '-4%', scale: 0.63, borderRadius: 44 }
             : { x: '0%', scale: 1, borderRadius: 0 }
         }
         transition={{
           type: 'spring',
-          stiffness: isSwitcher ? 160 : 185,
-          damping: isSwitcher ? 23 : 26,
+          stiffness: isSwitcher ? 165 : 190,
+          damping: isSwitcher ? 24 : 26,
           mass: 0.95,
         }}
         onClick={isSwitcher ? () => setView('notes') : undefined}
         className={`relative z-20 flex h-full w-full flex-col bg-black text-white ${
           isSwitcher
-            ? 'cursor-pointer shadow-[0_28px_75px_rgba(0,0,0,0.85)] ring-1 ring-white/20'
+            ? 'cursor-pointer shadow-[0_28px_75px_rgba(0,0,0,0.88)] ring-1 ring-white/20'
             : ''
         }`}
         style={{ overflow: isSwitcher ? 'visible' : 'hidden' }}
       >
-        {/* App-Icon + „Notizen“-Label direkt über dem Fenster (fadet beim Aufzoomen sauber weg) */}
+        {/* App-Icon + „Notizen“-Label direkt über dem Fenster */}
         <motion.div
           animate={{ opacity: isSwitcher ? 1 : 0, y: isSwitcher ? 0 : -10 }}
-          transition={{ duration: 0.22 }}
-          className="pointer-events-none absolute -top-9 left-2 z-30 flex items-center gap-2"
+          transition={{ duration: 0.2 }}
+          className="pointer-events-none absolute -top-11 left-3 z-30 flex items-center gap-2.5"
         >
           <AppleNotesAppIcon />
-          <span className="text-[15px] font-semibold text-white">Notizen</span>
+          <span className="text-[18px] font-semibold text-white">Notizen</span>
         </motion.div>
 
-        {/* Echter 1:1 Apple-Notizen-Inhalt (clippt sauber an die animierten Ecken) */}
+        {/* Echter 1:1 Apple-Notizen-Inhalt */}
         <motion.div
-          animate={{ borderRadius: isSwitcher ? 40 : 0 }}
-          transition={{ type: 'spring', stiffness: 185, damping: 26 }}
+          animate={{ borderRadius: isSwitcher ? 44 : 0 }}
+          transition={{ type: 'spring', stiffness: 190, damping: 26 }}
           className={`relative flex h-full w-full flex-col overflow-hidden bg-black ${
             isSwitcher ? 'pointer-events-none' : ''
           }`}

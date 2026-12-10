@@ -94,6 +94,12 @@ declare global {
 let mapKitLoadPromise: Promise<AppleMapKitGlobal> | null = null;
 let mapKitInitialized = false;
 
+export function preloadAppleMapKit(token?: string) {
+  const clean = token?.trim();
+  if (!clean) return;
+  loadAppleMapKit(clean).catch(() => {});
+}
+
 function loadAppleMapKit(token: string): Promise<AppleMapKitGlobal> {
   if (window.mapkit && mapKitInitialized) {
     return Promise.resolve(window.mapkit);
@@ -214,9 +220,9 @@ function getRegionForState(
     );
   }
 
-  // Am Ziel angekommen: nah auf der Stadt bleiben (zeigt echte Straßen, Flüsse & Stadtstruktur!)
-  const citySpanLat = stop.id === 'strassburg' ? 0.28 : stop.id === 'hamburg' ? 0.34 : 0.36;
-  const citySpanLon = stop.id === 'strassburg' ? 0.34 : stop.id === 'hamburg' ? 0.42 : 0.44;
+  // Am Ziel angekommen: nah auf der Stadt bleiben (optimales Zoom-Level für schnelle Tile-Ladung + klare Stadtstruktur)
+  const citySpanLat = stop.id === 'strassburg' ? 0.45 : stop.id === 'hamburg' ? 0.52 : 0.56;
+  const citySpanLon = stop.id === 'strassburg' ? 0.54 : stop.id === 'hamburg' ? 0.64 : 0.68;
   // Wenn Bottom-Sheet unten offen ist, Stadt sauber in die sichtbare obere Hälfte schieben
   const sheetLatShift = sheetOpen ? citySpanLat * 0.3 : 0;
 
@@ -553,9 +559,9 @@ export function EuropeAppleMap(props: EuropeAppleMapProps) {
         const startTs = performance.now();
         const durationMs = 2000;
         const cruiseSpanLat =
-          stop.id === 'strassburg' ? 0.95 : stop.id === 'hamburg' ? 2.1 : 2.8;
+          stop.id === 'strassburg' ? 1.35 : stop.id === 'hamburg' ? 2.8 : 3.8;
         const endSpanLat =
-          stop.id === 'strassburg' ? 0.32 : stop.id === 'hamburg' ? 0.42 : 0.48;
+          stop.id === 'strassburg' ? 0.48 : stop.id === 'hamburg' ? 0.56 : 0.62;
 
         const step = (now: number) => {
           const p = Math.min(1, (now - startTs) / durationMs);

@@ -7,6 +7,7 @@ import { useStoryNav } from './hooks/useStoryNav';
 import { AmbientShaderBackground } from './components/background/AmbientShaderBackground';
 import { ProgressBar } from './components/ui/ProgressBar';
 import { preloadMinecraftAssets } from './components/ui/MinecraftScene3D';
+import { preloadAppleMapKit } from './components/ui/EuropeAppleMap';
 import { InstallScreen } from './components/slides/InstallScreen';
 import { PinScreen } from './components/slides/PinScreen';
 import { Slide01Intro } from './components/slides/Slide01Intro';
@@ -64,6 +65,9 @@ export function App() {
         `/assets/${STORY_CONFIG.dayOne.arenaPhoto}`,
         '/assets/images/europe-dark-map.webp',
       ]);
+      if (slideId >= 8) {
+        preloadAppleMapKit(import.meta.env.VITE_APPLE_MAPKIT_TOKEN);
+      }
     }
   }, [phase, slideId, introCompleted]);
 

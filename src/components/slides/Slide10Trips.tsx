@@ -11,6 +11,13 @@ import {
 } from 'lucide-react';
 import { STORY_CONFIG, type TripStopConfig } from '../../config/storyConfig';
 import { EuropeAppleMap } from '../ui/EuropeAppleMap';
+import {
+  AppleMapsAppIcon,
+  AppleNotesAppIcon,
+  AppleNotesPreviewCard,
+  DbNavigatorAppIcon,
+  DbNavigatorPreviewCard,
+} from '../ui/IosAppIcons';
 
 export type TripsStage = 'intro' | 'route' | 'overview';
 
@@ -63,7 +70,19 @@ export function Slide10Trips({
   const stops: readonly TripStopConfig[] = STORY_CONFIG.trips.stops;
 
   const [stage, setStage] = useState<TripsStage>(initialStage);
+  const [isSwitcher, setIsSwitcher] = useState<boolean>(
+    initialStage === 'intro'
+  );
   const [activeStopIdx, setActiveStopIdx] = useState<number>(0);
+
+  // App-Switcher (Notizen → Karten) öffnet nach kurzem Moment automatisch Apple Karten im Vollbild
+  useEffect(() => {
+    if (!isSwitcher) return;
+    const timer = window.setTimeout(() => {
+      setIsSwitcher(false);
+    }, 1050);
+    return () => window.clearTimeout(timer);
+  }, [isSwitcher]);
   const [unlockedIds, setUnlockedIds] = useState<TripStopConfig['id'][]>(() =>
     initialStage === 'overview' ? stops.map((s) => s.id) : []
   );
@@ -173,51 +192,158 @@ export function Slide10Trips({
 
   return (
     <section
-      className="relative z-10 h-full w-full overflow-hidden bg-[#0b1726] text-left text-white"
+      className="relative z-10 h-full w-full overflow-hidden bg-[#111318] text-left text-white"
       style={{
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif',
       }}
     >
-      {/* Interaktive dunkle Apple-Maps-Europakarte im Vollbild */}
-      <EuropeAppleMap
-        home={home}
-        stops={stops}
-        activeStopId={activeStop?.id ?? null}
-        unlockedIds={unlockedIds}
-        isTraveling={isTraveling}
-        isReturningHome={isReturningHome}
-        sheetOpen={Boolean(sheetStop)}
-        onSelectStop={handleSelectPin}
+      {/* Subtiler iOS-App-Switcher-Wallpaper-Blur im Hintergrund */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 90% 60% at 30% 25%, rgba(56,189,248,0.16) 0%, transparent 65%), radial-gradient(ellipse 80% 60% at 75% 75%, rgba(99,102,241,0.14) 0%, transparent 65%), #111318',
+        }}
       />
 
-      {/* Oberer schwebender Header (Titel + Zurück-Button) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-[#0b1726]/90 via-[#0b1726]/45 to-transparent px-4 pb-6 pt-3">
-        <button
-          type="button"
-          onClick={handleBackButton}
-          aria-label="Zurück"
-          className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#1c1c1e]/85 text-white ring-1 ring-white/15 backdrop-blur-xl transition active:scale-90"
+      {/* Vorne rechts (z-30, scale 0.68): Apple Notizen – kommt von Vollbild & rutscht nach rechts weg */}
+      <motion.button
+        type="button"
+        onClick={onPrev}
+        initial={
+          initialStage === 'intro'
+            ? { x: '0%', scale: 1, opacity: 1 }
+            : { x: '115%', scale: 0.68, opacity: 0 }
+        }
+        animate={
+          isSwitcher
+            ? { x: '56%', scale: 0.68, opacity: 0.96 }
+            : { x: '115%', scale: 0.68, opacity: 0 }
+        }
+        transition={{ type: 'spring', stiffness: 165, damping: 25, mass: 0.95 }}
+        aria-label="Zurück zu Apple Notizen"
+        style={{ pointerEvents: isSwitcher ? 'auto' : 'none' }}
+        className="absolute inset-0 z-30 flex h-full w-full cursor-pointer flex-col text-left focus:outline-none"
+      >
+        <motion.div
+          animate={{ opacity: isSwitcher ? 1 : 0, y: isSwitcher ? 0 : -8 }}
+          transition={{ duration: 0.22 }}
+          className="absolute -top-11 left-3 flex items-center gap-2.5"
         >
-          <ChevronLeft className="h-5 w-5 -translate-x-[1px]" />
-        </button>
+          <AppleNotesAppIcon />
+          <span className="text-[17px] font-semibold text-white/95">Notizen</span>
+        </motion.div>
+        <AppleNotesPreviewCard />
+      </motion.button>
 
-        <div className="rounded-full bg-[#1c1c1e]/80 px-4 py-1.5 ring-1 ring-white/12 backdrop-blur-xl">
-          <span className="text-[13px] font-semibold tracking-tight text-white/95">
-            {isReturningHome
-              ? 'Zurück nach Stuttgart…'
-              : isTraveling && activeStop
-                ? `Auf dem Weg nach ${activeStop.name}…`
-                : title}
+      {/* Ganz links dahinter (z-10, scale 0.56): DB Navigator im authentischen iOS-3er-Deck */}
+      <motion.div
+        initial={{ x: '-85%', scale: 0.54, opacity: 0 }}
+        animate={
+          isSwitcher
+            ? { x: '-44%', scale: 0.56, opacity: 0.72 }
+            : { x: '-95%', scale: 0.54, opacity: 0 }
+        }
+        transition={{ type: 'spring', stiffness: 165, damping: 25 }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 flex h-full w-full flex-col"
+      >
+        <motion.div
+          animate={{ opacity: isSwitcher ? 1 : 0 }}
+          transition={{ duration: 0.2 }}
+          className="absolute -top-11 left-3 flex items-center gap-2.5"
+        >
+          <DbNavigatorAppIcon />
+          <span className="text-[18px] font-semibold text-white/80">
+            DB Navigator
           </span>
-        </div>
+        </motion.div>
+        <DbNavigatorPreviewCard />
+      </motion.div>
 
-        <div className="h-10 w-10" aria-hidden="true" />
-      </div>
+      {/* Mitte (z-20, scale 0.63 → 1.0): Apple Karten – zoomt nahtlos auf Vollbild auf */}
+      <motion.div
+        initial={
+          initialStage === 'intro'
+            ? { x: '-62%', scale: 0.6, borderRadius: 44 }
+            : { x: '0%', scale: 1, borderRadius: 0 }
+        }
+        animate={
+          isSwitcher
+            ? { x: '-4%', scale: 0.63, borderRadius: 44 }
+            : { x: '0%', scale: 1, borderRadius: 0 }
+        }
+        transition={{
+          type: 'spring',
+          stiffness: isSwitcher ? 165 : 190,
+          damping: isSwitcher ? 24 : 26,
+          mass: 0.95,
+        }}
+        onClick={isSwitcher ? () => setIsSwitcher(false) : undefined}
+        className={`relative z-20 flex h-full w-full flex-col bg-[#0b1726] ${
+          isSwitcher
+            ? 'cursor-pointer shadow-[0_28px_75px_rgba(0,0,0,0.88)] ring-1 ring-white/20'
+            : ''
+        }`}
+        style={{ overflow: isSwitcher ? 'visible' : 'hidden' }}
+      >
+        <motion.div
+          animate={{ opacity: isSwitcher ? 1 : 0, y: isSwitcher ? 0 : -10 }}
+          transition={{ duration: 0.2 }}
+          className="pointer-events-none absolute -top-11 left-3 z-30 flex items-center gap-2.5"
+        >
+          <AppleMapsAppIcon />
+          <span className="text-[18px] font-semibold text-white">Karten</span>
+        </motion.div>
 
-      {/* PHASE 1 (Intro): Großer Titel & Start-Button über der Karte */}
-      <AnimatePresence>
-        {stage === 'intro' && (
+        <motion.div
+          animate={{ borderRadius: isSwitcher ? 44 : 0 }}
+          transition={{ type: 'spring', stiffness: 190, damping: 26 }}
+          className={`relative h-full w-full overflow-hidden bg-[#0b1726] ${
+            isSwitcher ? 'pointer-events-none' : ''
+          }`}
+        >
+          {/* Interaktive dunkle Apple-Maps-Europakarte im Vollbild */}
+          <EuropeAppleMap
+            home={home}
+            stops={stops}
+            activeStopId={activeStop?.id ?? null}
+            unlockedIds={unlockedIds}
+            isTraveling={isTraveling}
+            isReturningHome={isReturningHome}
+            sheetOpen={Boolean(sheetStop)}
+            onSelectStop={handleSelectPin}
+          />
+
+          {/* Oberer schwebender Header (Titel + Zurück-Button) */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-[#0b1726]/90 via-[#0b1726]/45 to-transparent px-4 pb-6 pt-3">
+            <button
+              type="button"
+              onClick={handleBackButton}
+              aria-label="Zurück"
+              className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#1c1c1e]/85 text-white ring-1 ring-white/15 backdrop-blur-xl transition active:scale-90"
+            >
+              <ChevronLeft className="h-5 w-5 -translate-x-[1px]" />
+            </button>
+
+            <div className="rounded-full bg-[#1c1c1e]/80 px-4 py-1.5 ring-1 ring-white/12 backdrop-blur-xl">
+              <span className="text-[13px] font-semibold tracking-tight text-white/95">
+                {isReturningHome
+                  ? 'Zurück nach Stuttgart…'
+                  : isTraveling && activeStop
+                    ? `Auf dem Weg nach ${activeStop.name}…`
+                    : title}
+              </span>
+            </div>
+
+            <div className="h-10 w-10" aria-hidden="true" />
+          </div>
+
+          {/* PHASE 1 (Intro): Großer Titel & Start-Button über der Karte */}
+          <AnimatePresence>
+            {stage === 'intro' && !isSwitcher && (
           <motion.div
             key="trips-intro"
             initial={{ opacity: 0, y: 20 }}
@@ -231,7 +357,7 @@ export function Slide10Trips({
               {title}
             </h1>
             <p className="mt-1.5 text-sm text-white/65">
-              3 Städte von Stuttgart aus – Straßburg, Hamburg & Rom
+              Straßburg, Hamburg & Rom
             </p>
             <button
               type="button"
@@ -471,6 +597,8 @@ export function Slide10Trips({
           </motion.div>
         )}
       </AnimatePresence>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }
