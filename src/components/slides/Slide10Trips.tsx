@@ -23,6 +23,9 @@ export type TripsStage = 'intro' | 'route' | 'overview';
 
 interface Slide10TripsProps {
   initialStage?: TripsStage;
+  initialUnlockedIds?: readonly TripStopConfig['id'][];
+  onStopUnlocked?: (id: TripStopConfig['id']) => void;
+  onComplete?: () => void;
   onNext: () => void;
   onPrev: () => void;
 }
@@ -63,17 +66,32 @@ function TransportBadge({ transport }: { transport: TripStopConfig['transport'] 
  */
 export function Slide10Trips({
   initialStage = 'intro',
+  initialUnlockedIds,
+  onStopUnlocked,
+  onComplete,
   onNext,
   onPrev,
 }: Slide10TripsProps) {
   const { title, home } = STORY_CONFIG.trips;
   const stops: readonly TripStopConfig[] = STORY_CONFIG.trips.stops;
 
-  const [stage, setStage] = useState<TripsStage>(initialStage);
-  const [isSwitcher, setIsSwitcher] = useState<boolean>(
-    initialStage === 'intro'
+  const hasSavedProgress = Boolean(
+    initialUnlockedIds && initialUnlockedIds.length > 0
   );
-  const [activeStopIdx, setActiveStopIdx] = useState<number>(0);
+  const allSavedUnlocked = Boolean(
+    initialUnlockedIds && initialUnlockedIds.length >= stops.length
+  );
+  const resolvedInitialStage: TripsStage =
+    initialStage === 'overview' || allSavedUnlocked ? 'overview' : initialStage;
+
+  const [stage, setStage] = useState<TripsStage>(resolvedInitialStage);
+  const [isSwitcher, setIsSwitcher] = useState<boolean>(
+    resolvedInitialStage === 'intro' && !hasSavedProgress
+  );
+  const [activeStopIdx, setActiveStopIdx] = useState<number>(() => {
+    if (!hasSavedProgress || allSavedUnlocked) return 0;
+    return Math.min(stops.length - 1, initialUnlockedIds!.length - 1);
+  });
 
   // App-Switcher (Notizen → Karten) öffnet nach kurzem Moment automatisch Apple Karten im Vollbild
   useEffect(() => {
@@ -84,7 +102,9 @@ export function Slide10Trips({
     return () => window.clearTimeout(timer);
   }, [isSwitcher]);
   const [unlockedIds, setUnlockedIds] = useState<TripStopConfig['id'][]>(() =>
-    initialStage === 'overview' ? stops.map((s) => s.id) : []
+    resolvedInitialStage === 'overview'
+      ? stops.map((s) => s.id)
+      : [...(initialUnlockedIds ?? [])]
   );
   const [isTraveling, setIsTraveling] = useState<boolean>(false);
   const [pendingStopIdx, setPendingStopIdx] = useState<number | null>(null);
@@ -130,6 +150,7 @@ export function Slide10Trips({
     setUnlockedIds((prev) =>
       prev.includes(target.id) ? prev : [...prev, target.id]
     );
+    onStopUnlocked?.(target.id);
   };
 
   // Rückschwenk nach Stuttgart (~850 ms), danach startet die nächste Route direkt von Stuttgart aus
@@ -146,10 +167,11 @@ export function Slide10Trips({
       setUnlockedIds((prev) =>
         prev.includes(target.id) ? prev : [...prev, target.id]
       );
+      onStopUnlocked?.(target.id);
     }, 850);
 
     return () => window.clearTimeout(timer);
-  }, [pendingStopIdx, stops]);
+  }, [pendingStopIdx, stops, onStopUnlocked]);
 
   // Timer für die Live-Kamera-Verfolgung entlang der Route (~2,15 s) → öffnet danach das Bottom-Sheet
   useEffect(() => {
@@ -172,6 +194,7 @@ export function Slide10Trips({
       } else {
         setSheetStopId(null);
         setStage('overview');
+        onComplete?.();
       }
     } else {
       setSheetStopId(null);

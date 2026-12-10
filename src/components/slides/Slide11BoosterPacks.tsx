@@ -6,7 +6,6 @@ import {
   useTransform,
   type PanInfo,
 } from 'motion/react';
-import { ChevronLeft } from 'lucide-react';
 import {
   STORY_CONFIG,
   type BoosterCardConfig,
@@ -21,6 +20,9 @@ export type BoosterStage = 'mapExit' | 'titleBeat' | 'select' | 'rip' | 'cards';
 interface Slide11BoosterPacksProps {
   /** Beim Zurückkehren von Slide 12 direkt in der Übersicht mit allen 3 Packs offen starten */
   initialCompleted?: boolean;
+  /** Bereits geöffnete Packs (bleiben beim Hin- und Herspringen zur Karte erhalten) */
+  initialOpenedIds?: readonly BoosterPackConfig['id'][];
+  onPackOpened?: (id: BoosterPackConfig['id']) => void;
   onNext: () => void;
   onPrev: () => void;
 }
@@ -328,20 +330,26 @@ function OpenedPackCardStack({
  */
 export function Slide11BoosterPacks({
   initialCompleted = false,
+  initialOpenedIds,
+  onPackOpened,
   onNext,
   onPrev,
 }: Slide11BoosterPacksProps) {
   const { introTitle } = STORY_CONFIG.boosterPacks;
   const packs: readonly BoosterPackConfig[] = STORY_CONFIG.boosterPacks.packs;
 
+  const hasSavedOpened = Boolean(initialOpenedIds && initialOpenedIds.length > 0);
+
   const [stage, setStage] = useState<BoosterStage>(() =>
-    initialCompleted ? 'select' : 'mapExit'
+    initialCompleted || hasSavedOpened ? 'select' : 'mapExit'
   );
   const [selectedPackId, setSelectedPackId] = useState<
     BoosterPackConfig['id'] | null
   >(null);
   const [openedIds, setOpenedIds] = useState<BoosterPackConfig['id'][]>(() =>
-    initialCompleted ? packs.map((p) => p.id) : []
+    initialCompleted
+      ? packs.map((p) => p.id)
+      : [...(initialOpenedIds ?? [])]
   );
   const [isRipping, setIsRipping] = useState<boolean>(false);
   const [cardIdx, setCardIdx] = useState<number>(0);
@@ -406,6 +414,7 @@ export function Slide11BoosterPacks({
       setOpenedIds((prev) =>
         prev.includes(selectedPack.id) ? prev : [...prev, selectedPack.id]
       );
+      onPackOpened?.(selectedPack.id);
       setIsRipping(false);
       setCardIdx(0);
       setStage('cards');
@@ -476,34 +485,21 @@ export function Slide11BoosterPacks({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE }}
             onClick={(e) => {
-              if (!allOpened) return;
               const rect = e.currentTarget.getBoundingClientRect();
               const relX = (e.clientX - rect.left) / (rect.width || 1);
-              if (relX >= 0.5) {
+              if (relX < 0.35) {
+                handleBack();
+              } else if (allOpened && relX >= 0.5) {
                 onNext();
               }
             }}
-            className={`flex min-h-0 flex-1 flex-col justify-between ${
-              allOpened ? 'cursor-pointer' : ''
-            }`}
+            className="flex min-h-0 flex-1 cursor-pointer flex-col justify-between"
           >
             {/* Header */}
             <header className="flex items-start justify-between gap-3 pt-2">
               <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                 {introTitle}
               </h1>
-
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleBack();
-                }}
-                aria-label="Zurück zu Unsere Reisen"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 transition active:scale-90"
-              >
-                <ChevronLeft className="h-5 w-5 -translate-x-[1px]" />
-              </button>
             </header>
 
             {/* 3er-Fächer: Geschlossenes Foil-Pack ODER geöffneter Kartenstapel mit Full-Art-Favorit */}
@@ -552,7 +548,7 @@ export function Slide11BoosterPacks({
           </motion.div>
         )}
 
-        {/* PHASE 3: Gewähltes Booster-Pack groß in der Mitte zum Aufreißen */}
+        {/* PHASE 3: Gewähltes Booster-Pack groß in der Mitte zum Aufreißen (Tap außerhalb = zurück zur Auswahl) */}
         {stage === 'rip' && selectedPack && (
           <motion.div
             key={`rip-${selectedPack.id}`}
@@ -560,30 +556,26 @@ export function Slide11BoosterPacks({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.06 }}
             transition={{ type: 'spring', stiffness: 200, damping: 24 }}
-            className="flex min-h-0 flex-1 flex-col justify-between"
+            onClick={() => {
+              if (!isRipping) handleBack();
+            }}
+            className="flex min-h-0 flex-1 cursor-pointer flex-col justify-between"
           >
-            <div className="flex items-center justify-between pt-2">
-              <button
-                type="button"
-                onClick={handleBack}
-                aria-label="Zurück zur Pack-Auswahl"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/85 transition active:scale-90"
-              >
-                <ChevronLeft className="h-5 w-5 -translate-x-[1px]" />
-              </button>
+            <div className="pointer-events-none flex items-center justify-center pt-3">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
                 {selectedPack.shortTitle}
               </span>
-              <div className="h-9 w-9" aria-hidden="true" />
             </div>
 
             <div className="flex flex-1 items-center justify-center">
-              <BoosterPackFoil
-                pack={selectedPack}
-                mode="rip"
-                isRipping={isRipping}
-                onRipComplete={handleRipComplete}
-              />
+              <div onClick={(e) => e.stopPropagation()}>
+                <BoosterPackFoil
+                  pack={selectedPack}
+                  mode="rip"
+                  isRipping={isRipping}
+                  onRipComplete={handleRipComplete}
+                />
+              </div>
             </div>
 
             <div className="h-8 shrink-0" aria-hidden="true" />

@@ -15,6 +15,8 @@ class AudioManager {
   private muted = false;
   private unlocked = false;
   private pausedByVisibility = false;
+  private pausedExternally = false;
+  private pauseTimer: number | null = null;
   private baseVolume = 0.75;
   private analyser: AnalyserNode | null = null;
   private freqData: Uint8Array<ArrayBuffer> | null = null;
@@ -71,6 +73,8 @@ class AudioManager {
    * alle älteren oder noch ladenden Tracks werden sofort gestoppt.
    */
   public playTrack(trackId: AudioTrackId | null, fadeMs = 1000): void {
+    this.clearPauseTimer();
+    this.pausedExternally = false;
     if (trackId === null) {
       this.stopTrack(fadeMs);
       return;
@@ -92,10 +96,13 @@ class AudioManager {
     for (const [id, cachedHowl] of this.trackCache.entries()) {
       if (id === trackId) continue;
       this.clearStopTimer(id);
+      cachedHowl.off('load');
+      cachedHowl.off('fade');
 
       if (id === prevId && cachedHowl.playing()) {
         const prevVol = cachedHowl.volume();
-        cachedHowl.fade(prevVol, 0, fadeMs);
+        const fromVol = prevVol > 0.01 ? prevVol : this.baseVolume;
+        cachedHowl.fade(fromVol, 0, fadeMs);
         const timerId = window.setTimeout(() => {
           this.stopTimers.delete(id);
           if (this.currentTrackId !== id) {
@@ -156,7 +163,9 @@ class AudioManager {
     }
   }
 
-  public stopTrack(fadeMs = 800): void {
+  public stopTrack(fadeMs = 450): void {
+    this.clearPauseTimer();
+    this.pausedExternally = false;
     this.playGeneration++;
     const prevId = this.currentTrackId;
     this.currentTrackId = null;
@@ -164,9 +173,13 @@ class AudioManager {
 
     for (const [id, cachedHowl] of this.trackCache.entries()) {
       this.clearStopTimer(id);
+      cachedHowl.off('load');
+      cachedHowl.off('fade');
+
       if (id === prevId && cachedHowl.playing()) {
         const currentVol = cachedHowl.volume();
-        cachedHowl.fade(currentVol, 0, fadeMs);
+        const fromVol = currentVol > 0.01 ? currentVol : this.baseVolume;
+        cachedHowl.fade(fromVol, 0, fadeMs);
         const timerId = window.setTimeout(() => {
           this.stopTimers.delete(id);
           if (this.currentTrackId !== id) {
@@ -186,6 +199,46 @@ class AudioManager {
       window.clearTimeout(existing);
       this.stopTimers.delete(trackId);
     }
+  }
+
+  private clearPauseTimer(): void {
+    if (this.pauseTimer !== null) {
+      window.clearTimeout(this.pauseTimer);
+      this.pauseTimer = null;
+    }
+  }
+
+  /** Pausiert die Hintergrundmusik sanft (z. B. während Konzert-Videos oder Vinyls) und merkt sich die Stelle */
+  public pauseTrack(fadeMs = 350): void {
+    this.clearPauseTimer();
+    this.pausedExternally = true;
+    const howl = this.currentHowl;
+    if (!howl || !howl.playing()) return;
+
+    const currentVol = howl.volume();
+    howl.fade(currentVol, 0, fadeMs);
+    this.pauseTimer = window.setTimeout(() => {
+      this.pauseTimer = null;
+      if (this.pausedExternally && this.currentHowl === howl) {
+        howl.pause();
+      }
+    }, fadeMs + 30);
+  }
+
+  /** Setzt eine zuvor per pauseTrack() pausierte Hintergrundmusik nahtlos mit Fade-in fort */
+  public resumeTrack(fadeMs = 550): void {
+    this.clearPauseTimer();
+    if (!this.pausedExternally) return;
+    this.pausedExternally = false;
+
+    const howl = this.currentHowl;
+    if (!howl || this.muted || document.hidden) return;
+
+    if (!howl.playing()) {
+      howl.volume(0);
+      howl.play();
+    }
+    howl.fade(howl.volume(), this.baseVolume, fadeMs);
   }
 
   /** Dimmt die Hintergrundmusik (z. B. für Video-Polaroid) */
@@ -268,7 +321,7 @@ class AudioManager {
       }
     } else if (this.pausedByVisibility) {
       this.pausedByVisibility = false;
-      if (this.currentHowl && !this.muted) {
+      if (this.currentHowl && !this.muted && !this.pausedExternally) {
         this.currentHowl.play();
       }
     }

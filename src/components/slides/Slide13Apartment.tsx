@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Ban, ChevronLeft, Heart } from 'lucide-react';
+import { ArrowRight, Ban, Heart } from 'lucide-react';
 import {
   DEFAULT_EMPTY_ROOM_STATE,
   STORY_CONFIG,
@@ -444,8 +444,25 @@ export function Slide13Apartment({
     );
   }
 
+  const handleReturnToIntro = () => {
+    saveRoomState(roomState);
+    setShowIntro(true);
+  };
+
+  const handleEditorBackgroundTap = (e: React.MouseEvent<HTMLElement>) => {
+    if (isShowcase) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / (rect.width || 1);
+    if (relX < 0.35) {
+      handleReturnToIntro();
+    }
+  };
+
   return (
-    <section className="relative z-10 flex h-full w-full flex-col justify-between overflow-hidden px-5 pb-safe pt-2 text-white">
+    <section
+      onClick={handleEditorBackgroundTap}
+      className="relative z-10 flex h-full w-full flex-col justify-between overflow-hidden px-5 pb-safe pt-2 text-white"
+    >
       {/* SHOWCASE TAP-ZONEN: Linke Seite = zurück zum Bearbeiten, Rechte Seite = Weiter zu Slide 14 */}
       {isShowcase && (
         <>
@@ -464,42 +481,43 @@ export function Slide13Apartment({
         </>
       )}
 
-      {/* HEADER (minimalistisch, konsistent mit Slide 12) */}
+      {/* HEADER (minimalistisch, konsistent mit Slide 12 – links auf Titel/Rand tippen = zurück zum Intro) */}
       <header className="flex shrink-0 items-center justify-between gap-3 pt-1 pb-2">
         <h1
+          onClick={
+            !isShowcase
+              ? (e) => {
+                  e.stopPropagation();
+                  handleReturnToIntro();
+                }
+              : undefined
+          }
           className={`min-w-0 font-display leading-tight font-extrabold tracking-tight text-white ${
             isShowcase
               ? 'w-full text-center text-[1.1rem] sm:text-xl'
-              : 'text-[1.05rem] sm:text-xl'
+              : 'cursor-pointer text-[1.05rem] sm:text-xl'
           }`}
         >
           {isShowcase ? cfg.showcaseTitle : cfg.headerTitle}
         </h1>
 
         {!isShowcase && (
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowIntro(true)}
-              aria-label="Zurück"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition active:scale-90"
-            >
-              <ChevronLeft className="h-5 w-5 -translate-x-[1px]" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setIsShowcase(true)}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition active:scale-95 ${
-                placedCount >= 3
-                  ? 'bg-white text-zinc-950 shadow-md'
-                  : 'bg-white/15 text-white/90'
-              }`}
-            >
-              <span>Fertig</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              saveRoomState(roomState);
+              setIsShowcase(true);
+            }}
+            className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition active:scale-95 ${
+              placedCount >= 3
+                ? 'bg-white text-zinc-950 shadow-md'
+                : 'bg-white/15 text-white/90'
+            }`}
+          >
+            <span>Fertig</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
         )}
       </header>
 
@@ -507,6 +525,7 @@ export function Slide13Apartment({
       <div className="flex min-h-0 flex-1 items-center justify-center py-1">
         <motion.div
           layout
+          onClick={(e) => e.stopPropagation()}
           transition={{ duration: 0.4, ease: EASE }}
           className="relative aspect-[4/5] max-h-full max-w-[min(100%,440px)] overflow-hidden rounded-[20px] bg-[#f4efe6] p-[5px] shadow-[0_18px_50px_rgba(0,0,0,0.58)] ring-1 ring-white/25"
           style={{
@@ -652,6 +671,7 @@ export function Slide13Apartment({
         {!isShowcase && (
           <motion.div
             key="picker-drawer"
+            onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
@@ -690,9 +710,9 @@ export function Slide13Apartment({
               })}
             </div>
 
-            {/* Zeile 2: Ausgeschnittene Thumbnails */}
+            {/* Zeile 2: Ausgeschnittene Thumbnails (py-1.5 damit ring-2 oben/unten nie abgeschnitten wird) */}
             <div
-              className="flex snap-x snap-mandatory scroll-px-5 gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex snap-x snap-mandatory scroll-px-5 gap-2.5 overflow-x-auto px-5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               style={{ WebkitOverflowScrolling: 'touch' }}
             >
               {activeCategory === 'base' ? (

@@ -935,7 +935,7 @@ export const STORY_CONFIG = {
       title: 'Musik, die mich an uns erinnert',
       subtitle: 'Interaktiver Plattenspieler mit Vinyls',
       interactive: true,
-      audioTrack: null,
+      audioTrack: 'chapter5',
       gradient: ['#292524', '#44403c'],
       sampleAssetPath: 'images/vinyl-cover-01.webp',
     },

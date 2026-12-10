@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Howl } from 'howler';
-import { ArrowRight, ChevronLeft } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { STORY_CONFIG, type VinylTrackConfig } from '../../config/storyConfig';
 import { audioManager } from '../../services/audioManager';
 import { TurntableScene3D } from '../ui/TurntableScene3D';
@@ -69,6 +69,7 @@ export function Slide12Turntable({
     return () => {
       document.removeEventListener('visibilitychange', handleVisibility);
       stopCurrentVinyl();
+      audioManager.resumeTrack(300);
       onPaletteChangeRef.current?.(null);
     };
   }, []);
@@ -80,6 +81,7 @@ export function Slide12Turntable({
     }
 
     stopCurrentVinyl();
+    audioManager.pauseTrack(300);
     setActiveTrack(track);
     setHasPlayedAny(true);
     setIsPlaying(true);
@@ -93,6 +95,7 @@ export function Slide12Turntable({
       html5: false,
       onend: () => {
         setIsPlaying(false);
+        audioManager.resumeTrack(600);
       },
       onloaderror: (_id, err) => {
         console.warn(`[Turntable] Audio fehlt (${track.audio}):`, err);
@@ -117,16 +120,31 @@ export function Slide12Turntable({
       }
       howlRef.current?.pause();
       setIsPlaying(false);
+      audioManager.resumeTrack(550);
     } else {
+      audioManager.pauseTrack(280);
       audioManager.playSfx('vinylCrackle', 0.85);
       howlRef.current?.play();
       setIsPlaying(true);
     }
   };
 
+  const handleBackgroundTap = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / (rect.width || 1);
+    if (relX < 0.35) {
+      onPrev();
+    } else if (hasPlayedAny && relX >= 0.65) {
+      onNext();
+    }
+  };
+
   return (
-    <section className="relative z-10 flex h-full w-full flex-col justify-between overflow-hidden px-5 pb-safe pt-2 text-left text-white">
-      {/* HEADER: Titel links, Zurück + (ab 1. Platte) Weiter rechts */}
+    <section
+      onClick={handleBackgroundTap}
+      className="relative z-10 flex h-full w-full flex-col justify-between overflow-hidden px-5 pb-safe pt-2 text-left text-white"
+    >
+      {/* HEADER: Titel links, (ab 1. Platte) Weiter rechts – Zurück über linken Hintergrund-Tap */}
       <header className="flex items-start justify-between gap-3 pt-1">
         <div className="min-w-0">
           <h1 className="font-display text-[1.4rem] leading-tight font-extrabold tracking-tight text-white sm:text-2xl">
@@ -137,35 +155,30 @@ export function Slide12Turntable({
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <button
+        {hasPlayedAny && (
+          <motion.button
             type="button"
-            onClick={onPrev}
-            aria-label="Zurück zu den Booster-Packs"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition active:scale-90"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.32, ease: EASE }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onNext();
+            }}
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-zinc-950 shadow-md transition active:scale-95"
           >
-            <ChevronLeft className="h-5 w-5 -translate-x-[1px]" />
-          </button>
-
-          {hasPlayedAny && (
-            <motion.button
-              type="button"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.32, ease: EASE }}
-              onClick={onNext}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-zinc-950 shadow-md transition active:scale-95"
-            >
-              <span>Weiter</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </motion.button>
-          )}
-        </div>
+            <span>Weiter</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </motion.button>
+        )}
       </header>
 
       {/* MITTE: ECHTER 3D-PLATTENSPIELER (Three.js) + SONG-INFO & ERINNERUNGSSATZ */}
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
-        <div className="relative h-[270px] w-full max-w-[390px] sm:h-[310px]">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="relative h-[270px] w-full max-w-[390px] sm:h-[310px]"
+        >
           <TurntableScene3D
             coverSrc={activeTrack?.cover ?? null}
             isPlaying={isPlaying}
@@ -212,7 +225,10 @@ export function Slide12Turntable({
       </div>
 
       {/* UNTEN: BEGRENZTE PLATTEN-GALERIE VON RAND ZU RAND (reines Tippen) */}
-      <div className="-mx-5 shrink-0 pb-1">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="-mx-5 shrink-0 pb-1"
+      >
         <div
           className="flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           style={{ WebkitOverflowScrolling: 'touch' }}

@@ -121,17 +121,27 @@ export function Slide09ConcertsNotes({
     return () => window.clearTimeout(timer);
   }, [view]);
 
+  // Beim Verlassen der Slide sicherstellen, dass Hintergrundmusik nicht pausiert bleibt
+  useEffect(() => {
+    return () => {
+      audioManager.resumeTrack(300);
+    };
+  }, []);
+
   const openConcert = (item: ConcertNoteItem, year: string) => {
     if (!item.media || item.media.length === 0) return;
     setHasOpenedAny(true);
-    // Hintergrund-Song erst sauber ausfaden, sobald das erste Konzert-Video angeklickt wird
+    // Hintergrund-Song nur während Konzert-Videos sanft pausieren
     if (item.media.some((m) => m.kind === 'video')) {
-      audioManager.playTrack(null);
+      audioManager.pauseTrack(300);
     }
     setActiveSelection({ item, year });
   };
 
   const closeOverlay = () => {
+    if (activeSelection?.item.media?.some((m) => m.kind === 'video')) {
+      audioManager.resumeTrack(500);
+    }
     setActiveSelection(null);
   };
 

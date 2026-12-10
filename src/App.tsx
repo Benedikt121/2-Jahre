@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { LayoutGroup } from 'motion/react';
-import { STORY_CONFIG } from './config/storyConfig';
+import {
+  STORY_CONFIG,
+  type BoosterPackConfig,
+  type TripStopConfig,
+} from './config/storyConfig';
 import { audioManager } from './services/audioManager';
 import { useGyroscope } from './hooks/useGyroscope';
 import { useStoryNav } from './hooks/useStoryNav';
@@ -45,6 +49,13 @@ export function App() {
   const [isMuted, setIsMuted] = useState(false);
   const [introCompleted, setIntroCompleted] = useState(false);
   const [dayOneCompleted, setDayOneCompleted] = useState(false);
+  const [tripsCompleted, setTripsCompleted] = useState(false);
+  const [unlockedTripIds, setUnlockedTripIds] = useState<TripStopConfig['id'][]>(
+    []
+  );
+  const [openedBoosterPacks, setOpenedBoosterPacks] = useState<
+    BoosterPackConfig['id'][]
+  >([]);
   const [maxVisitedSlide, setMaxVisitedSlide] = useState<number>(slideId);
   const [turntablePalette, setTurntablePalette] = useState<
     readonly [string, string, string] | null
@@ -131,9 +142,13 @@ export function App() {
 
   // Kapitel-Audio beim Slide-Wechsel sanft überblenden (sobald Audio entsperrt)
   useEffect(() => {
-    if (phase !== 'story' || !audioManager.isUnlocked()) return;
+    if (phase !== 'story') {
+      audioManager.stopTrack(300);
+      return;
+    }
+    if (!audioManager.isUnlocked()) return;
     audioManager.playTrack(currentSlide.audioTrack);
-  }, [phase, currentSlide.audioTrack]);
+  }, [phase, slideId, currentSlide.audioTrack]);
 
   const handleUnlockAndStart = async () => {
     setIntroCompleted(true);
@@ -263,13 +278,28 @@ export function App() {
                 />
               ) : slideId === 10 ? (
                 <Slide10Trips
-                  initialStage={enteredFromAhead ? 'overview' : 'intro'}
+                  initialStage={
+                    enteredFromAhead || tripsCompleted ? 'overview' : 'intro'
+                  }
+                  initialUnlockedIds={unlockedTripIds}
+                  onStopUnlocked={(id) =>
+                    setUnlockedTripIds((prev) =>
+                      prev.includes(id) ? prev : [...prev, id]
+                    )
+                  }
+                  onComplete={() => setTripsCompleted(true)}
                   onNext={goNext}
                   onPrev={goPrev}
                 />
               ) : slideId === 11 ? (
                 <Slide11BoosterPacks
                   initialCompleted={enteredFromAhead}
+                  initialOpenedIds={openedBoosterPacks}
+                  onPackOpened={(id) =>
+                    setOpenedBoosterPacks((prev) =>
+                      prev.includes(id) ? prev : [...prev, id]
+                    )
+                  }
                   onNext={goNext}
                   onPrev={goPrev}
                 />
