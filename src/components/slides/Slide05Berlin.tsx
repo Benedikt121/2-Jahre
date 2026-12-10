@@ -261,7 +261,7 @@ export function Slide05Berlin({ onNext, onPrev }: Slide05BerlinProps) {
     event.stopPropagation();
     if (ticketTorn) return;
     setTicketTorn(true);
-    audioManager.playSfx('packRip', 0.5);
+    audioManager.playSfx('ticketRip', 0.65);
   };
 
   const topIndex = order[0] ?? 0;

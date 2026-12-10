@@ -6,7 +6,7 @@ export type AudioTrackId =
   | 'chapter5'
   | 'chapter6';
 
-export type SfxId = 'discordJoin' | 'packRip' | 'vinylCrackle';
+export type SfxId = 'discordJoin' | 'packRip' | 'ticketRip' | 'vinylCrackle';
 
 export interface AudioTrackConfig {
   id: AudioTrackId;
@@ -98,6 +98,7 @@ export const STORY_CONFIG = {
   sfx: {
     discordJoin: '/assets/audio/sfx-discord-join.mp3',
     packRip: '/assets/audio/sfx-pack-rip.mp3',
+    ticketRip: '/assets/audio/sfx-ticket-rip.mp3',
     vinylCrackle: '/assets/audio/sfx-vinyl-crackle.mp3',
   } satisfies Record<SfxId, string>,
 
