@@ -11,6 +11,7 @@ import { PinScreen } from './components/slides/PinScreen';
 import { Slide01Intro } from './components/slides/Slide01Intro';
 import { Slide02Overview } from './components/slides/Slide02Overview';
 import { Slide03OnlineBegin } from './components/slides/Slide03OnlineBegin';
+import { Slide04Minecraft } from './components/slides/Slide04Minecraft';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -36,6 +37,7 @@ export function App() {
   const [discordCallSeconds, setDiscordCallSeconds] = useState<number>(
     STORY_CONFIG.onlineBegin.discord.initialCallSeconds
   );
+  const hasFastForwardedCallRef = useRef<boolean>(false);
   const prevSlideIdRef = useRef<number>(slideId);
   const [slide3InitialPhase, setSlide3InitialPhase] = useState<1 | 2>(1);
 
@@ -47,14 +49,41 @@ export function App() {
   }, [phase, slideId, introCompleted]);
 
   // Beim Zurückkehren von Slide 4 -> Slide 3 direkt in Phase 2 (Twitch + Discord) starten
+  // Auf Slide 4: Call-Timer symbolisch für die langen Nächte sanft von 00:14:xx auf 05:47:xx hochrasen lassen
   useEffect(() => {
+    let rafId = 0;
+
     if (slideId === 3 && prevSlideIdRef.current > 3) {
       setSlide3InitialPhase(2);
       setDiscordCallActive(true);
     } else if (slideId === 3 && prevSlideIdRef.current < 3) {
       setSlide3InitialPhase(1);
+    } else if (slideId === 4) {
+      setDiscordCallActive(true);
+      const target = STORY_CONFIG.onlineBegin.discord.minecraftTargetCallSeconds;
+      if (!hasFastForwardedCallRef.current && discordCallSeconds < target) {
+        hasFastForwardedCallRef.current = true;
+        const startVal = discordCallSeconds;
+        const durationMs = 2400;
+        const startTs = performance.now();
+        const step = (now: number) => {
+          const p = Math.min(1, (now - startTs) / durationMs);
+          // Ease-in-out für natürliches Zeitraffer-Gefühl
+          const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          setDiscordCallSeconds(Math.round(startVal + (target - startVal) * eased));
+          if (p < 1) {
+            rafId = window.requestAnimationFrame(step);
+          }
+        };
+        rafId = window.requestAnimationFrame(step);
+      }
     }
     prevSlideIdRef.current = slideId;
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slideId]);
 
   // Durchlaufender Discord-Call-Timer (läuft nahtlos von Slide 3 Phase 2 in Slide 4 weiter)
@@ -141,6 +170,13 @@ export function App() {
                   initialPhase={slide3InitialPhase}
                   callSeconds={discordCallSeconds}
                   onDiscordEnter={() => setDiscordCallActive(true)}
+                  onNext={goNext}
+                  onPrev={goPrev}
+                />
+              ) : slideId === 4 ? (
+                <Slide04Minecraft
+                  callSeconds={discordCallSeconds}
+                  gyroSourceRef={containerRef}
                   onNext={goNext}
                   onPrev={goPrev}
                 />

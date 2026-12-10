@@ -58,6 +58,11 @@ body,
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+/* Minecraft-Nametag Pixel-Schrift */
+.font-pixel {
+  font-family: "Silkscreen", ui-monospace, SFMono-Regular, monospace;
+}
+
 /* Tabular Numerals gegen Layout-Zittern bei Live-Countern */
 .tabular-nums {
   font-variant-numeric: tabular-nums;

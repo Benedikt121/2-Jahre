@@ -126,13 +126,31 @@ export const STORY_CONFIG = {
     ],
     discord: {
       channelLabel: 'Pleb | TALK1',
-      /** Symbolischer Late-Night-Start: 03:42:10 */
-      initialCallSeconds: 3 * 3600 + 42 * 60 + 10,
+      /** Startzeit auf Slide 3 (00:14:20); rast auf Slide 4 symbolisch auf 05:47:12 hoch */
+      initialCallSeconds: 14 * 60 + 20,
+      minecraftTargetCallSeconds: 5 * 3600 + 47 * 60 + 12,
       users: [
         { id: 'bene', name: 'Bene', avatar: 'images/discord-bene.png' },
         { id: 'tati', name: 'Tatollini', avatar: 'images/discord-tati.png' },
       ],
     },
+  },
+
+  /** Daten für Slide 4 (Lange Minecraft-Nächte) */
+  minecraft: {
+    title: 'Über lange Minecraft-Nächte...',
+    skins: {
+      bene: 'images/skin_Bene.png',
+      tati: 'images/Skin_Tati.png',
+    },
+    chickenNames: [
+      'Rapper',
+      'Kein Rapper',
+      'Pashanim',
+      'Magentarot',
+      'Ski Akku',
+      'Tarot',
+    ],
   },
 
   /** Slide-Metadaten (1–14) laut Storyboard */
@@ -176,8 +194,8 @@ export const STORY_CONFIG = {
       subtitle: 'Skins, Huhn-Nametag & laufender Call',
       interactive: false,
       audioTrack: 'chapter2',
-      gradient: ['#1e293b', '#0f172a'],
-      sampleAssetPath: 'images/minecraft-scene.webp',
+      gradient: ['#1e3a8a', '#0f172a', '#7c2d12'],
+      sampleAssetPath: 'images/skin_Bene.png',
     },
     {
       id: 5,
