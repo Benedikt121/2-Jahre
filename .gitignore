@@ -6,5 +6,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
+*.p8
 Planung/audio-raw-backup/
 Planung/videos-raw-backup/

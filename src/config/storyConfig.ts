@@ -48,6 +48,23 @@ export interface ConcertNoteGroup {
   items: readonly ConcertNoteItem[];
 }
 
+export interface TripStopConfig {
+  id: 'strassburg' | 'hamburg' | 'rom';
+  name: string;
+  country: string;
+  date: string;
+  occasion: string;
+  note: string;
+  transport: 'bus' | 'train' | 'plane';
+  /** Reale GPS-Koordinaten für Apple MapKit JS */
+  lat: number;
+  lon: number;
+  /** SVG-Fallback-Koordinaten (ViewBox 0 0 1280 2048) */
+  x: number;
+  y: number;
+  photos: readonly string[];
+}
+
 export const STORY_CONFIG = {
   /** Referenz-Startdatum: 13.12.2024, 00:00 Uhr CET */
   anniversaryStartIso: '2024-12-13T00:00:00+01:00',
@@ -445,6 +462,100 @@ export const STORY_CONFIG = {
     ] satisfies readonly ConcertNoteGroup[],
   },
 
+  /** Daten für Slide 10 (Unsere Reisen – Apple-Karten-Stil, exakte Mercator-Koordinaten auf 1280×2048) */
+  trips: {
+    title: 'Unsere Reisen',
+    home: {
+      name: 'Stuttgart',
+      lat: 48.7758,
+      lon: 9.1829,
+      x: 580,
+      y: 788,
+    },
+    stops: [
+      {
+        id: 'strassburg',
+        name: 'Straßburg',
+        country: 'Frankreich',
+        date: '14.07.25',
+        occasion: '6 Monate Jubiläum',
+        note: 'Erster Kurztrip/Städtetrip zusammen',
+        transport: 'bus',
+        lat: 48.5734,
+        lon: 7.7521,
+        x: 450,
+        y: 816,
+        photos: [
+          'images/reise-strassburg-01.jpeg',
+          'images/reise-strassburg-02.jpeg',
+          'images/reise-strassburg-03.jpeg',
+          'images/reise-strassburg-04.jpeg',
+          'images/reise-strassburg-05.jpeg',
+          'images/reise-strassburg-06.jpeg',
+          'images/reise-strassburg-07.jpeg',
+          'images/reise-strassburg-08.jpeg',
+          'images/reise-strassburg-09.jpeg',
+        ],
+      },
+      {
+        id: 'hamburg',
+        name: 'Hamburg',
+        country: 'Deutschland',
+        date: '12.–14.12.25',
+        occasion: '1-jähriges Jubiläum',
+        note: 'Zum 1-jährigen Jubiläum in den Norden',
+        transport: 'train',
+        lat: 53.5511,
+        lon: 9.9937,
+        x: 654,
+        y: 94,
+        photos: [
+          'images/reise-hamburg-01.jpeg',
+          'images/reise-hamburg-02.jpeg',
+          'images/reise-hamburg-03.jpeg',
+          'images/reise-hamburg-04.jpeg',
+          'images/reise-hamburg-05.jpeg',
+          'images/reise-hamburg-06.jpeg',
+          'images/reise-hamburg-07.jpeg',
+        ],
+      },
+      {
+        id: 'rom',
+        name: 'Rom',
+        country: 'Italien',
+        date: '18.–22.08.26',
+        occasion: 'Erster großer Urlaub',
+        note: 'Erster großer Urlaub gemeinsam, ich freue mich schon so auf mehr',
+        transport: 'plane',
+        lat: 41.9028,
+        lon: 12.4964,
+        x: 881,
+        y: 1680,
+        photos: [
+          'images/reise-rom-01.jpeg',
+          'images/reise-rom-02.jpeg',
+          'images/reise-rom-03.jpeg',
+          'images/reise-rom-04.jpeg',
+          'images/reise-rom-05.jpeg',
+          'images/reise-rom-06.jpeg',
+          'images/reise-rom-07.jpeg',
+          'images/reise-rom-08.jpeg',
+          'images/reise-rom-09.jpeg',
+          'images/reise-rom-10.jpeg',
+          'images/reise-rom-11.jpeg',
+          'images/reise-rom-12.jpeg',
+          'images/reise-rom-13.jpeg',
+          'images/reise-rom-14.jpeg',
+          'images/reise-rom-15.jpeg',
+          'images/reise-rom-16.jpeg',
+          'images/reise-rom-17.jpeg',
+          'images/reise-rom-18.jpeg',
+          'images/reise-rom-19.jpeg',
+        ],
+      },
+    ] satisfies readonly TripStopConfig[],
+  },
+
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [
     {
@@ -550,8 +661,8 @@ export const STORY_CONFIG = {
       subtitle: 'Straßburg, Hamburg & Rom auf der Karte',
       interactive: true,
       audioTrack: 'chapter5',
-      gradient: ['#0c4a6e', '#155e75'],
-      sampleAssetPath: 'images/rom-01.webp',
+      gradient: ['#08131f', '#0c233a', '#0a84ff'],
+      sampleAssetPath: 'images/reise-rom-01.jpeg',
     },
     {
       id: 11,
