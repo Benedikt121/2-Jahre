@@ -4,7 +4,11 @@ import { Howl } from 'howler';
 import { ArrowRight } from 'lucide-react';
 import { STORY_CONFIG, type VinylTrackConfig } from '../../config/storyConfig';
 import { audioManager } from '../../services/audioManager';
-import { TurntableScene3D } from '../ui/TurntableScene3D';
+import {
+  TurntableScene3D,
+  areTurntableModelsLoaded,
+  preloadTurntableModels,
+} from '../ui/TurntableScene3D';
 
 interface Slide12TurntableProps {
   initialSkipIntro?: boolean;
@@ -38,6 +42,9 @@ export function Slide12Turntable({
   const tracks: readonly VinylTrackConfig[] = STORY_CONFIG.turntable.tracks;
 
   const [showIntro, setShowIntro] = useState<boolean>(() => !initialSkipIntro);
+  const [modelsReady, setModelsReady] = useState<boolean>(() =>
+    areTurntableModelsLoaded()
+  );
   const [activeTrack, setActiveTrack] = useState<VinylTrackConfig | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [hasPlayedAny, setHasPlayedAny] = useState<boolean>(false);
@@ -58,6 +65,17 @@ export function Slide12Turntable({
       howlRef.current = null;
     }
   };
+
+  // Modelle schon während der Übergangsslide vorladen; Weiterklicken erst nach vollständigem Laden erlauben
+  useEffect(() => {
+    let active = true;
+    void preloadTurntableModels().then(() => {
+      if (active) setModelsReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Sauber aufräumen beim Verlassen der Slide + bei App-Wechsel (iOS visibilitychange) pausieren
   useEffect(() => {
@@ -158,8 +176,13 @@ export function Slide12Turntable({
         <button
           type="button"
           aria-label="Plattenspieler öffnen"
-          onClick={() => setShowIntro(false)}
-          className="absolute inset-y-0 right-0 z-30 w-[70%] cursor-pointer bg-transparent focus:outline-none"
+          disabled={!modelsReady}
+          onClick={() => {
+            if (modelsReady) setShowIntro(false);
+          }}
+          className={`absolute inset-y-0 right-0 z-30 w-[70%] bg-transparent focus:outline-none ${
+            modelsReady ? 'cursor-pointer' : 'cursor-wait'
+          }`}
         />
 
         <div className="pointer-events-none relative z-10 flex max-w-[330px] flex-col items-center">
@@ -337,7 +360,7 @@ export function Slide12Turntable({
       >
         <div
           onClick={(e) => e.stopPropagation()}
-          className="relative h-[270px] w-full max-w-[390px] sm:h-[310px]"
+          className="relative h-[320px] w-full max-w-[390px] sm:h-[350px]"
         >
           <TurntableScene3D
             coverSrc={activeTrack?.cover ?? null}

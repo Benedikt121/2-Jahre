@@ -1,5 +1,58 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+const TURNTABLE_MODEL_URLS = {
+  chassis: '/assets/models/turntable-chassis.glb',
+  platter: '/assets/models/turntable-platter.glb',
+  tonearm: '/assets/models/turntable-tonearm.glb',
+  lid: '/assets/models/turntable-lid.glb',
+} as const;
+
+const sharedGltfLoader = new GLTFLoader();
+const glbPromiseCache = new Map<string, Promise<THREE.Group>>();
+
+function loadCachedGlb(url: string): Promise<THREE.Group> {
+  const existing = glbPromiseCache.get(url);
+  if (existing) return existing;
+
+  const promise = new Promise<THREE.Group>((resolve, reject) => {
+    sharedGltfLoader.load(
+      url,
+      (gltf) => resolve(gltf.scene),
+      undefined,
+      (err) => {
+        glbPromiseCache.delete(url);
+        reject(err);
+      }
+    );
+  });
+  glbPromiseCache.set(url, promise);
+  return promise;
+}
+
+let modelsLoadedFlag = false;
+let preloadAllPromise: Promise<void> | null = null;
+
+export function areTurntableModelsLoaded(): boolean {
+  return modelsLoadedFlag;
+}
+
+/**
+ * Lädt und parst alle 4 Sculta-GLB-Baugruppen vorab im Hintergrund in den Speicher,
+ * damit Slide 12 auf dem iPhone ohne Lade-Ruckler sofort startet.
+ */
+export function preloadTurntableModels(): Promise<void> {
+  if (modelsLoadedFlag) return Promise.resolve();
+  if (!preloadAllPromise) {
+    preloadAllPromise = Promise.allSettled(
+      Object.values(TURNTABLE_MODEL_URLS).map((url) => loadCachedGlb(url))
+    ).then(() => {
+      modelsLoadedFlag = true;
+    });
+  }
+  return preloadAllPromise;
+}
 
 interface TurntableScene3DProps {
   /** Relativer Cover-Pfad (z. B. 'images/vinyl-01-btw.jpg') oder null wenn leer */
@@ -10,42 +63,6 @@ interface TurntableScene3DProps {
   accentHex?: string;
   gyroSourceRef?: React.RefObject<HTMLElement | null>;
   onTogglePlay: () => void;
-}
-
-/** Erzeugt eine realistische warme Walnuss-Holzmaserung als CanvasTexture */
-function createWalnutTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
-  const ctx = canvas.getContext('2d')!;
-
-  const grad = ctx.createLinearGradient(0, 0, 512, 512);
-  grad.addColorStop(0, '#6a4024');
-  grad.addColorStop(0.5, '#4e2d18');
-  grad.addColorStop(1, '#3b2111');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 512, 512);
-
-  // Feine organische Holzmaserungs-Streifen
-  for (let i = 0; i < 140; i++) {
-    const y = (i / 140) * 512;
-    ctx.strokeStyle =
-      i % 3 === 0 ? 'rgba(28,14,6,0.28)' : 'rgba(138,88,52,0.16)';
-    ctx.lineWidth = 1 + (i % 4) * 0.7;
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    for (let x = 0; x <= 512; x += 64) {
-      const wave = Math.sin((x / 512) * Math.PI * 2 + i * 0.45) * 3.5;
-      ctx.lineTo(x, y + wave);
-    }
-    ctx.stroke();
-  }
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  return tex;
 }
 
 /** Erzeugt eine realistische konzentrische Vinyl-Rillen-Textur */
@@ -61,27 +78,25 @@ function createVinylGrooveTexture(): THREE.CanvasTexture {
   ctx.fillStyle = '#0e0e11';
   ctx.fillRect(0, 0, size, size);
 
-  // Konzentrische feine Rillen + subtile Track-Pausen-Ringe
   for (let r = 82; r < 248; r += 2) {
     const isTrackGap = r === 136 || r === 188 || r === 226;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.strokeStyle = isTrackGap
-      ? 'rgba(255,255,255,0.12)'
+      ? 'rgba(255,255,255,0.14)'
       : r % 4 === 0
-        ? 'rgba(255,255,255,0.065)'
+        ? 'rgba(255,255,255,0.075)'
         : 'rgba(0,0,0,0.45)';
     ctx.lineWidth = isTrackGap ? 1.4 : 0.85;
     ctx.stroke();
   }
 
-  // Diagonaler seidiger Vinyl-Lichtreflex (realistischer Anisotropie-Glanz)
   const cone = ctx.createConicGradient(0.45, cx, cy);
   cone.addColorStop(0, 'rgba(255,255,255,0)');
-  cone.addColorStop(0.08, 'rgba(255,255,255,0.16)');
+  cone.addColorStop(0.08, 'rgba(255,255,255,0.20)');
   cone.addColorStop(0.16, 'rgba(255,255,255,0)');
   cone.addColorStop(0.5, 'rgba(255,255,255,0)');
-  cone.addColorStop(0.58, 'rgba(255,255,255,0.14)');
+  cone.addColorStop(0.58, 'rgba(255,255,255,0.16)');
   cone.addColorStop(0.66, 'rgba(255,255,255,0)');
   cone.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = cone;
@@ -95,10 +110,10 @@ function createVinylGrooveTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Hochwertiger 3D-Vintage-Plattenspieler (Three.js) für Slide 12:
- * - Warmes Walnuss-Holzgehäuse, gebürstete Alu-Deckplatte & gedrehter Metall-Plattenteller
- * - Echte 3D-Schallplatte mit Rillen-Textur & rundem Album-Cover in der Mitte
- * - Schwenkender & absenkbarer S-förmiger Metall-Tonarm mit Gegengewicht & Headshell
+ * Hochdetaillierter 3D-Plattenspieler (Technics SL-1200MK2 Stil) aus Sculta-GLB-Modellen:
+ * - 4 präzise gelagerte Sculta-Baugruppen (Chassis, Strobe-Plattenteller, S-Tonarm, Acryl-Deckel)
+ * - Deckel öffnet sich beim Einblenden der Slide sanft um die hinteren Scharniere (~56°)
+ * - Dynamische 3D-Schallplatte mit echtem Album-Cover, drehendem Teller & schwenkendem Tonarm
  * - Gyroskop-/Maus-Kamera-Parallax über --rx / --ry ohne React-Re-Renders
  */
 export function TurntableScene3D({
@@ -118,370 +133,338 @@ export function TurntableScene3D({
   const vinylDropTsRef = useRef<number>(0);
   const labelMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
   const vinylGroupRef = useRef<THREE.Group | null>(null);
-  const rimLightRef = useRef<THREE.PointLight | null>(null);
-  const textureLoaderRef = useRef<THREE.TextureLoader | null>(null);
-  const currentCoverTexRef = useRef<THREE.Texture | null>(null);
+  const accentLightRef = useRef<THREE.PointLight | null>(null);
+  const texLoaderRef = useRef<THREE.TextureLoader | null>(null);
+  const activeCoverTexRef = useRef<THREE.Texture | null>(null);
 
-  // Album-Cover auf das Vinyl-Label laden + sanfte Drop-In-Animation auslösen
+  // Album-Cover auf das runde Vinyl-Label laden & beim Wechsel sanften Drop-In auslösen
   useEffect(() => {
-    const loader = textureLoaderRef.current;
-    const labelMat = labelMatRef.current;
     const vinylGroup = vinylGroupRef.current;
+    const labelMat = labelMatRef.current;
+    if (!vinylGroup || !labelMat) return;
 
     if (!coverSrc) {
-      if (vinylGroup) vinylGroup.visible = false;
+      vinylGroup.visible = false;
       return;
     }
 
-    if (vinylGroup) {
-      vinylGroup.visible = true;
-      vinylDropTsRef.current = performance.now();
+    vinylGroup.visible = true;
+    vinylDropTsRef.current = performance.now();
+
+    if (!texLoaderRef.current) {
+      texLoaderRef.current = new THREE.TextureLoader();
     }
 
-    if (!loader || !labelMat) return;
-
-    const tex = loader.load(`/assets/${coverSrc}`, () => {
+    let cancelled = false;
+    texLoaderRef.current.load(`/assets/${coverSrc}`, (tex) => {
+      if (cancelled) {
+        tex.dispose();
+        return;
+      }
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      if (activeCoverTexRef.current) {
+        activeCoverTexRef.current.dispose();
+      }
+      activeCoverTexRef.current = tex;
+      labelMat.map = tex;
+      labelMat.color.set('#ffffff');
       labelMat.needsUpdate = true;
     });
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.center.set(0.5, 0.5);
 
-    if (currentCoverTexRef.current) {
-      currentCoverTexRef.current.dispose();
-    }
-    currentCoverTexRef.current = tex;
-    labelMat.map = tex;
-    labelMat.color.setHex(0xffffff);
-    labelMat.needsUpdate = true;
+    return () => {
+      cancelled = true;
+    };
   }, [coverSrc]);
 
-  // Dezentes Studio-Rim-Licht an Cover-Farbe anpassen
+  // Dezentes Studio-Rim-Licht an die Cover-Farbe anpassen
   useEffect(() => {
-    if (rimLightRef.current) {
-      rimLightRef.current.color.set(accentHex);
+    if (accentLightRef.current) {
+      accentLightRef.current.color.set(accentHex);
     }
   }, [accentHex]);
 
-  // Three.js Szene einmalig aufbauen
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
     const scene = new THREE.Scene();
-    const width = container.clientWidth || 350;
-    const height = container.clientHeight || 290;
+    const width = Math.max(260, container.clientWidth);
+    const height = Math.max(220, container.clientHeight);
 
-    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 50);
-    camera.position.set(0.15, 4.35, 4.85);
-    camera.lookAt(0, 0.08, 0.12);
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 60);
+    // Filmischer 3/4-Blick mit sauberem Abstand, damit geöffneter Acryl-Deckel & Füße komplett im Bild sind
+    const baseCamPos = new THREE.Vector3(0.42, 4.05, 8.15);
+    const lookTarget = new THREE.Vector3(0, 0.98, -0.25);
+    camera.position.copy(baseCamPos);
+    camera.lookAt(lookTarget);
 
     const renderer = new THREE.WebGLRenderer({
-      alpha: true,
       antialias: true,
-      powerPreference: 'low-power',
+      alpha: true,
+      powerPreference: 'high-performance',
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.22;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    // 3-Punkt-Studio-Beleuchtung
-    const ambient = new THREE.AmbientLight(0xf6efe6, 0.72);
-    scene.add(ambient);
+    // === WARMES STUDIO- & FENSTERLICHT (passend zur Foto-Referenz) ===
+    const hemiLight = new THREE.HemisphereLight(0xfff4e6, 0x26202a, 1.35);
+    scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.85);
-    keyLight.position.set(-3.5, 6.5, 4.2);
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.35);
+    keyLight.position.set(4.8, 7.2, 5.0);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xcbd5e1, 0.65);
-    fillLight.position.set(4.5, 3.2, 2.5);
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.95);
+    fillLight.position.set(-5.2, 4.2, 3.2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.PointLight(accentHex, 2.2, 12, 1.5);
-    rimLight.position.set(-2.4, 2.2, -2.6);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    rimLight.position.set(-1.5, 5.5, -5.0);
     scene.add(rimLight);
-    rimLightRef.current = rimLight;
 
-    const turntableRoot = new THREE.Group();
-    scene.add(turntableRoot);
+    const accentLight = new THREE.PointLight(accentHex, 2.4, 10, 1.4);
+    accentLight.position.set(-1.8, 1.9, 2.4);
+    scene.add(accentLight);
+    accentLightRef.current = accentLight;
 
-    const walnutTex = createWalnutTexture();
+    // === ROOT-GRUPPE (Skaliert Sculta-Meter × 10 → ~4.52 × 3.52 Three.js-Einheiten) ===
+    const rootGroup = new THREE.Group();
+    rootGroup.scale.setScalar(10);
+    rootGroup.position.set(0, -0.58, 0.15);
+    rootGroup.rotation.y = -0.06;
+    scene.add(rootGroup);
+
+    // Exakte Pivot-Gruppen aus unseren Sculta-Koordinaten (mm → m, Z-up → Y-up)
+    const chassisGroup = new THREE.Group();
+    rootGroup.add(chassisGroup);
+
+    const platterPivot = new THREE.Group();
+    platterPivot.position.set(-0.044, 0.074, 0.004);
+    rootGroup.add(platterPivot);
+
+    const tonearmPivot = new THREE.Group();
+    tonearmPivot.position.set(0.152, 0.108, -0.076);
+    tonearmPivot.rotation.y = 0.28; // Startet geparkt auf der Stütze
+    tonearmPivot.rotation.x = 0.05;
+    rootGroup.add(tonearmPivot);
+
+    const lidPivot = new THREE.Group();
+    lidPivot.position.set(0, 0.082, -0.172);
+    lidPivot.rotation.x = 0; // Startet geschlossen → öffnet sich weich beim Slide-Eintritt!
+    rootGroup.add(lidPivot);
+
+    // === DYNAMISCHE 3D-SCHALLPLATTE + ALBUM-COVER (dreht auf dem Sculta-Plattenteller) ===
     const grooveTex = createVinylGrooveTexture();
-    const loader = new THREE.TextureLoader();
-    textureLoaderRef.current = loader;
-
-    // 1. WALNUSS-HOLZ-GEHÄUSE (Plinth)
-    const plinthGeo = new THREE.BoxGeometry(3.7, 0.42, 2.95);
-    const plinthMat = new THREE.MeshStandardMaterial({
-      map: walnutTex,
-      roughness: 0.48,
-      metalness: 0.06,
-    });
-    const plinth = new THREE.Mesh(plinthGeo, plinthMat);
-    plinth.position.y = -0.1;
-    turntableRoot.add(plinth);
-
-    // 4 Gummi-/Messing-Füße unter dem Gehäuse
-    const footGeo = new THREE.CylinderGeometry(0.16, 0.14, 0.14, 20);
-    const footMat = new THREE.MeshStandardMaterial({
-      color: 0x18181b,
-      roughness: 0.7,
-      metalness: 0.2,
-    });
-    for (const [fx, fz] of [
-      [-1.52, -1.15],
-      [1.52, -1.15],
-      [-1.52, 1.15],
-      [1.52, 1.15],
-    ] as const) {
-      const foot = new THREE.Mesh(footGeo, footMat);
-      foot.position.set(fx, -0.36, fz);
-      turntableRoot.add(foot);
-    }
-
-    // 2. GEBÜRSTETE DUNKLE METALL-DECKPLATTE
-    const deckGeo = new THREE.BoxGeometry(3.42, 0.06, 2.68);
-    const deckMat = new THREE.MeshStandardMaterial({
-      color: 0x1e1f24,
-      roughness: 0.36,
-      metalness: 0.62,
-    });
-    const deck = new THREE.Mesh(deckGeo, deckMat);
-    deck.position.y = 0.12;
-    turntableRoot.add(deck);
-
-    // 3. GEDREHTER ALUMINIUM-PLATTENTELLER (links-zentriert)
-    const platterX = -0.34;
-    const platterZ = 0.03;
-
-    const aluMat = new THREE.MeshStandardMaterial({
-      color: 0xd4d4d8,
-      roughness: 0.24,
-      metalness: 0.85,
-    });
-    const platterGeo = new THREE.CylinderGeometry(1.18, 1.22, 0.12, 64);
-    const platter = new THREE.Mesh(platterGeo, aluMat);
-    platter.position.set(platterX, 0.21, platterZ);
-    turntableRoot.add(platter);
-
-    // Schwarze Filz-/Gummi-Auflage auf dem Teller
-    const matGeo = new THREE.CylinderGeometry(1.13, 1.13, 0.02, 64);
-    const matMaterial = new THREE.MeshStandardMaterial({
-      color: 0x121215,
-      roughness: 0.85,
-      metalness: 0.05,
-    });
-    const platterMat = new THREE.Mesh(matGeo, matMaterial);
-    platterMat.position.set(platterX, 0.275, platterZ);
-    turntableRoot.add(platterMat);
-
-    // Chrom-Mittelspindel
-    const spindleGeo = new THREE.CylinderGeometry(0.032, 0.036, 0.16, 20);
-    const spindle = new THREE.Mesh(spindleGeo, aluMat);
-    spindle.position.set(platterX, 0.34, platterZ);
-    turntableRoot.add(spindle);
-
-    // 4. 3D-SCHALLPLATTE (Vinyl + rundes Album-Cover-Label)
     const vinylGroup = new THREE.Group();
-    vinylGroup.position.set(platterX, 0.3, platterZ);
+    vinylGroup.position.y = 0.0268;
     vinylGroup.visible = Boolean(coverSrc);
-    turntableRoot.add(vinylGroup);
+    platterPivot.add(vinylGroup);
     vinylGroupRef.current = vinylGroup;
 
-    const vinylSideMat = new THREE.MeshStandardMaterial({
-      color: 0x0b0b0e,
-      roughness: 0.3,
-      metalness: 0.2,
-    });
-    const vinylTopMat = new THREE.MeshStandardMaterial({
-      map: grooveTex,
-      roughness: 0.22,
-      metalness: 0.35,
-    });
-    const vinylGeo = new THREE.CylinderGeometry(1.12, 1.12, 0.024, 64);
-    const vinylMesh = new THREE.Mesh(vinylGeo, [
-      vinylSideMat,
-      vinylTopMat,
-      vinylSideMat,
-    ]);
-    vinylGroup.add(vinylMesh);
+    const vinylDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.146, 0.146, 0.0022, 64),
+      new THREE.MeshStandardMaterial({
+        map: grooveTex,
+        roughness: 0.24,
+        metalness: 0.42,
+      })
+    );
+    vinylDisc.castShadow = true;
+    vinylDisc.receiveShadow = true;
+    vinylGroup.add(vinylDisc);
 
-    // Rundes Album-Cover-Label in der Mitte der Vinyl
-    const labelGeo = new THREE.CircleGeometry(0.41, 48);
     const labelMat = new THREE.MeshStandardMaterial({
-      color: 0x27272a,
-      roughness: 0.55,
+      color: 0xe5e5e5,
+      roughness: 0.42,
       metalness: 0.05,
     });
     labelMatRef.current = labelMat;
-    const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+    const labelMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(0.052, 48),
+      labelMat
+    );
     labelMesh.rotation.x = -Math.PI / 2;
-    labelMesh.position.y = 0.0135;
+    labelMesh.position.y = 0.0014;
     vinylGroup.add(labelMesh);
 
-    // Falls coverSrc beim Mount schon gesetzt ist, sofort laden
+    // Falls coverSrc bereits beim Mount gesetzt ist, direkt laden
     if (coverSrc) {
-      const tex = loader.load(`/assets/${coverSrc}`, () => {
+      if (!texLoaderRef.current) {
+        texLoaderRef.current = new THREE.TextureLoader();
+      }
+      texLoaderRef.current.load(`/assets/${coverSrc}`, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        activeCoverTexRef.current = tex;
+        labelMat.map = tex;
+        labelMat.color.set('#ffffff');
         labelMat.needsUpdate = true;
       });
-      tex.colorSpace = THREE.SRGBColorSpace;
-      currentCoverTexRef.current = tex;
-      labelMat.map = tex;
-      labelMat.color.setHex(0xffffff);
     }
 
-    // 5. SCHWENKENDER & ABSENKBARER 3D-METALL-TONARM (rechts hinten verankert)
-    const armBaseX = 1.24;
-    const armBaseZ = -0.82;
+    // === 4 SCULTA-GLB-BAUGRUPPEN AUS DEM PRELOAD-CACHE LADEN ===
+    let disposed = false;
 
-    const darkMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x27272a,
-      roughness: 0.35,
-      metalness: 0.78,
-    });
-
-    // Tonarm-Sockel
-    const baseOuter = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.26, 0.28, 0.08, 32),
-      darkMetalMat
-    );
-    baseOuter.position.set(armBaseX, 0.19, armBaseZ);
-    turntableRoot.add(baseOuter);
-
-    const baseCollar = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.14, 0.16, 0.18, 28),
-      aluMat
-    );
-    baseCollar.position.set(armBaseX, 0.28, armBaseZ);
-    turntableRoot.add(baseCollar);
-
-    // Tonarm-Ablage-Stütze (vorne rechts)
-    const restPost = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.025, 0.025, 0.22, 12),
-      darkMetalMat
-    );
-    restPost.position.set(1.24, 0.25, 0.05);
-    turntableRoot.add(restPost);
-
-    // Dreh-Pivot (Y-Rotation = Schwenk über die Platte)
-    const armYawPivot = new THREE.Group();
-    armYawPivot.position.set(armBaseX, 0.38, armBaseZ);
-    turntableRoot.add(armYawPivot);
-
-    // Hebe-Pivot (X-Rotation = Nadel heben/senken)
-    const armLiftPivot = new THREE.Group();
-    armYawPivot.add(armLiftPivot);
-
-    // Gegengewicht hinten
-    const counterweight = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.085, 0.085, 0.18, 24),
-      aluMat
-    );
-    counterweight.rotation.x = Math.PI / 2;
-    counterweight.position.set(0, 0, -0.26);
-    armLiftPivot.add(counterweight);
-
-    // S-förmiges Metall-Tonarmrohr (TubeGeometry entlang 3D-Kurve)
-    const armCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0, -0.2),
-      new THREE.Vector3(0, 0, 0.45),
-      new THREE.Vector3(0.05, 0, 1.05),
-      new THREE.Vector3(-0.08, -0.02, 1.56),
-    ]);
-    const armTubeGeo = new THREE.TubeGeometry(armCurve, 28, 0.024, 12, false);
-    const armTube = new THREE.Mesh(armTubeGeo, aluMat);
-    armLiftPivot.add(armTube);
-
-    // Headshell & Tonabnehmer vorne
-    const headshell = new THREE.Mesh(
-      new THREE.BoxGeometry(0.11, 0.055, 0.22),
-      darkMetalMat
-    );
-    headshell.position.set(-0.12, -0.03, 1.66);
-    headshell.rotation.y = -0.32;
-    armLiftPivot.add(headshell);
-
-    const cartridge = new THREE.Mesh(
-      new THREE.BoxGeometry(0.06, 0.055, 0.1),
-      new THREE.MeshStandardMaterial({
-        color: 0xd97706,
-        roughness: 0.35,
-        metalness: 0.4,
-      })
-    );
-    cartridge.position.set(-0.13, -0.065, 1.68);
-    cartridge.rotation.y = -0.32;
-    armLiftPivot.add(cartridge);
-
-    // Animations-Loop (60 fps GPU)
-    let rafId = 0;
-    let lastTs = performance.now();
-    let curYaw = 0;
-    let curLift = -0.08;
-    let spinSpeed = 0;
-
-    const handleResize = () => {
-      if (!container) return;
-      const w = container.clientWidth || 350;
-      const h = container.clientHeight || 290;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+    const enableShadows = (obj: THREE.Object3D, cast = true, receive = true) => {
+      obj.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          const mesh = child as THREE.Mesh;
+          mesh.castShadow = cast;
+          mesh.receiveShadow = receive;
+        }
+      });
     };
-    window.addEventListener('resize', handleResize);
+
+    void loadCachedGlb(TURNTABLE_MODEL_URLS.chassis)
+      .then((sceneObj) => {
+        if (disposed) return;
+        const clone = sceneObj.clone(true);
+        enableShadows(clone, true, true);
+        chassisGroup.add(clone);
+      })
+      .catch(() => {});
+
+    void loadCachedGlb(TURNTABLE_MODEL_URLS.platter)
+      .then((sceneObj) => {
+        if (disposed) return;
+        const clone = sceneObj.clone(true);
+        enableShadows(clone, true, true);
+        platterPivot.add(clone);
+      })
+      .catch(() => {});
+
+    void loadCachedGlb(TURNTABLE_MODEL_URLS.tonearm)
+      .then((sceneObj) => {
+        if (disposed) return;
+        const clone = sceneObj.clone(true);
+        enableShadows(clone, true, true);
+        tonearmPivot.add(clone);
+      })
+      .catch(() => {});
+
+    void loadCachedGlb(TURNTABLE_MODEL_URLS.lid)
+      .then((sceneObj) => {
+        if (disposed) return;
+        const clone = sceneObj.clone(true);
+        // Acryl-Deckel mit edlem, realistisch-transparentem Glas-Finish veredeln
+        clone.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            const mesh = child as THREE.Mesh;
+            if (mesh.name.includes('lid_acrylic')) {
+              mesh.material = new THREE.MeshPhysicalMaterial({
+                color: new THREE.Color('#eef2f6'),
+                transparent: true,
+                opacity: 0.22,
+                roughness: 0.08,
+                metalness: 0.06,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.05,
+                side: THREE.DoubleSide,
+                depthWrite: false,
+              });
+              mesh.renderOrder = 10;
+            } else {
+              mesh.castShadow = false;
+              mesh.receiveShadow = false;
+            }
+          }
+        });
+        lidPivot.add(clone);
+      })
+      .catch(() => {});
+
+    // === ANIMATIONSSCHLEIFE (Deckel-Öffnen + Plattenteller + Tonarm + Gyro-Parallax) ===
+    const mountTs = performance.now();
+    let rafId = 0;
+    let lastTs = mountTs;
+    let spinSpeed = 0;
+    let armYaw = 0.28;
+    let armPitch = 0.05;
+    let smoothRx = 0;
+    let smoothRy = 0;
 
     const animate = (now: number) => {
       rafId = window.requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
 
-      const playing = isPlayingRef.current && hasVinylRef.current;
+      // 1. Deckel öffnet sich sanft nach dem Slide-Eintritt (0° -> ~56° offen!)
+      const lidElapsed = (now - mountTs - 260) / 1250;
+      const lidT = Math.max(0, Math.min(1, lidElapsed));
+      const lidEased = 1 - Math.pow(1 - lidT, 3);
+      lidPivot.rotation.x = -0.98 * lidEased;
 
-      // Sanftes Anlaufen / Auslaufen des Plattentellers (echtes Trägheitsgefühl)
-      const targetSpeed = playing ? 1.55 : 0;
+      // 2. Plattenteller & Vinyl sanft hoch- oder auslaufen lassen (33 1/3 RPM Feeling)
+      const targetSpeed = isPlayingRef.current ? 1.85 : 0;
       spinSpeed += (targetSpeed - spinSpeed) * Math.min(1, dt * 4.5);
-      if (vinylGroup.visible) {
-        vinylGroup.rotation.y -= spinSpeed * dt;
+      platterPivot.rotation.y -= spinSpeed * dt;
 
-        // Sanftes Absenken der neuen Vinyl auf die Spindel (~380 ms)
-        const dropElapsed = Math.min(1, (now - vinylDropTsRef.current) / 380);
-        const dropEase = 1 - Math.pow(1 - dropElapsed, 3);
-        vinylGroup.position.y = 0.3 + (1 - dropEase) * 0.55;
+      // 3. Sanfter Vinyl-Drop-In beim Auflegen
+      if (vinylGroup.visible && vinylDropTsRef.current > 0) {
+        const dropP = Math.min(1, (now - vinylDropTsRef.current) / 360);
+        const eased = 1 - Math.pow(1 - dropP, 3);
+        vinylGroup.position.y = 0.0268 + (1 - eased) * 0.055;
       }
 
-      // Tonarm schwenkt auf die Rille (yaw ≈ -0.44 rad) und senkt sich sanft ab
-      const targetYaw = playing ? -0.44 : 0.04;
-      const targetLift = playing ? 0.025 : -0.09;
-      curYaw += (targetYaw - curYaw) * Math.min(1, dt * 5.2);
-      curLift += (targetLift - curLift) * Math.min(1, dt * 6.5);
-      armYawPivot.rotation.y = curYaw;
-      armLiftPivot.rotation.x = curLift;
+      // 4. Tonarm schwenkt geschmeidig auf die Rille & senkt Nadel ab
+      const targetYaw = isPlayingRef.current
+        ? -0.09
+        : hasVinylRef.current
+          ? 0.14
+          : 0.28;
+      const targetPitch = isPlayingRef.current ? -0.015 : 0.05;
+      armYaw += (targetYaw - armYaw) * Math.min(1, dt * 5.0);
+      armPitch += (targetPitch - armPitch) * Math.min(1, dt * 6.0);
+      tonearmPivot.rotation.y = armYaw;
+      tonearmPivot.rotation.x = armPitch;
 
-      // Gyroskop- / Maus-Kamera-Parallax direkt aus CSS-Variablen
-      const el = gyroSourceRef?.current ?? document.documentElement;
-      const rx = Number.parseFloat(el.style.getPropertyValue('--rx')) || 0;
-      const ry = Number.parseFloat(el.style.getPropertyValue('--ry')) || 0;
+      // 5. Subtiles Gyroskop-/Maus-Parallax ohne React-State
+      const sourceEl = gyroSourceRef?.current ?? document.documentElement;
+      const style = window.getComputedStyle(sourceEl);
+      const rx = parseFloat(style.getPropertyValue('--rx')) || 0;
+      const ry = parseFloat(style.getPropertyValue('--ry')) || 0;
+      smoothRx += (rx - smoothRx) * Math.min(1, dt * 7);
+      smoothRy += (ry - smoothRy) * Math.min(1, dt * 7);
 
-      camera.position.x = 0.15 + ry * 0.95;
-      camera.position.y = 4.35 - rx * 0.45;
-      camera.lookAt(0, 0.06, 0.12);
+      camera.position.x = baseCamPos.x + smoothRy * 0.55;
+      camera.position.y = baseCamPos.y - smoothRx * 0.35;
+      camera.position.z = baseCamPos.z;
+      camera.lookAt(lookTarget);
 
       renderer.render(scene, camera);
     };
 
-    renderer.render(scene, camera);
     rafId = window.requestAnimationFrame(animate);
 
+    const handleResize = () => {
+      if (!container) return;
+      const w = Math.max(260, container.clientWidth);
+      const h = Math.max(220, container.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
+
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', handleResize);
-      walnutTex.dispose();
+      resizeObserver.disconnect();
       grooveTex.dispose();
-      if (currentCoverTexRef.current) {
-        currentCoverTexRef.current.dispose();
-        currentCoverTexRef.current = null;
+      if (activeCoverTexRef.current) {
+        activeCoverTexRef.current.dispose();
+        activeCoverTexRef.current = null;
       }
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -489,7 +472,7 @@ export function TurntableScene3D({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gyroSourceRef]);
+  }, []);
 
   return (
     <div
@@ -497,13 +480,7 @@ export function TurntableScene3D({
       onClick={onTogglePlay}
       role="button"
       tabIndex={0}
-      aria-label={
-        coverSrc
-          ? isPlaying
-            ? 'Plattenspieler pausieren'
-            : 'Plattenspieler fortsetzen'
-          : '3D-Plattenspieler – tippe auf eine Platte unten'
-      }
+      aria-label={isPlaying ? 'Platte pausieren' : 'Platte abspielen'}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();

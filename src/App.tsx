@@ -14,6 +14,7 @@ import { AmbientShaderBackground } from './components/background/AmbientShaderBa
 import { ProgressBar } from './components/ui/ProgressBar';
 import { preloadMinecraftAssets } from './components/ui/MinecraftScene3D';
 import { preloadAppleMapKit } from './components/ui/EuropeAppleMap';
+import { preloadTurntableModels } from './components/ui/TurntableScene3D';
 import { InstallScreen } from './components/slides/InstallScreen';
 import { PinScreen } from './components/slides/PinScreen';
 import { Slide01Intro } from './components/slides/Slide01Intro';
@@ -98,6 +99,9 @@ export function App() {
       ]);
       if (slideId >= 8) {
         preloadAppleMapKit(import.meta.env.VITE_APPLE_MAPKIT_TOKEN);
+      }
+      if (slideId >= 10) {
+        preloadTurntableModels();
       }
     }
   }, [phase, slideId, introCompleted]);
