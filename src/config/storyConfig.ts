@@ -740,6 +740,8 @@ export const STORY_CONFIG = {
 
   /** Daten für Slide 12 (Interaktiver Plattenspieler – 6 Vinyls) */
   turntable: {
+    introLine1: '… und natürlich',
+    introLine2: 'Musik, die mich an uns erinnert',
     title: 'Musik, die mich an uns erinnert',
     subtitle: '(abgesehen von den aus dem Wrapped bis jetzt)',
     tracks: [

@@ -7,6 +7,7 @@ import { audioManager } from '../../services/audioManager';
 import { TurntableScene3D } from '../ui/TurntableScene3D';
 
 interface Slide12TurntableProps {
+  initialSkipIntro?: boolean;
   gyroSourceRef?: React.RefObject<HTMLElement | null>;
   onPaletteChange?: (colors: readonly [string, string, string] | null) => void;
   onNext: () => void;
@@ -27,14 +28,16 @@ const VINYL_GROOVES_BG =
  * - Hintergrund-Shader & Studio-Licht passen sich den echten Cover-Farben an
  */
 export function Slide12Turntable({
+  initialSkipIntro = false,
   gyroSourceRef,
   onPaletteChange,
   onNext,
   onPrev,
 }: Slide12TurntableProps) {
-  const { title, subtitle } = STORY_CONFIG.turntable;
+  const { introLine1, introLine2, title, subtitle } = STORY_CONFIG.turntable;
   const tracks: readonly VinylTrackConfig[] = STORY_CONFIG.turntable.tracks;
 
+  const [showIntro, setShowIntro] = useState<boolean>(() => !initialSkipIntro);
   const [activeTrack, setActiveTrack] = useState<VinylTrackConfig | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [hasPlayedAny, setHasPlayedAny] = useState<boolean>(false);
@@ -139,13 +142,165 @@ export function Slide12Turntable({
     }
   };
 
+  const previewTrack = tracks[0];
+
+  // PHASE 1: Übergangsslide (Titel-Beat + 6er-Vinyl-Stapel mit ausfahrender Platte, wartet auf Tippen)
+  if (showIntro) {
+    return (
+      <section className="relative z-10 flex h-full w-full flex-col items-center justify-center overflow-hidden px-7 pb-safe text-center text-white">
+        {/* Unsichtbare Story-Tap-Zonen: Links = zurück zu Packs, Rechts/Mitte = zum Plattenspieler */}
+        <button
+          type="button"
+          aria-label="Zurück zu den Booster-Packs"
+          onClick={onPrev}
+          className="absolute inset-y-0 left-0 z-30 w-[30%] cursor-pointer bg-transparent focus:outline-none"
+        />
+        <button
+          type="button"
+          aria-label="Plattenspieler öffnen"
+          onClick={() => setShowIntro(false)}
+          className="absolute inset-y-0 right-0 z-30 w-[70%] cursor-pointer bg-transparent focus:outline-none"
+        />
+
+        <div className="pointer-events-none relative z-10 flex max-w-[330px] flex-col items-center">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: EASE }}
+            className="text-base font-medium tracking-tight text-white/75"
+          >
+            {introLine1}
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.8, ease: EASE }}
+            className="mt-3.5 font-display text-[1.95rem] leading-[1.08] font-extrabold tracking-tight text-white sm:text-[2.2rem]"
+          >
+            {introLine2}
+          </motion.h1>
+
+          {/* 6er-Vinyl-Stapel: Alle 5 weiteren Cover leicht versetzt hinter dem vordersten + ausfahrende Vinyl */}
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: 1.05, duration: 0.85, ease: EASE }}
+            className="relative mt-11 mr-10 h-[142px] w-[142px]"
+          >
+            {/* Hintere 5 Cover im Stapel (fliegen per layoutId direkt in die untere Auswahlleiste!) */}
+            {tracks.slice(1).map((track, idx) => {
+              const depth = idx + 1; // 1..5
+              const offsetX = -depth * 6.5;
+              const offsetY = depth * 3.5;
+              const rot = (depth % 2 === 1 ? -1 : 1) * (2 + depth * 0.9);
+              const scale = 1 - depth * 0.032;
+
+              return (
+                <motion.div
+                  key={track.id}
+                  layoutId={`vinyl-sleeve-${track.id}`}
+                  initial={{ opacity: 0, x: 0, y: 0, rotate: 0, scale: 0.9 }}
+                  animate={{
+                    opacity: Math.max(0.55, 1 - depth * 0.09),
+                    x: offsetX,
+                    y: offsetY,
+                    rotate: rot,
+                    scale,
+                  }}
+                  transition={{
+                    delay: 1.15 + depth * 0.08,
+                    duration: 0.8,
+                    ease: EASE,
+                  }}
+                  style={{ zIndex: 10 - depth }}
+                  className="absolute inset-0 overflow-hidden rounded-[8px] bg-zinc-900 shadow-[0_14px_30px_rgba(0,0,0,0.62)] ring-1 ring-white/15"
+                >
+                  <img
+                    src={`/assets/${track.cover}`}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="h-full w-full object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-black/20"
+                  />
+                </motion.div>
+              );
+            })}
+
+            {/* Herausrutschende schwarze Vinyl-Schallplatte hinter dem vordersten Cover */}
+            <motion.div
+              initial={{ x: 0, opacity: 0.25 }}
+              animate={{ x: 66, opacity: 1 }}
+              transition={{ delay: 1.45, duration: 1.35, ease: EASE }}
+              style={{ zIndex: 11 }}
+              className="absolute left-[4px] top-[4px] h-[134px] w-[134px]"
+            >
+              <div
+                className="vinyl-spinning relative h-full w-full rounded-full shadow-[0_14px_34px_rgba(0,0,0,0.75)] ring-1 ring-white/10"
+                style={{ background: VINYL_GROOVES_BG }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full opacity-45"
+                  style={{
+                    background:
+                      'conic-gradient(from 35deg, transparent 0deg, rgba(255,255,255,0.28) 28deg, transparent 60deg, transparent 180deg, rgba(255,255,255,0.22) 210deg, transparent 245deg)',
+                  }}
+                />
+                <span
+                  className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ring-1 ring-black/60"
+                  style={{
+                    backgroundColor: previewTrack?.palette[2] ?? '#f59e0b',
+                  }}
+                >
+                  <span className="h-2 w-2 rounded-full bg-zinc-950" />
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Vorderstes Vinyl-Cover (fliegt ebenfalls per layoutId direkt in die Leiste!) */}
+            {previewTrack && (
+              <motion.div
+                layoutId={`vinyl-sleeve-${previewTrack.id}`}
+                transition={{ duration: 0.95, ease: EASE }}
+                style={{ zIndex: 12 }}
+                className="relative h-full w-full overflow-hidden rounded-[8px] bg-zinc-900 shadow-[0_18px_40px_rgba(0,0,0,0.72)] ring-1 ring-white/20"
+              >
+                <img
+                  src={`/assets/${previewTrack.cover}`}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  className="h-full w-full object-cover"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/25 via-transparent to-white/12"
+                />
+              </motion.div>
+            )}
+          </motion.div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       onClick={handleBackgroundTap}
       className="relative z-10 flex h-full w-full flex-col justify-between overflow-hidden px-5 pb-safe pt-2 text-left text-white"
     >
       {/* HEADER: Titel links, (ab 1. Platte) Weiter rechts – Zurück über linken Hintergrund-Tap */}
-      <header className="flex items-start justify-between gap-3 pt-1">
+      <motion.header
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.28, duration: 0.75, ease: EASE }}
+        className="flex items-start justify-between gap-3 pt-1"
+      >
         <div className="min-w-0">
           <h1 className="font-display text-[1.4rem] leading-tight font-extrabold tracking-tight text-white sm:text-2xl">
             {title}
@@ -171,10 +326,15 @@ export function Slide12Turntable({
             <ArrowRight className="h-3.5 w-3.5" />
           </motion.button>
         )}
-      </header>
+      </motion.header>
 
-      {/* MITTE: ECHTER 3D-PLATTENSPIELER (Three.js) + SONG-INFO & ERINNERUNGSSATZ */}
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
+      {/* MITTE: ECHTER 3D-PLATTENSPIELER (taucht sanft oben auf) + SONG-INFO & ERINNERUNGSSATZ */}
+      <motion.div
+        initial={{ opacity: 0, y: -16, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ delay: 0.42, duration: 0.95, ease: EASE }}
+        className="flex min-h-0 flex-1 flex-col items-center justify-center"
+      >
         <div
           onClick={(e) => e.stopPropagation()}
           className="relative h-[270px] w-full max-w-[390px] sm:h-[310px]"
@@ -222,9 +382,9 @@ export function Slide12Turntable({
             )}
           </AnimatePresence>
         </div>
-      </div>
+      </motion.div>
 
-      {/* UNTEN: BEGRENZTE PLATTEN-GALERIE VON RAND ZU RAND (reines Tippen) */}
+      {/* UNTEN: BEGRENZTE PLATTEN-GALERIE VON RAND ZU RAND (Cover landen per layoutId smooth aus dem Stapel) */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="-mx-5 shrink-0 pb-1"
@@ -233,7 +393,7 @@ export function Slide12Turntable({
           className="flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
-          {tracks.map((track) => {
+          {tracks.map((track, idx) => {
             const isSelected = activeTrack?.id === track.id;
             return (
               <button
@@ -245,27 +405,38 @@ export function Slide12Turntable({
               >
                 {/* Cover-Sleeve + rechts herausschauende schwarze Vinyl-Scheibe */}
                 <div className="relative h-[82px] w-[82px]">
-                  {/* Herausschauende Vinyl (ohne doppeltes <img> für sofortiges iOS-Rendering) */}
-                  <span
+                  <motion.span
                     aria-hidden="true"
-                    className={`absolute top-[3px] h-[76px] w-[76px] rounded-full shadow-lg transition-transform duration-300 ${
-                      isSelected ? 'translate-x-[22px]' : 'translate-x-[13px]'
-                    }`}
+                    initial={{ opacity: 0, x: 0 }}
+                    animate={{
+                      opacity: 1,
+                      x: isSelected ? 22 : 13,
+                    }}
+                    transition={{
+                      delay: 0.72 + idx * 0.07,
+                      duration: 0.65,
+                      ease: EASE,
+                    }}
+                    className="absolute top-[3px] h-[76px] w-[76px] rounded-full shadow-lg"
                     style={{ background: VINYL_GROOVES_BG }}
                   >
                     <span
                       className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-black/70"
                       style={{ backgroundColor: track.palette[2] }}
                     />
-                  </span>
+                  </motion.span>
 
-                  <div
-                    className={`relative z-10 h-full w-full overflow-hidden rounded-[6px] bg-zinc-900 shadow-[0_8px_20px_rgba(0,0,0,0.65)] transition-all duration-200 ${
+                  <motion.div
+                    layoutId={`vinyl-sleeve-${track.id}`}
+                    transition={{
+                      duration: 0.95,
+                      ease: EASE,
+                    }}
+                    className={`relative z-10 h-full w-full overflow-hidden rounded-[6px] bg-zinc-900 shadow-[0_8px_20px_rgba(0,0,0,0.65)] ${
                       isSelected
                         ? 'ring-2 ring-white'
                         : 'ring-1 ring-white/15 group-active:scale-95'
                     }`}
-                    style={{ transform: 'translateZ(0)' }}
                   >
                     <img
                       src={`/assets/${track.cover}`}
@@ -275,19 +446,26 @@ export function Slide12Turntable({
                       draggable={false}
                       className="h-full w-full object-cover"
                     />
-                  </div>
+                  </motion.div>
                 </div>
 
-                <p
-                  className={`mt-2 w-full truncate text-[11.5px] font-bold leading-tight ${
-                    isSelected ? 'text-white' : 'text-white/80'
-                  }`}
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.68 + idx * 0.07, duration: 0.55, ease: EASE }}
+                  className="w-full"
                 >
-                  {track.title}
-                </p>
-                <p className="w-full truncate text-[10px] text-white/45">
-                  {track.artist}
-                </p>
+                  <p
+                    className={`mt-2 w-full truncate text-[11.5px] font-bold leading-tight ${
+                      isSelected ? 'text-white' : 'text-white/80'
+                    }`}
+                  >
+                    {track.title}
+                  </p>
+                  <p className="w-full truncate text-[10px] text-white/45">
+                    {track.artist}
+                  </p>
+                </motion.div>
               </button>
             );
           })}

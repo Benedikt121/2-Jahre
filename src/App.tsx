@@ -305,6 +305,7 @@ export function App() {
                 />
               ) : slideId === 12 ? (
                 <Slide12Turntable
+                  initialSkipIntro={enteredFromAhead}
                   gyroSourceRef={containerRef}
                   onPaletteChange={setTurntablePalette}
                   onNext={goNext}
