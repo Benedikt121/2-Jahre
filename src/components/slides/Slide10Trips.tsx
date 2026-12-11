@@ -459,7 +459,7 @@ export function Slide10Trips({
                   <img
                     src={`/assets/${photoSrc}`}
                     alt={`${sheetStop.name} ${idx + 1}`}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     draggable={false}
                     className="h-full w-full object-cover"

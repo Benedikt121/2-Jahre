@@ -15,6 +15,24 @@ import { ProgressBar } from './components/ui/ProgressBar';
 import { preloadMinecraftAssets } from './components/ui/MinecraftScene3D';
 import { preloadAppleMapKit } from './components/ui/EuropeAppleMap';
 import { preloadTurntableModels } from './components/ui/TurntableScene3D';
+
+const preloadedTripImages = new Map<string, HTMLImageElement>();
+
+function preloadTripPhotos(): void {
+  for (const stop of STORY_CONFIG.trips.stops) {
+    for (const relPath of stop.photos) {
+      const url = `/assets/${relPath}`;
+      if (preloadedTripImages.has(url)) continue;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = url;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+      preloadedTripImages.set(url, img);
+    }
+  }
+}
 import { InstallScreen } from './components/slides/InstallScreen';
 import { PinScreen } from './components/slides/PinScreen';
 import { Slide01Intro } from './components/slides/Slide01Intro';
@@ -97,6 +115,9 @@ export function App() {
         `/assets/${STORY_CONFIG.dayOne.arenaPhoto}`,
         '/assets/images/europe-dark-map.webp',
       ]);
+      if (slideId >= 7) {
+        preloadTripPhotos();
+      }
       if (slideId >= 8) {
         preloadAppleMapKit(import.meta.env.VITE_APPLE_MAPKIT_TOKEN);
       }
