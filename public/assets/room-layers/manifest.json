@@ -215,22 +215,199 @@
       "placementNote": "Schmales Altbaufenster in Rechts-Perspektive hängt mittig über dem rechten Wandbereich."
     },
     {
-      "id": "rug-rainbow-wave",
-      "category": "rug",
-      "label": "Regenbogen-Wellenteppich",
-      "file": "room-layers/rug-rainbow-wave.png",
-      "source": "mood-room-02.jpeg",
-      "widthPx": 780,
-      "heightPx": 431,
-      "wallSide": "floor",
+      "id": "w2-window-sunset-loft",
+      "category": "window",
+      "label": "Sunset Loft-Fenster",
+      "file": "room-layers/w2-window-sunset-loft.png",
+      "widthPx": 402,
+      "heightPx": 491,
+      "wallSide": "left",
+      "lightingMood": "golden-hour",
       "placement": {
-        "cx": 50,
-        "cy": 79,
-        "width": 71,
-        "zIndex": 20,
+        "cx": 24,
+        "cy": 31,
+        "width": 34,
+        "zIndex": 10,
         "rotation": 0
       },
-      "placementNote": "Großflächiger Wellenteppich rahmt die Bodenmitte sauber unterhalb der Raumecke."
+      "source": "w2-pin-399.jpg"
+    },
+    {
+      "id": "w2-window-balcony-lights",
+      "category": "window",
+      "label": "Lichter-Balkontür",
+      "file": "room-layers/w2-window-balcony-lights.png",
+      "widthPx": 431,
+      "heightPx": 498,
+      "wallSide": "front",
+      "lightingMood": "golden-hour",
+      "placement": {
+        "cx": 73,
+        "cy": 33,
+        "width": 31,
+        "zIndex": 10,
+        "rotation": 0
+      },
+      "source": "w2-pin-396.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 73,
+          "cy": 33,
+          "width": 31,
+          "zIndex": 10,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 25,
+          "cy": 33,
+          "width": 31,
+          "zIndex": 10,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 74,
+          "cy": 33,
+          "width": 29,
+          "zIndex": 10,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-window-suncatcher",
+      "category": "window",
+      "label": "Kristall-Perlenfenster",
+      "file": "room-layers/w2-window-suncatcher.png",
+      "widthPx": 359,
+      "heightPx": 760,
+      "wallSide": "left",
+      "lightingMood": "golden-hour",
+      "placement": {
+        "cx": 24,
+        "cy": 34,
+        "width": 24,
+        "zIndex": 10,
+        "rotation": 0
+      },
+      "source": "w2-pin-388.jpg"
+    },
+    {
+      "id": "w2-window-altbau-akari",
+      "category": "window",
+      "label": "Altbau-Sprossenfenster",
+      "file": "room-layers/w2-window-altbau-akari.png",
+      "widthPx": 248,
+      "heightPx": 378,
+      "wallSide": "front",
+      "lightingMood": "golden-hour",
+      "placement": {
+        "cx": 74,
+        "cy": 32,
+        "width": 23,
+        "zIndex": 10,
+        "rotation": 0
+      },
+      "source": "w2-pin-252.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 74,
+          "cy": 32,
+          "width": 23,
+          "zIndex": 10,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 24,
+          "cy": 32,
+          "width": 23,
+          "zIndex": 10,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 75,
+          "cy": 32,
+          "width": 22,
+          "zIndex": 10,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-window-pink-curtains",
+      "category": "window",
+      "label": "Rosa Tüll-Fenster",
+      "file": "room-layers/w2-window-pink-curtains.png",
+      "widthPx": 401,
+      "heightPx": 703,
+      "wallSide": "right",
+      "lightingMood": "stained-glass",
+      "placement": {
+        "cx": 74,
+        "cy": 33,
+        "width": 29,
+        "zIndex": 10,
+        "rotation": 0
+      },
+      "source": "w2-pin-261.jpg"
+    },
+    {
+      "id": "w2-window-atelier-grid",
+      "category": "window",
+      "label": "Atelier-Sprossenfenster",
+      "file": "room-layers/w2-window-atelier-grid.png",
+      "widthPx": 433,
+      "heightPx": 475,
+      "wallSide": "left",
+      "lightingMood": "garden",
+      "placement": {
+        "cx": 24,
+        "cy": 33,
+        "width": 34,
+        "zIndex": 10,
+        "rotation": 0
+      },
+      "source": "mood-room-20.jpeg"
+    },
+    {
+      "id": "w2-window-arched-balcony",
+      "category": "window",
+      "label": "Rundbogen-Balkontür",
+      "file": "room-layers/w2-window-arched-balcony.png",
+      "widthPx": 178,
+      "heightPx": 416,
+      "wallSide": "front",
+      "lightingMood": "garden",
+      "placement": {
+        "cx": 74,
+        "cy": 34,
+        "width": 21,
+        "zIndex": 10,
+        "rotation": 0
+      },
+      "source": "w2-pin-224.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 74,
+          "cy": 34,
+          "width": 21,
+          "zIndex": 10,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 24,
+          "cy": 34,
+          "width": 21,
+          "zIndex": 10,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 75,
+          "cy": 34,
+          "width": 20,
+          "zIndex": 10,
+          "rotation": 0
+        }
+      }
     },
     {
       "id": "rug-checker-sheep",
@@ -285,6 +462,125 @@
         "rotation": -1
       },
       "placementNote": "Runder Frank-Ocean-Blond-Tufting-Teppich in Bodenperspektive, perfekt mittig auf dem Parkett."
+    },
+    {
+      "id": "w2-rug-blue-peach-wave",
+      "category": "rug",
+      "label": "Blau-Pfirsich Wellenteppich",
+      "file": "room-layers/w2-rug-blue-peach-wave.png",
+      "widthPx": 238,
+      "heightPx": 131,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 81,
+        "width": 66,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "source": "w2-pin-099.jpg"
+    },
+    {
+      "id": "w2-rug-balloon-dog",
+      "category": "rug",
+      "label": "Ballonhund Tuft-Teppich",
+      "file": "room-layers/w2-rug-balloon-dog.png",
+      "widthPx": 685,
+      "heightPx": 444,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 81,
+        "width": 60,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "source": "w2-pin-145.jpg"
+    },
+    {
+      "id": "w2-rug-hibiscus-smiley",
+      "category": "rug",
+      "label": "Blumen-Smiley Teppich",
+      "file": "room-layers/w2-rug-hibiscus-smiley.png",
+      "widthPx": 296,
+      "heightPx": 176,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 81,
+        "width": 60,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "source": "w2-pin-146.jpg"
+    },
+    {
+      "id": "w2-rug-hibiscus-coral",
+      "category": "rug",
+      "label": "Hibiskus-Blütenteppich",
+      "file": "room-layers/w2-rug-hibiscus-coral.png",
+      "widthPx": 305,
+      "heightPx": 222,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 81,
+        "width": 60,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "source": "w2-pin-157.jpg"
+    },
+    {
+      "id": "w2-rug-fluffy-heart",
+      "category": "rug",
+      "label": "Fluffiger Herz-Teppich",
+      "file": "room-layers/w2-rug-fluffy-heart.png",
+      "widthPx": 655,
+      "heightPx": 349,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 81,
+        "width": 64,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "source": "w2-pin-323.jpg"
+    },
+    {
+      "id": "w2-rug-hotpink-fur",
+      "category": "rug",
+      "label": "Pinker Fell-Teppich",
+      "file": "room-layers/w2-rug-hotpink-fur.png",
+      "widthPx": 240,
+      "heightPx": 167,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 81,
+        "width": 60,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "source": "w2-pin-366.jpg"
+    },
+    {
+      "id": "w2-rug-cloud-fluffy",
+      "category": "rug",
+      "label": "Weißer Flokati-Teppich",
+      "file": "room-layers/w2-rug-cloud-fluffy.png",
+      "widthPx": 724,
+      "heightPx": 347,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 81,
+        "width": 68,
+        "zIndex": 20,
+        "rotation": 0
+      },
+      "source": "w2-pin-384.jpg"
     },
     {
       "id": "sofa-cream-camaleonda",
@@ -375,6 +671,125 @@
         "rotation": 0
       },
       "placementNote": "Weiches Togo-Sofa ruht an der rechten Wand direkt unter der rechten Wand-Deko."
+    },
+    {
+      "id": "w2-sofa-pink-cloud",
+      "category": "sofa",
+      "label": "Rosa Cloud-Bubble-Sofa",
+      "file": "room-layers/w2-sofa-pink-cloud.png",
+      "widthPx": 695,
+      "heightPx": 232,
+      "wallSide": "corner",
+      "placement": {
+        "cx": 50,
+        "cy": 67,
+        "width": 62,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "source": "w2-pin-209.jpg"
+    },
+    {
+      "id": "w2-sofa-flower-daybed",
+      "category": "sofa",
+      "label": "Rosa Samt-Blütensofa",
+      "file": "room-layers/w2-sofa-flower-daybed.png",
+      "widthPx": 722,
+      "heightPx": 412,
+      "wallSide": "corner",
+      "placement": {
+        "cx": 50,
+        "cy": 68,
+        "width": 46,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "source": "w2-pin-068.jpg"
+    },
+    {
+      "id": "w2-sofa-blue-velvet",
+      "category": "sofa",
+      "label": "Hellblaues Samt-Sofa",
+      "file": "room-layers/w2-sofa-blue-velvet.png",
+      "widthPx": 506,
+      "heightPx": 326,
+      "wallSide": "right",
+      "placement": {
+        "cx": 67,
+        "cy": 65,
+        "width": 54,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "source": "w2-pin-119.jpg"
+    },
+    {
+      "id": "w2-sofa-cream-cord",
+      "category": "sofa",
+      "label": "Creme Breitcord-Daybed",
+      "file": "room-layers/w2-sofa-cream-cord.png",
+      "widthPx": 426,
+      "heightPx": 312,
+      "wallSide": "right",
+      "placement": {
+        "cx": 67,
+        "cy": 66,
+        "width": 52,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "source": "w2-pin-224.jpg"
+    },
+    {
+      "id": "w2-sofa-olive-tufted",
+      "category": "sofa",
+      "label": "Olivgrünes Retro-Sofa",
+      "file": "room-layers/w2-sofa-olive-tufted.png",
+      "widthPx": 512,
+      "heightPx": 338,
+      "wallSide": "left",
+      "placement": {
+        "cx": 34,
+        "cy": 65,
+        "width": 56,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "source": "w2-pin-391.jpg"
+    },
+    {
+      "id": "w2-sofa-mauve-togo",
+      "category": "sofa",
+      "label": "Mauve Samt-Togo",
+      "file": "room-layers/w2-sofa-mauve-togo.png",
+      "widthPx": 392,
+      "heightPx": 283,
+      "wallSide": "left",
+      "placement": {
+        "cx": 34,
+        "cy": 67,
+        "width": 55,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "source": "w2-pin-120.jpg"
+    },
+    {
+      "id": "w2-sofa-sand-modular",
+      "category": "sofa",
+      "label": "Sand Modular-Sofa",
+      "file": "room-layers/w2-sofa-sand-modular.png",
+      "widthPx": 655,
+      "heightPx": 351,
+      "wallSide": "left",
+      "placement": {
+        "cx": 34,
+        "cy": 65,
+        "width": 54,
+        "zIndex": 30,
+        "rotation": 0
+      },
+      "source": "w2-pin-123.jpg"
     },
     {
       "id": "table-marble-round",
@@ -580,6 +995,326 @@
         }
       },
       "placementNote": "Spiegel-Couchtisch mit warmer Kugellampe steht direkt vor dem Sofa auf dem Teppich."
+    },
+    {
+      "id": "w2-table-pink-hands",
+      "category": "table",
+      "label": "Pinker Hand-Glastisch",
+      "file": "room-layers/w2-table-pink-hands.png",
+      "widthPx": 642,
+      "heightPx": 535,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 51,
+        "cy": 80,
+        "width": 31,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "source": "w2-pin-124.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 54,
+          "cy": 80,
+          "width": 31,
+          "zIndex": 40,
+          "rotation": -0.5
+        },
+        "right": {
+          "cx": 48,
+          "cy": 80,
+          "width": 31,
+          "zIndex": 40,
+          "rotation": 0.5
+        },
+        "corner": {
+          "cx": 50,
+          "cy": 81,
+          "width": 30,
+          "zIndex": 40,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-table-peach-acrylic",
+      "category": "table",
+      "label": "Pfirsich Acryl-Couchtisch",
+      "file": "room-layers/w2-table-peach-acrylic.png",
+      "widthPx": 570,
+      "heightPx": 470,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 51,
+        "cy": 80,
+        "width": 32,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "source": "w2-pin-185.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 54,
+          "cy": 80,
+          "width": 32,
+          "zIndex": 40,
+          "rotation": -0.5
+        },
+        "right": {
+          "cx": 48,
+          "cy": 80,
+          "width": 32,
+          "zIndex": 40,
+          "rotation": 0.5
+        },
+        "corner": {
+          "cx": 50,
+          "cy": 81,
+          "width": 31,
+          "zIndex": 40,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-table-pink-chubby",
+      "category": "table",
+      "label": "Pastellrosa Chubby-Tisch",
+      "file": "room-layers/w2-table-pink-chubby.png",
+      "widthPx": 497,
+      "heightPx": 419,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 51,
+        "cy": 80,
+        "width": 33,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "source": "w2-pin-202.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 54,
+          "cy": 80,
+          "width": 33,
+          "zIndex": 40,
+          "rotation": -0.5
+        },
+        "right": {
+          "cx": 48,
+          "cy": 80,
+          "width": 33,
+          "zIndex": 40,
+          "rotation": 0.5
+        },
+        "corner": {
+          "cx": 50,
+          "cy": 81,
+          "width": 32,
+          "zIndex": 40,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-table-fluted-cream",
+      "category": "table",
+      "label": "Creme Rillen-Couchtisch",
+      "file": "room-layers/w2-table-fluted-cream.png",
+      "widthPx": 384,
+      "heightPx": 466,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 51,
+        "cy": 80,
+        "width": 32,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "source": "w2-pin-230.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 54,
+          "cy": 80,
+          "width": 32,
+          "zIndex": 40,
+          "rotation": -0.5
+        },
+        "right": {
+          "cx": 48,
+          "cy": 80,
+          "width": 32,
+          "zIndex": 40,
+          "rotation": 0.5
+        },
+        "corner": {
+          "cx": 50,
+          "cy": 81,
+          "width": 31,
+          "zIndex": 40,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-table-vinyl-record",
+      "category": "table",
+      "label": "Vinyl-Schallplatten-Tisch",
+      "file": "room-layers/w2-table-vinyl-record.png",
+      "widthPx": 706,
+      "heightPx": 571,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 50,
+        "cy": 80,
+        "width": 30,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "source": "w2-pin-326.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 54,
+          "cy": 80,
+          "width": 30,
+          "zIndex": 40,
+          "rotation": -0.5
+        },
+        "right": {
+          "cx": 48,
+          "cy": 80,
+          "width": 30,
+          "zIndex": 40,
+          "rotation": 0.5
+        },
+        "corner": {
+          "cx": 50,
+          "cy": 81,
+          "width": 29,
+          "zIndex": 40,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-table-magenta-arch",
+      "category": "table",
+      "label": "Magenta Bogen-Beistelltisch",
+      "file": "room-layers/w2-table-magenta-arch.png",
+      "widthPx": 466,
+      "heightPx": 696,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 52,
+        "cy": 79,
+        "width": 24,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "source": "w2-pin-295.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 56,
+          "cy": 79,
+          "width": 24,
+          "zIndex": 40,
+          "rotation": -0.5
+        },
+        "right": {
+          "cx": 46,
+          "cy": 79,
+          "width": 24,
+          "zIndex": 40,
+          "rotation": 0.5
+        },
+        "corner": {
+          "cx": 51,
+          "cy": 80,
+          "width": 24,
+          "zIndex": 40,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-table-white-wave",
+      "category": "table",
+      "label": "Weißer S-Kurven-Tisch",
+      "file": "room-layers/w2-table-white-wave.png",
+      "widthPx": 418,
+      "heightPx": 513,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 52,
+        "cy": 78,
+        "width": 24,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "source": "w2-pin-180.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 57,
+          "cy": 78,
+          "width": 24,
+          "zIndex": 40,
+          "rotation": -0.5
+        },
+        "right": {
+          "cx": 44,
+          "cy": 78,
+          "width": 24,
+          "zIndex": 40,
+          "rotation": 0.5
+        },
+        "corner": {
+          "cx": 51,
+          "cy": 80,
+          "width": 23,
+          "zIndex": 40,
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "id": "w2-table-blue-tiled",
+      "category": "table",
+      "label": "Lavendel Fliesen-Würfel",
+      "file": "room-layers/w2-table-blue-tiled.png",
+      "widthPx": 450,
+      "heightPx": 533,
+      "wallSide": "floor",
+      "placement": {
+        "cx": 52,
+        "cy": 79,
+        "width": 23,
+        "zIndex": 40,
+        "rotation": 0
+      },
+      "source": "w2-pin-226.jpg",
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 57,
+          "cy": 79,
+          "width": 23,
+          "zIndex": 40,
+          "rotation": -0.5
+        },
+        "right": {
+          "cx": 45,
+          "cy": 79,
+          "width": 23,
+          "zIndex": 40,
+          "rotation": 0.5
+        },
+        "corner": {
+          "cx": 50,
+          "cy": 80,
+          "width": 22,
+          "zIndex": 40,
+          "rotation": 0
+        }
+      }
     },
     {
       "id": "lamp-pink-lantern",
@@ -818,24 +1553,6 @@
       "placementNote": "Magenta-pinke stehende Figuren-Lampe mit verschränkten Armen, verspielter Farbakzent."
     },
     {
-      "id": "new-lamp-layered-pendant",
-      "category": "lamp",
-      "label": "3-Lagen Pendelleuchte",
-      "file": "room-layers/new-lamp-layered-pendant.png",
-      "source": "pin-21.jpg",
-      "widthPx": 108,
-      "heightPx": 285,
-      "wallSide": "ceiling",
-      "placement": {
-        "cx": 48,
-        "cy": 19,
-        "width": 17,
-        "zIndex": 50,
-        "rotation": 0
-      },
-      "placementNote": "Skandinavische 3-Lagen-Pendelleuchte in Terrakotta/Salbei/Creme mit Kabel & Baldachin mittig von der Decke."
-    },
-    {
       "id": "new-lamp-donut-orange",
       "category": "lamp",
       "label": "Orange Donut-Wandlampe",
@@ -853,6 +1570,177 @@
       },
       "placementNote": "Ikonische orange Glas-Donut-Wandleuchte (Varmblixt-Style) für warmes Akzentlicht an der Wand.",
       "lightingMood": "golden-hour"
+    },
+    {
+      "id": "w2-lamp-pink-tiered-pendant",
+      "category": "lamp",
+      "label": "Pinke Stufen-Pendelleuchte",
+      "file": "room-layers/w2-lamp-pink-tiered-pendant.png",
+      "widthPx": 229,
+      "heightPx": 355,
+      "wallSide": "ceiling",
+      "placement": {
+        "cx": 50,
+        "cy": 17,
+        "width": 19,
+        "zIndex": 50,
+        "rotation": 0
+      },
+      "source": "w2-pin-001.jpg"
+    },
+    {
+      "id": "w2-lamp-orb-mobile-pendant",
+      "category": "lamp",
+      "label": "Bunte Kugel-Pendelleuchte",
+      "file": "room-layers/w2-lamp-orb-mobile-pendant.png",
+      "widthPx": 566,
+      "heightPx": 687,
+      "wallSide": "ceiling",
+      "placement": {
+        "cx": 50,
+        "cy": 16.5,
+        "width": 23,
+        "zIndex": 50,
+        "rotation": 0
+      },
+      "source": "w2-pin-003.jpg"
+    },
+    {
+      "id": "w2-lamp-purple-lotus-pendant",
+      "category": "lamp",
+      "label": "Lila Glasblüten-Pendel",
+      "file": "room-layers/w2-lamp-purple-lotus-pendant.png",
+      "widthPx": 577,
+      "heightPx": 485,
+      "wallSide": "ceiling",
+      "placement": {
+        "cx": 50,
+        "cy": 14,
+        "width": 25,
+        "zIndex": 50,
+        "rotation": 0
+      },
+      "source": "w2-pin-387.jpg"
+    },
+    {
+      "id": "w2-lamp-ribbed-pink-mushroom",
+      "category": "lamp",
+      "label": "Rosa Glas-Pilzlampe",
+      "file": "room-layers/w2-lamp-ribbed-pink-mushroom.png",
+      "widthPx": 377,
+      "heightPx": 393,
+      "wallSide": "front",
+      "placement": {
+        "cx": 22,
+        "cy": 76,
+        "width": 14,
+        "zIndex": 46,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 66,
+          "cy": 77,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 34,
+          "cy": 77,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 20,
+          "cy": 76,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-048.jpg"
+    },
+    {
+      "id": "w2-lamp-strawberry-table",
+      "category": "lamp",
+      "label": "Erdbeer-Tischlampe",
+      "file": "room-layers/w2-lamp-strawberry-table.png",
+      "widthPx": 308,
+      "heightPx": 282,
+      "wallSide": "front",
+      "placement": {
+        "cx": 22,
+        "cy": 76,
+        "width": 14,
+        "zIndex": 46,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 66,
+          "cy": 77,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 34,
+          "cy": 77,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 20,
+          "cy": 76,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-072.jpg"
+    },
+    {
+      "id": "w2-lamp-pink-donut-stack",
+      "category": "lamp",
+      "label": "Pinke Doppel-Donut-Lampe",
+      "file": "room-layers/w2-lamp-pink-donut-stack.png",
+      "widthPx": 345,
+      "heightPx": 474,
+      "wallSide": "front",
+      "placement": {
+        "cx": 22,
+        "cy": 76,
+        "width": 14,
+        "zIndex": 46,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 66,
+          "cy": 77,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 34,
+          "cy": 77,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 20,
+          "cy": 76,
+          "width": 14,
+          "zIndex": 46,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-088.jpg"
     },
     {
       "id": "wall-music-posters",
@@ -1084,6 +1972,114 @@
         "rotation": 0
       },
       "placementNote": "4 schwebende weiße Bücherregale mit bunten Buchrücken in linker Wandperspektive."
+    },
+    {
+      "id": "w2-wall-vinyl-pillar",
+      "category": "wall",
+      "label": "Blond & Igor Vinyl-Wand",
+      "file": "room-layers/w2-wall-vinyl-pillar.png",
+      "widthPx": 218,
+      "heightPx": 760,
+      "wallSide": "left",
+      "placement": {
+        "cx": 23,
+        "cy": 35,
+        "width": 15.5,
+        "zIndex": 15,
+        "rotation": 0
+      },
+      "source": "w2-pin-369.jpg"
+    },
+    {
+      "id": "w2-wall-queen-mirror",
+      "category": "wall",
+      "label": "Herzdame-Spiegel",
+      "file": "room-layers/w2-wall-queen-mirror.png",
+      "widthPx": 476,
+      "heightPx": 752,
+      "wallSide": "left",
+      "placement": {
+        "cx": 24,
+        "cy": 34,
+        "width": 21,
+        "zIndex": 15,
+        "rotation": -0.5
+      },
+      "source": "w2-pin-083.jpg"
+    },
+    {
+      "id": "w2-wall-red-clock",
+      "category": "wall",
+      "label": "Rote Dreieck-Wanduhr",
+      "file": "room-layers/w2-wall-red-clock.png",
+      "widthPx": 548,
+      "heightPx": 534,
+      "wallSide": "left",
+      "placement": {
+        "cx": 24,
+        "cy": 33,
+        "width": 20,
+        "zIndex": 15,
+        "rotation": 0
+      },
+      "source": "w2-pin-041.jpg"
+    },
+    {
+      "id": "w2-wall-porsche-trio",
+      "category": "wall",
+      "label": "Pink Porsche Poster-Trio",
+      "file": "room-layers/w2-wall-porsche-trio.png",
+      "widthPx": 463,
+      "heightPx": 248,
+      "wallSide": "right",
+      "placement": {
+        "cx": 74,
+        "cy": 33,
+        "width": 33,
+        "zIndex": 15,
+        "rotation": 0.5
+      },
+      "source": "w2-pin-299.jpg"
+    },
+    {
+      "id": "w2-wall-pink-blob-mirror",
+      "category": "wall",
+      "label": "Pinker Blob-Spiegel",
+      "file": "room-layers/w2-wall-pink-blob-mirror.png",
+      "widthPx": 466,
+      "heightPx": 760,
+      "wallSide": "front",
+      "placement": {
+        "cx": 74,
+        "cy": 34,
+        "width": 20,
+        "zIndex": 15,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 74,
+          "cy": 34,
+          "width": 20,
+          "zIndex": 15,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 24,
+          "cy": 34,
+          "width": 20,
+          "zIndex": 15,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 21,
+          "cy": 34,
+          "width": 19,
+          "zIndex": 15,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-234.jpg"
     },
     {
       "id": "extra-vinyl-shelf",
@@ -1576,6 +2572,246 @@
           "rotation": 0
         }
       }
+    },
+    {
+      "id": "w2-extra-yellow-hand-chair",
+      "category": "extra",
+      "label": "Gelber Hand-Sessel",
+      "file": "room-layers/w2-extra-yellow-hand-chair.png",
+      "widthPx": 333,
+      "heightPx": 446,
+      "wallSide": "front",
+      "placement": {
+        "cx": 80,
+        "cy": 73,
+        "width": 25,
+        "zIndex": 45,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 80,
+          "cy": 73,
+          "width": 25,
+          "zIndex": 45,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 20,
+          "cy": 73,
+          "width": 25,
+          "zIndex": 45,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 82,
+          "cy": 78,
+          "width": 23,
+          "zIndex": 45,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-074.jpg"
+    },
+    {
+      "id": "w2-extra-tall-cactus",
+      "category": "extra",
+      "label": "Großer Zimmerkaktus",
+      "file": "room-layers/w2-extra-tall-cactus.png",
+      "widthPx": 122,
+      "heightPx": 382,
+      "wallSide": "corner",
+      "placement": {
+        "cx": 60,
+        "cy": 58,
+        "width": 17,
+        "zIndex": 26,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 80,
+          "cy": 58,
+          "width": 15.5,
+          "zIndex": 26,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 19,
+          "cy": 58,
+          "width": 15.5,
+          "zIndex": 26,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 82,
+          "cy": 60,
+          "width": 15,
+          "zIndex": 26,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-215.jpg"
+    },
+    {
+      "id": "w2-extra-turntable-stand",
+      "category": "extra",
+      "label": "Plattenspieler & Marshall",
+      "file": "room-layers/w2-extra-turntable-stand.png",
+      "widthPx": 510,
+      "heightPx": 760,
+      "wallSide": "left",
+      "placement": {
+        "cx": 81,
+        "cy": 66,
+        "width": 25,
+        "zIndex": 28,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 81,
+          "cy": 66,
+          "width": 25,
+          "zIndex": 28,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 19,
+          "cy": 66,
+          "width": 25,
+          "zIndex": 28,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 85,
+          "cy": 68,
+          "width": 23,
+          "zIndex": 28,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-337.jpg"
+    },
+    {
+      "id": "w2-extra-acrylic-cube",
+      "category": "extra",
+      "label": "Pinkes Acryl-Regal",
+      "file": "room-layers/w2-extra-acrylic-cube.png",
+      "widthPx": 571,
+      "heightPx": 568,
+      "wallSide": "left",
+      "placement": {
+        "cx": 80,
+        "cy": 69,
+        "width": 23,
+        "zIndex": 32,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 80,
+          "cy": 69,
+          "width": 23,
+          "zIndex": 32,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 20,
+          "cy": 69,
+          "width": 23,
+          "zIndex": 32,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 84,
+          "cy": 72,
+          "width": 21,
+          "zIndex": 42,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-275.jpg"
+    },
+    {
+      "id": "w2-extra-heart-mag-rack",
+      "category": "extra",
+      "label": "Herz-Magazinregal",
+      "file": "room-layers/w2-extra-heart-mag-rack.png",
+      "widthPx": 565,
+      "heightPx": 591,
+      "wallSide": "front",
+      "placement": {
+        "cx": 81,
+        "cy": 69,
+        "width": 23,
+        "zIndex": 35,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 81,
+          "cy": 69,
+          "width": 23,
+          "zIndex": 35,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 19,
+          "cy": 69,
+          "width": 23,
+          "zIndex": 35,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 16,
+          "cy": 74,
+          "width": 21,
+          "zIndex": 45,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-336.jpg"
+    },
+    {
+      "id": "w2-extra-gummy-bears",
+      "category": "extra",
+      "label": "Gummibärchen-Turm",
+      "file": "room-layers/w2-extra-gummy-bears.png",
+      "widthPx": 232,
+      "heightPx": 729,
+      "wallSide": "corner",
+      "placement": {
+        "cx": 78,
+        "cy": 66,
+        "width": 12,
+        "zIndex": 32,
+        "rotation": 0
+      },
+      "altPlacementBySofaSide": {
+        "left": {
+          "cx": 79,
+          "cy": 66,
+          "width": 12,
+          "zIndex": 32,
+          "rotation": 0
+        },
+        "right": {
+          "cx": 20,
+          "cy": 66,
+          "width": 12,
+          "zIndex": 32,
+          "rotation": 0
+        },
+        "corner": {
+          "cx": 82,
+          "cy": 68,
+          "width": 11.5,
+          "zIndex": 32,
+          "rotation": 0
+        }
+      },
+      "source": "w2-pin-036.jpg"
     }
   ]
 }
