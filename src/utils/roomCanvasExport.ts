@@ -32,28 +32,6 @@ export function resolveItemPlacement(
   return item.placement;
 }
 
-export function resolveOurPhotoPlacement(state: RoomState): RoomPlacement {
-  const win = apartment.items.find((i) => i.id === state.windowId);
-  const wall = apartment.items.find((i) => i.id === state.wallId);
-  const sofaSide = getSofaSide(state.sofaId);
-
-  const winX = win ? resolveItemPlacement(win, sofaSide).cx : null;
-  const wallX = wall ? resolveItemPlacement(wall, sofaSide).cx : null;
-
-  // Prefer the freer wall side for our Washi-Tape Polaroid
-  const leftOccupied = (winX !== null && winX < 46) || (wallX !== null && wallX < 46);
-  const rightOccupied = (winX !== null && winX > 52) || (wallX !== null && wallX > 52);
-
-  if (!rightOccupied) {
-    return { cx: 66, cy: 32, width: 15.5, zIndex: 17, rotation: 3.2 };
-  }
-  if (!leftOccupied) {
-    return { cx: 31, cy: 32, width: 15.5, zIndex: 17, rotation: -3.2 };
-  }
-  // Both sides have something: tuck neatly near the inner corner seam
-  return { cx: 58, cy: 23, width: 13.5, zIndex: 18, rotation: 2.5 };
-}
-
 export function getPlacedCutouts(state: RoomState): RoomCutoutItem[] {
   const ids = [
     state.windowId,
@@ -86,7 +64,6 @@ export function countPlacedItems(state: RoomState): number {
   if (state.lampId) count++;
   if (state.wallId) count++;
   if (state.extraId) count++;
-  if (state.showOurPhoto) count++;
   return count;
 }
 
@@ -307,56 +284,8 @@ export async function renderRoomToBlob(state: RoomState): Promise<Blob | null> {
     }))
   );
 
-  const photoImg = state.showOurPhoto
-    ? await loadImage(`/assets/${apartment.ourPhoto}`)
-    : null;
-  const photoPlacement = resolveOurPhotoPlacement(state);
-  let drewPhoto = false;
-
-  const drawPhoto = () => {
-    if (!photoImg || drewPhoto) return;
-    drewPhoto = true;
-    const pw = (photoPlacement.width / 100) * W;
-    const ph = pw * 1.2;
-    const px = (photoPlacement.cx / 100) * W;
-    const py = (photoPlacement.cy / 100) * H;
-    ctx.save();
-    ctx.translate(px, py);
-    ctx.rotate((photoPlacement.rotation * Math.PI) / 180);
-    ctx.shadowColor = 'rgba(20, 15, 10, 0.28)';
-    ctx.shadowBlur = 16;
-    ctx.shadowOffsetY = 6;
-    ctx.fillStyle = '#faf6f0';
-    ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
-    ctx.shadowColor = 'transparent';
-    const pad = pw * 0.075;
-    const imgW = pw - pad * 2;
-    const imgH = imgW;
-    // Cover-crop square photo
-    const sRatio = photoImg.width / photoImg.height;
-    let sx = 0;
-    let sy = 0;
-    let sw = photoImg.width;
-    let sh = photoImg.height;
-    if (sRatio > 1) {
-      sw = photoImg.height;
-      sx = (photoImg.width - sw) / 2;
-    } else {
-      sh = photoImg.width;
-      sy = (photoImg.height - sh) / 2;
-    }
-    ctx.drawImage(photoImg, sx, sy, sw, sh, -imgW / 2, -ph / 2 + pad, imgW, imgH);
-    // Washi tape strip on top
-    ctx.fillStyle = 'rgba(244, 180, 198, 0.78)';
-    ctx.fillRect(-pw * 0.24, -ph / 2 - 10, pw * 0.48, 22);
-    ctx.restore();
-  };
-
   for (const { item, img } of loadedCutouts) {
     const p = resolveItemPlacement(item, sofaSide);
-    if (state.showOurPhoto && !drewPhoto && p.zIndex > photoPlacement.zIndex) {
-      drawPhoto();
-    }
     if (!img) continue;
     const dw = (p.width / 100) * W;
     const dh = dw * (img.height / img.width);
@@ -371,10 +300,6 @@ export async function renderRoomToBlob(state: RoomState): Promise<Blob | null> {
     ctx.shadowOffsetY = 7;
     ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
     ctx.restore();
-  }
-
-  if (state.showOurPhoto && !drewPhoto) {
-    drawPhoto();
   }
 
   drawLightingMoodOnCanvas(ctx, W, H, getLightingMood(state.windowId));

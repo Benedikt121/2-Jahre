@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { LayoutGroup } from 'motion/react';
 import {
+  DEFAULT_EMPTY_ROOM_STATE,
   STORY_CONFIG,
   type BoosterPackConfig,
+  type RoomState,
   type TripStopConfig,
 } from './config/storyConfig';
 import { audioManager } from './services/audioManager';
@@ -27,6 +29,7 @@ import { Slide10Trips } from './components/slides/Slide10Trips';
 import { Slide11BoosterPacks } from './components/slides/Slide11BoosterPacks';
 import { Slide12Turntable } from './components/slides/Slide12Turntable';
 import { Slide13Apartment } from './components/slides/Slide13Apartment';
+import { Slide14Finale } from './components/slides/Slide14Finale';
 import { SlidePlaceholderView } from './components/slides/SlidePlaceholderView';
 
 export function App() {
@@ -56,6 +59,9 @@ export function App() {
   const [openedBoosterPacks, setOpenedBoosterPacks] = useState<
     BoosterPackConfig['id'][]
   >([]);
+  const [apartmentRoom, setApartmentRoom] = useState<RoomState>(
+    DEFAULT_EMPTY_ROOM_STATE
+  );
   const [maxVisitedSlide, setMaxVisitedSlide] = useState<number>(slideId);
   const [turntablePalette, setTurntablePalette] = useState<
     readonly [string, string, string] | null
@@ -313,10 +319,14 @@ export function App() {
                 />
               ) : slideId === 13 ? (
                 <Slide13Apartment
+                  roomState={apartmentRoom}
+                  onRoomStateChange={setApartmentRoom}
                   initialSkipIntro={enteredFromAhead}
                   onNext={goNext}
                   onPrev={goPrev}
                 />
+              ) : slideId === 14 ? (
+                <Slide14Finale onPrev={goPrev} />
               ) : (
                 <SlidePlaceholderView
                   slide={currentSlide}

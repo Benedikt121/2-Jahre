@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Ban, Heart } from 'lucide-react';
+import { ArrowRight, Ban } from 'lucide-react';
 import {
   DEFAULT_EMPTY_ROOM_STATE,
   STORY_CONFIG,
@@ -17,13 +17,12 @@ import {
   getLightingMood,
   getPlacedCutouts,
   getSofaSide,
-  loadSavedRoomState,
   resolveItemPlacement,
-  resolveOurPhotoPlacement,
-  saveRoomState,
 } from '../../utils/roomCanvasExport';
 
 interface Slide13ApartmentProps {
+  roomState: RoomState;
+  onRoomStateChange: (next: RoomState) => void;
   initialSkipIntro?: boolean;
   onNext: () => void;
   onPrev: () => void;
@@ -296,24 +295,17 @@ function WindowLightingOverlay({
  * - Minimalistische Steuerung im Stil der übrigen Slides (Showcase mit Links/Rechts-Tap-Zonen)
  */
 export function Slide13Apartment({
+  roomState,
+  onRoomStateChange,
   initialSkipIntro = false,
   onNext,
   onPrev,
 }: Slide13ApartmentProps) {
   const cfg = STORY_CONFIG.apartment;
 
-  const [roomState, setRoomState] = useState<RoomState>(() => {
-    return loadSavedRoomState() ?? DEFAULT_EMPTY_ROOM_STATE;
-  });
-
   const [showIntro, setShowIntro] = useState<boolean>(() => !initialSkipIntro);
   const [activeCategory, setActiveCategory] = useState<RoomCategoryId>('sofa');
   const [isShowcase, setIsShowcase] = useState<boolean>(false);
-
-  // Zustand persistent für Slide 14 speichern
-  useEffect(() => {
-    saveRoomState(roomState);
-  }, [roomState]);
 
   const basePreset = useMemo(
     () => getBasePreset(roomState.baseId),
@@ -345,11 +337,6 @@ export function Slide13Apartment({
     return { cx: p.cx, cy: p.cy };
   }, [cfg.items, roomState.lampId, sofaSide]);
 
-  const ourPhotoPlacement = useMemo(
-    () => resolveOurPhotoPlacement(roomState),
-    [roomState]
-  );
-
   const itemsForActiveCategory = useMemo(() => {
     if (activeCategory === 'base') return [];
     return cfg.items.filter((item) => item.category === activeCategory);
@@ -377,29 +364,33 @@ export function Slide13Apartment({
   };
 
   const selectCutout = (cat: RoomCutoutCategoryId, id: string | null) => {
-    setRoomState((prev) => {
-      switch (cat) {
-        case 'window':
-          return { ...prev, windowId: id };
-        case 'rug':
-          return { ...prev, rugId: id };
-        case 'sofa':
-          return { ...prev, sofaId: id };
-        case 'table':
-          return { ...prev, tableId: id };
-        case 'lamp':
-          return { ...prev, lampId: id };
-        case 'wall':
-          return { ...prev, wallId: id };
-        case 'extra':
-          return { ...prev, extraId: id };
-      }
-    });
+    switch (cat) {
+      case 'window':
+        onRoomStateChange({ ...roomState, windowId: id });
+        break;
+      case 'rug':
+        onRoomStateChange({ ...roomState, rugId: id });
+        break;
+      case 'sofa':
+        onRoomStateChange({ ...roomState, sofaId: id });
+        break;
+      case 'table':
+        onRoomStateChange({ ...roomState, tableId: id });
+        break;
+      case 'lamp':
+        onRoomStateChange({ ...roomState, lampId: id });
+        break;
+      case 'wall':
+        onRoomStateChange({ ...roomState, wallId: id });
+        break;
+      case 'extra':
+        onRoomStateChange({ ...roomState, extraId: id });
+        break;
+    }
   };
 
   const isCategoryFilled = (cat: RoomCategoryId): boolean => {
     if (cat === 'base') return roomState.baseId !== DEFAULT_EMPTY_ROOM_STATE.baseId;
-    if (cat === 'wall') return Boolean(roomState.wallId) || roomState.showOurPhoto;
     return Boolean(getSelectedIdForCategory(cat));
   };
 
@@ -445,7 +436,6 @@ export function Slide13Apartment({
   }
 
   const handleReturnToIntro = () => {
-    saveRoomState(roomState);
     setShowIntro(true);
   };
 
@@ -506,7 +496,6 @@ export function Slide13Apartment({
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              saveRoomState(roomState);
               setIsShowcase(true);
             }}
             className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-xs font-bold transition active:scale-95 ${
@@ -521,12 +510,10 @@ export function Slide13Apartment({
         )}
       </header>
 
-      {/* MITTE: ECK-PERSPEKTIVE ZINE-RAUM (strikt 4:5) */}
+      {/* MITTE: ECK-PERSPEKTIVE ZINE-RAUM (strikt 4:5, gleitet ohne Snap in die Mitte) */}
       <div className="flex min-h-0 flex-1 items-center justify-center py-1">
-        <motion.div
-          layout
+        <div
           onClick={(e) => e.stopPropagation()}
-          transition={{ duration: 0.4, ease: EASE }}
           className="relative aspect-[4/5] max-h-full max-w-[min(100%,440px)] overflow-hidden rounded-[20px] bg-[#f4efe6] p-[5px] shadow-[0_18px_50px_rgba(0,0,0,0.58)] ring-1 ring-white/25"
           style={{
             height: 'min(100%, calc((100vw - 2.5rem) * 1.25))',
@@ -606,78 +593,28 @@ export function Slide13Apartment({
               })}
             </AnimatePresence>
 
-            {/* Persönliches Easter Egg: Gerahmtes gemeinsames Foto mit Washi-Tape */}
-            <AnimatePresence>
-              {roomState.showOurPhoto && (
-                <div
-                  key="our-photo-polaroid"
-                  onClick={
-                    !isShowcase
-                      ? (e) => {
-                          e.stopPropagation();
-                          setActiveCategory('wall');
-                        }
-                      : undefined
-                  }
-                  className={`absolute transition-[left,top,width] duration-300 ease-out ${
-                    !isShowcase ? 'cursor-pointer' : ''
-                  }`}
-                  style={{
-                    left: `${ourPhotoPlacement.cx}%`,
-                    top: `${ourPhotoPlacement.cy}%`,
-                    width: `${ourPhotoPlacement.width}%`,
-                    zIndex: ourPhotoPlacement.zIndex,
-                    transform: `translate3d(calc(-50% + var(--ry) * -3px), calc(-50% + var(--rx) * 2.5px), 0) rotate(${ourPhotoPlacement.rotation}deg)`,
-                    willChange: 'transform',
-                  }}
-                >
-                  <motion.div
-                    initial={{ opacity: 0, scale: 1.12 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.88 }}
-                    transition={STICK_SPRING}
-                    className="relative w-full"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-1.5 left-1/2 z-10 h-2.5 w-8 -translate-x-1/2 rotate-2 rounded-[1px] bg-rose-300/80 shadow-xs"
-                    />
-                    <div className="rounded-[3px] bg-[#faf6f0] p-[6%] pb-[16%] shadow-[0_6px_14px_rgba(24,16,10,0.35)]">
-                      <div className="aspect-square w-full overflow-hidden rounded-[1px] bg-zinc-200">
-                        <img
-                          src={`/assets/${cfg.ourPhoto}`}
-                          alt={cfg.ourPhotoLabel}
-                          draggable={false}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-              )}
-            </AnimatePresence>
-
             {/* Gekoppelte Fenster-Lichtstimmung */}
             <WindowLightingOverlay
               mood={lightingMood}
               lampPlacement={activeLampPlacement}
             />
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* UNTEN: ZINE-PICKER-SCHUBLADE (im Showcase komplett ausgeblendet) */}
-      <AnimatePresence>
+      {/* UNTEN: ZINE-PICKER-SCHUBLADE (animiert height sauber auf 0, damit der Raum weich gleitet statt zu snappen) */}
+      <AnimatePresence initial={false}>
         {!isShowcase && (
           <motion.div
             key="picker-drawer"
             onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 18 }}
-            transition={{ duration: 0.25, ease: EASE }}
-            className="-mx-5 shrink-0 pt-2"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.38, ease: EASE }}
+            className="-mx-5 shrink-0 overflow-hidden"
           >
+            <div className="pt-2">
             {/* Zeile 1: Kategorie-Tabs */}
             <div
               className="flex gap-1.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -723,7 +660,7 @@ export function Slide13Apartment({
                       key={preset.id}
                       type="button"
                       onClick={() =>
-                        setRoomState((prev) => ({ ...prev, baseId: preset.id }))
+                        onRoomStateChange({ ...roomState, baseId: preset.id })
                       }
                       className={`flex w-[76px] shrink-0 snap-start flex-col items-center rounded-xl p-1.5 transition active:scale-95 ${
                         isSelected
@@ -775,41 +712,6 @@ export function Slide13Apartment({
                     </span>
                   </button>
 
-                  {/* Spezial-Karte in Wände: Unser Foto (unabhängiger Washi-Polaroid-Toggle) */}
-                  {activeCategory === 'wall' && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setRoomState((prev) => ({
-                          ...prev,
-                          showOurPhoto: !prev.showOurPhoto,
-                        }))
-                      }
-                      className={`relative flex w-[76px] shrink-0 snap-start flex-col items-center rounded-xl p-1.5 transition active:scale-95 ${
-                        roomState.showOurPhoto
-                          ? 'bg-rose-400/25 ring-2 ring-rose-300'
-                          : 'bg-white/8 ring-1 ring-white/10'
-                      }`}
-                    >
-                      <div className="relative flex h-12 w-full items-center justify-center rounded-lg bg-black/25 p-1">
-                        <div className="h-10 w-8.5 rounded-[2px] bg-[#faf6f0] p-[2px] pb-[5px] shadow">
-                          <img
-                            src={`/assets/${cfg.ourPhoto}`}
-                            alt={cfg.ourPhotoLabel}
-                            draggable={false}
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
-                        <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-white shadow">
-                          <Heart className="h-2.5 w-2.5 fill-current" />
-                        </span>
-                      </div>
-                      <span className="mt-1 w-full truncate text-center text-[10px] font-semibold text-rose-100">
-                        {cfg.ourPhotoLabel}
-                      </span>
-                    </button>
-                  )}
-
                   {/* Cutout-Thumbnails */}
                   {itemsForActiveCategory.map((item) => {
                     const isSelected =
@@ -847,6 +749,7 @@ export function Slide13Apartment({
                   })}
                 </>
               )}
+            </div>
             </div>
           </motion.div>
         )}

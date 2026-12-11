@@ -340,9 +340,9 @@ export function Slide10Trips({
             onSelectStop={handleSelectPin}
           />
 
-          {/* Oberer schwebender Header (Titel + Zurück-Button, sauber unter der Progress-Bar) */}
+          {/* Oberer schwebender Zurück-Button (sauber unter der Progress-Bar, ohne Status-Pill) */}
           <div
-            className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-[#0b1726]/90 via-[#0b1726]/45 to-transparent px-4 pb-6"
+            className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-[#0b1726]/80 via-[#0b1726]/30 to-transparent px-4 pb-6"
             style={{
               paddingTop: 'calc(max(0.75rem, var(--safe-top)) + 20px)',
             }}
@@ -355,18 +355,6 @@ export function Slide10Trips({
             >
               <ChevronLeft className="h-5 w-5 -translate-x-[1px]" />
             </button>
-
-            <div className="rounded-full bg-[#1c1c1e]/80 px-4 py-1.5 ring-1 ring-white/12 backdrop-blur-xl">
-              <span className="text-[13px] font-semibold tracking-tight text-white/95">
-                {isReturningHome
-                  ? 'Zurück nach Stuttgart…'
-                  : isTraveling && activeStop
-                    ? `Auf dem Weg nach ${activeStop.name}…`
-                    : title}
-              </span>
-            </div>
-
-            <div className="h-10 w-10" aria-hidden="true" />
           </div>
 
           {/* PHASE 1 (Intro): Großer Titel & Start-Button über der Karte */}

@@ -71,7 +71,6 @@ export interface RoomState {
   lampId: string | null;
   wallId: string | null;
   extraId: string | null;
-  showOurPhoto: boolean;
 }
 
 export const ROOM_STORAGE_KEY = '2jahre_apartment_room_v1';
@@ -85,7 +84,6 @@ export const DEFAULT_EMPTY_ROOM_STATE: RoomState = {
   lampId: null,
   wallId: null,
   extraId: null,
-  showOurPhoto: false,
 };
 
 export const APARTMENT_CONFIG = {
@@ -93,8 +91,6 @@ export const APARTMENT_CONFIG = {
   introLine2: 'Unsere erste eigene Wohnung',
   headerTitle: 'Wohnzimmer',
   showcaseTitle: 'Unser erstes Wohnzimmer',
-  ourPhoto: 'images/room-photo.jpeg',
-  ourPhotoLabel: 'Unser Foto',
   roomGeometry: {
     canonicalWidthPx: 1000,
     canonicalHeightPx: 1250,

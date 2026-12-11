@@ -811,6 +811,21 @@ export const STORY_CONFIG = {
   /** Daten für Slide 13 (Interaktiver Zine-Wohnzimmer-Konfigurator) */
   apartment: APARTMENT_CONFIG,
 
+  /** Daten für Slide 14 (Top-Artist-Nachricht & Abschluss) */
+  finale: {
+    artistName: 'Bene',
+    recipientName: 'Tati',
+    avatar: 'images/finale-avatar-bene.jpeg',
+    closingPhoto: 'images/room-photo.jpeg',
+    video: 'videos/finale-message.mp4',
+    cardEyebrow: 'Deine Top-Artist-Nachricht',
+    cardBadge: 'Top 0,001 %',
+    cardHeadline: 'Du bist die Nummer 1 für Bene',
+    cardSubline: 'Bene hat eine persönliche Nachricht für dich aufgenommen.',
+    playButtonLabel: 'Nachricht abspielen',
+    closingLine: '… und viele weitere Jahre',
+  },
+
   /** Slide-Metadaten (1–14) laut Storyboard */
   slides: [
     {
