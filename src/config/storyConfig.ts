@@ -298,7 +298,7 @@ export const STORY_CONFIG = {
   commute: {
     label: 'Pendeln',
     cityA: 'Stuttgart Hbf',
-    cityB: 'Berlin Hbf',
+    cityB: 'Berlin Südkreuz',
     rides: 41,
     costQuiz: {
       question: 'Wie viel haben alle Tickets zusammen gekostet?',

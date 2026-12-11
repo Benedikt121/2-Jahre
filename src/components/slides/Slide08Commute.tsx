@@ -151,20 +151,77 @@ export function Slide08Commute({
             <span className="absolute left-0 h-2.5 w-2.5 rounded-full border-2 border-[#ec0016] bg-white" />
             <span className="absolute right-0 h-2.5 w-2.5 rounded-full border-2 border-[#ec0016] bg-white" />
 
-            {/* Sanfter, langsamer ICE-Lichtpunkt – gleitet ruhig und dauerhaft über die Strecke */}
-            <div className="pointer-events-none absolute inset-x-1.5 top-1/2 -translate-y-1/2">
+            {/* Minimalistischer 3-teiliger Mini-ICE (2 schlichte Vorderteile + 1 Mittelwagen mit kleinem Abstand) */}
+            <div className="pointer-events-none absolute inset-x-3.5 bottom-[11px]">
               <motion.div
                 initial={{ x: '0%' }}
                 animate={{ x: ['0%', '100%'] }}
                 transition={{
-                  duration: 3.4,
+                  duration: 3.8,
                   repeat: Infinity,
                   repeatType: 'reverse',
                   ease: 'easeInOut',
                 }}
-                className="w-full"
+                className="w-[calc(100%-52px)]"
               >
-                <span className="block h-2 w-2 -translate-x-1/2 rounded-full bg-[#ec0016] shadow-[0_0_8px_2px_rgba(236,0,22,0.55)]" />
+                <svg
+                  width="52"
+                  height="9"
+                  viewBox="0 0 56 10"
+                  fill="none"
+                  aria-hidden="true"
+                  className="block drop-shadow-[0_0_5px_rgba(236,0,22,0.35)]"
+                >
+                  {/* Linkes Vorderteil (Nase links) */}
+                  <path
+                    d="M0.5 8.5C1.2 4.4 4.2 2 8.2 2H16.2C16.7 2 17 2.3 17 2.8V8.5C17 9 16.7 9.3 16.2 9.3H1.2C0.7 9.3 0.4 9 0.5 8.5Z"
+                    fill="#F8FAFC"
+                  />
+                  <path
+                    d="M1.1 7.1H17V8.2H0.8L1.1 7.1Z"
+                    fill="#EC0016"
+                  />
+                  <path
+                    d="M4.2 4.2H15.5V5.4H3.1L4.2 4.2Z"
+                    fill="#18181B"
+                    opacity="0.72"
+                  />
+
+                  {/* Mittelwagen (mit kleinem Abstand) */}
+                  <rect
+                    x="19.5"
+                    y="2"
+                    width="17"
+                    height="7.3"
+                    rx="1"
+                    fill="#F8FAFC"
+                  />
+                  <rect x="19.5" y="7.1" width="17" height="1.1" fill="#EC0016" />
+                  <rect
+                    x="21.2"
+                    y="4.2"
+                    width="13.6"
+                    height="1.2"
+                    rx="0.4"
+                    fill="#18181B"
+                    opacity="0.72"
+                  />
+
+                  {/* Rechtes Vorderteil (Nase rechts) */}
+                  <path
+                    d="M55.5 8.5C54.8 4.4 51.8 2 47.8 2H39.8C39.3 2 39 2.3 39 2.8V8.5C39 9 39.3 9.3 39.8 9.3H54.8C55.3 9.3 55.6 9 55.5 8.5Z"
+                    fill="#F8FAFC"
+                  />
+                  <path
+                    d="M39 7.1H54.9L55.2 8.2H39V7.1Z"
+                    fill="#EC0016"
+                  />
+                  <path
+                    d="M40.5 4.2H51.8L52.9 5.4H40.5V4.2Z"
+                    fill="#18181B"
+                    opacity="0.72"
+                  />
+                </svg>
               </motion.div>
             </div>
           </div>
